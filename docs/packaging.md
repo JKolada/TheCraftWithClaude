@@ -10,7 +10,8 @@ Paczka = przeglądalny pakiet doktryny: agent go grepuje (`AI_README`), człowie
 ## Pakuj
 
 - **Treść:** `AI_README.md`, wszystkie numerowane rozdziały `NN-*.md`, `intro.md`, **`guards/`** (szablony
-  testów z rozdziału 17 — celowo bez nazw `test_*.py`, żeby pytest gospodarza ich nie zbierał).
+  testów z rozdziału 17 — celowo bez nazw `test_*.py`, żeby pytest gospodarza ich nie zbierał), **`skills/`**
+  (gotowe skille agenta, np. `typography/` z rozdziału 10 — kopiowane do `.claude/skills/` projektu).
 - **Języki:** `pl/` (i kolejne `<lang>/`) dla pełnego przełącznika w czytniku; paczka jednojęzyczna je pomija.
 - **Stempel:** `craft.json` (`version`, `released`, `languages`, `edition`).
 - **Czytnik:** `index.html` + `content.js` (działa po `file://`), `build.py` (odświeżenie snapshotu),
@@ -25,7 +26,7 @@ Paczka = przeglądalny pakiet doktryny: agent go grepuje (`AI_README`), człowie
 
 ```
 docs/rules/
-  AI_README.md  intro.md  craft.json  guards/
+  AI_README.md  intro.md  craft.json  guards/  skills/
   00-commandments.md … NN-*.md                        # treść EN
   pl/  AI_README.md  intro.md  00-….md                 # treść PL
   index.html  content.js  build.py  public/logo.png   # czytnik

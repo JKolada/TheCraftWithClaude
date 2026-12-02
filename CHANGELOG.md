@@ -16,6 +16,24 @@ wpisowi poniżej. Każde wydanie tagujemy w gicie (`vMAJOR.MINOR.PATCH`) — Prz
 > rozumieniem). **MINOR** — nowy rozdział lub istotna nowa reguła. **PATCH** — doprecyzowanie,
 > przykład, literówka, drobna korekta.
 
+## 1.1.3 — 2026-12-02
+
+Łamanie tekstu jako część lokalizacji — z gotowym skillem.
+
+### Dodane
+- **[10] reguła 10: łamanie tekstu jest częścią lokalizacji.** CSS `text-wrap` (balance w nagłówkach, pretty w prozie)
+  to siatka; reguły typograficzne języka (polskie *a i o u w z*, liczba + jednostka, skrót + numer) dostają twarde
+  spacje wstawiane automatycznie przy renderze. Spację się **zastępuje, nie dopisuje** (inaczej sierota wraca), znakiem
+  U+00A0, nigdy w kodzie, tagach ani `<head>`; test pada na „twarda + zwykła spacja". + antywzorzec.
+- **`skills/typography/`** — pierwszy gotowy skill w paczce: tabela reguł wg miejsca i długości tekstu (UI, nagłówki,
+  proza, podglądy, długie ciągi, justowanie, kod, maile), reguły wiązań, gdzie je uruchomić w różnych stackach, testy
+  i procedura; `typography.mjs` = wzorcowa implementacja (czysty ESM) z przypadkami testowymi. Wzorzec z projektu
+  referencyjnego (`lib/typography.js`).
+
+### Zmienione
+- Paczka `docs/rules/` zawiera teraz także `skills/` (→ `docs/packaging.md`); mapy `AI_README` (EN+PL) — wiersz
+  `skills/` i słowa kluczowe typografii przy rozdziale 10.
+
 ## 1.1.2 — 2026-11-21
 
 Język dobierany do zadania (Python jako default, nie dogmat) i porządki w `docs/`.

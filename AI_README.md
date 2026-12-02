@@ -4,7 +4,7 @@
 >
 > If you found this file under a host project's `docs/rules/`, read that project's **root
 > `CLAUDE.md`** first — it is in charge. Here, only the **content** travels: the numbered chapters + `intro.md`
-> + `guards/` + this map. The repo mechanics described below (`build.py`, `test.py`, `pl/`, `content.js`,
+> + `guards/` + `skills/` + this map. The repo mechanics described below (`build.py`, `test.py`, `pl/`, `content.js`,
 > `index.html`, `CHAPTERS`) belong to the doctrine repo `ClaudeBuildCodex` and are usually absent
 > from a vendored copy. **Don't read every chapter** — grep the
 > **"Topic index → file"** section below and read only the chapter you need.
@@ -53,6 +53,7 @@ What goes into a `docs/rules/` package (the contract with Web) → [docs/packagi
 | `00`–`19` (root) | **EN content — canonical, base, source of truth.** Slugs/numbers = stable anchors, shared across all languages. |
 | `pl/` | **PL content** — the same numbered chapters (the same file names, content in Polish). Translation of the EN. |
 | `guards/` | **Ready-made test guards** from chapter 17: `ai_readme_guard.py` (index guard) and `code_language_guard.py` (ratchet). Templates copied into a project's `tests/` — deliberately not named `test_*.py`, so a host's pytest doesn't collect them from `docs/rules/`. Shipped in the package. |
+| `skills/` | **Ready-made agent skills**: `typography/` (chapter 10 — line wrapping, non-breaking spaces; `SKILL.md` recipe + `typography.mjs` reference implementation with test cases). Copy a skill folder into the project's `.claude/skills/` (or the agent's skills directory). Shipped in the package. |
 | `add_chapter.py` | **Adds a chapter and wires it everywhere** (`NN-slug.md` + `pl/` skeleton, `README`, both `AI_README`, `CHAPTERS`/`CH_EN`, `craft.json` `chapters`), then `build.py` + `test.py`. Dry-run by default, `--execute` writes. **Never touches the version or CHANGELOG** — the release number is the author's (shared axis with Web). Repo tooling, not shipped. |
 | `docs/` | Plans and meta decisions for the repo (not doctrine content): `docs/AI_README.md`, `docs/plans/`. |
 | `content.js` | **Generated** snapshot of the `.md` embedded in JS — lets content render over `file://`. Do not edit by hand. |
@@ -73,7 +74,7 @@ What goes into a `docs/rules/` package (the contract with Web) → [docs/packagi
 | `07-new-project-day-0.md` | The only checklist: wire The Craft in (plain pointer in CLAUDE.md/AGENTS.md), product brief → `project-brief.md`, Day 0 steps, `CLAUDE.md` skeleton. |
 | `08-stack-and-technologies.md` | Default stack (Python by default — Go, Rust, Kotlin, TypeScript when they fit the job better; SQLite, server-rendered HTML, one-VPS monolith, Lucide) and when to depart — with an ADR. |
 | `09-law-and-protecting-the-creator.md` | Never invent legal data or declare unimplemented practices; terms/policy contents; consent before trackers; security index. |
-| `10-seo-and-translations.md` | hreflang + x-default, language completeness as a failing test, programmatic-page quality guards, YMYL/E-E-A-T, human review of sensitive translations, RTL. |
+| `10-seo-and-translations.md` | hreflang + x-default, language completeness as a failing test, programmatic-page quality guards, YMYL/E-E-A-T, human review of sensitive translations, RTL, line wrapping / non-breaking spaces (`skills/typography/`). |
 | `11-data-model-and-normalization.md` | Lookup dictionaries, slug instead of ID, active-row, deliberate denormalization. |
 | `12-flexibility-and-scalability.md` | Separate the layers, feature flags, scale-to-zero vs always-on, don't over-engineer. |
 | `13-performance-frontend-and-sql.md` | Measure first, indexes + partial index, no N+1, chat streaming, CWV, mobile viewport (dvh/visualViewport). |
@@ -106,7 +107,7 @@ commandment/topic, terse, ending with anti-patterns.
 - **`07-new-project-day-0.md`** — new project, Day 0, checklist, brief, product brief, project-brief.md, monetization, onboarding, setup, wire The Craft, docs/rules, submodule, pointer, AGENTS.md, CLAUDE.md skeleton, technical level, languages spoken, technologies known, language policy, minimal Day 0.
 - **`08-stack-and-technologies.md`** — Go, Golang, Rust, Kotlin, TypeScript, choose the language by fit, language choice, rewrite for speed, stack, technologies, Python, Node.js, FastAPI, SQLite, PostgreSQL, Docker, nginx, pm2, Hetzner, VPS, monolith, serverless, scale-to-zero, ADR, Lucide, baseline, Claude Code, GitHub, Git, GitHub Issues, TDD.
 - **`09-law-and-protecting-the-creator.md`** — law, terms of service, ToS, privacy policy, GDPR, consent, cookie, trackers, disclaimer, jurisdiction, governing law, sole proprietorship, placeholder, invented tax ID, age gate, 18+, data retention, user rights, account deletion, protecting the creator, security checklist, IDOR, authorization.
-- **`10-seo-and-translations.md`** — SEO, hreflang, JSON-LD, schema, canonical, sitemap, meta, OG, Open Graph, E-E-A-T, YMYL, programmatic SEO, translations, i18n, l10n, language parity, RTL, localization.
+- **`10-seo-and-translations.md`** — SEO, hreflang, JSON-LD, schema, canonical, sitemap, meta, OG, Open Graph, E-E-A-T, YMYL, programmatic SEO, translations, i18n, l10n, language parity, RTL, localization, typography, line wrapping, text-wrap, balance, pretty, orphans, widows, non-breaking space, nbsp, U+00A0, hyphenation, justify, Polish one-letter words, number and unit.
 - **`11-data-model-and-normalization.md`** — data model, normalization, denormalization, lookup table, controlled vocabulary, slug, slug not ID, active-row, expired_at, partial index, junction, M:N, foreign key, ERD, schema.
 - **`12-flexibility-and-scalability.md`** — flexibility, scalability, separate layers, boundaries, feature flag, ship dark, ramp, scale-to-zero, always-on, cold start, cache, invalidation, over-engineering, ADR.
 - **`13-performance-frontend-and-sql.md`** — performance, measure first, Lighthouse, Core Web Vitals, CWV, LCP, CLS, INP, index, partial index, EXPLAIN QUERY PLAN, N+1, SELECT *, WAL, WebP, cache busting, lazy load, streaming, SSE, pagination, mobile, viewport, dvh, 100vh, visualViewport, on-screen keyboard, safe-area, flex-basis, responsive, device emulator, getBoundingClientRect, device-profile test.

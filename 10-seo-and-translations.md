@@ -19,9 +19,16 @@
 7. **RTL languages mirror the whole layout**, not just the text.
 8. **Measure what converts** (Search Console, anonymized analytics) and let it pick the next page to write.
 9. **Core Web Vitals are a ranking signal** → measure and fix (→ [13](13-performance-frontend-and-sql.md)).
+10. **Line wrapping is part of localization.** CSS (`text-wrap: balance` on headings, `pretty` on prose) is only a
+    safety net; a language's typographic rules (Polish one-letter *a i o u w z*, number + unit, abbreviation + number)
+    get **non-breaking spaces inserted automatically at render time** — on every user-facing page and email. The
+    whitespace is **replaced, never appended** (otherwise the orphan silently returns), with the U+00A0 character, never
+    inside code, tags or `<head>`; a test fails on a hard space followed by a normal one. Recipe and reference
+    implementation: [`skills/typography/`](skills/typography/SKILL.md).
 
 ## Anti-patterns
 - 🚫 Keyword stuffing; thin programmatic pages.
 - 🚫 A multilingual site without `hreflang`.
 - 🚫 Unreviewed machine translation of sensitive copy.
 - 🚫 An English-only legal page in a multilingual product.
+- 🚫 A hard space appended after the normal one instead of replacing it — the orphan comes back unnoticed.

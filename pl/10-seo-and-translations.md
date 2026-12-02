@@ -19,9 +19,16 @@
 7. **Języki RTL lustrzanie odwracają cały layout**, nie tylko tekst.
 8. **Mierz, co konwertuje** (Search Console, zanonimizowana analityka) i niech to wybiera następną stronę do napisania.
 9. **Core Web Vitals to sygnał rankingowy** → mierz i poprawiaj (→ [13](13-performance-frontend-and-sql.md)).
+10. **Łamanie tekstu jest częścią lokalizacji.** CSS (`text-wrap: balance` w nagłówkach, `pretty` w prozie) to tylko
+    siatka; reguły typograficzne języka (polskie jednoliterowe *a i o u w z*, liczba + jednostka, skrót + numer)
+    dostają **twarde spacje wstawiane automatycznie przy renderze** — na każdej stronie dla usera i w mailach. Spację
+    **zastępujesz, nigdy nie dopisujesz** (inaczej sierota po cichu wraca), znakiem U+00A0, nigdy w kodzie, tagach ani
+    `<head>`; test pada na twardej spacji, po której stoi zwykła. Przepis i wzorcowa implementacja:
+    [`skills/typography/`](../skills/typography/SKILL.md).
 
 ## Antywzorce
 - 🚫 Upychanie słów kluczowych; cienkie strony programatyczne.
 - 🚫 Strona wielojęzyczna bez `hreflang`.
 - 🚫 Nieprzejrzane tłumaczenie maszynowe wrażliwego copy.
 - 🚫 Strona prawna tylko po angielsku w produkcie wielojęzycznym.
+- 🚫 Twarda spacja dopisana za zwykłą zamiast ją zastąpić — sierota wraca niezauważona.
