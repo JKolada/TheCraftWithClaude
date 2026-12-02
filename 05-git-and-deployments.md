@@ -19,6 +19,9 @@
 3. **Orphans:** uncommitted work you didn't write (another session's) is **never swept into your commit or
    deploy** without confirmation — ask whether it's finished work or an experiment.
 4. **Commit messages in English**, what + why, `refs <id>` of the backlog item (`#N` with Issues; the PR's `fixes #N` closes it).
+5. **Vendored rules (`docs/rules/`) are updated, never edited.** An update arrives as its own branch/PR with the
+   changelog in the description — never straight to `main`; a MAJOR only with a human. Project-specific rules live
+   in the host's own `CLAUDE.md`/`docs/` — that is what makes full replacement of `docs/rules/` safe.
 
 ## Undo: you probably didn't lose it
 
@@ -143,4 +146,5 @@ Every change reaches `main` reviewed — solo, the reviewer is a deliberate seco
 - 🚫 Priorities kept in a document beside the tracker — a second copy that drifts.
 - 🚫 Dependencies in prose ("after #119") — invisible to every filter and graph.
 - 🚫 No deploy tag — "what's live?" becomes guesswork.
+- 🚫 A project rule patched into `docs/rules/` — the next update refuses or wipes it; it belongs in the project's `CLAUDE.md`.
 - 🚫 A deploy-script invariant with no test (`$(date)` expanded once → every backup overwrites the same file).

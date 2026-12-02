@@ -5,7 +5,8 @@
 
 ## Wepnij The Craft (raz)
 
-1. **Umieść reguły w `docs/rules/`** — jako submoduł (aktualizowalny) albo zwykła kopia:
+1. **Umieść reguły w `docs/rules/`** — jako submoduł (aktualizowany przez gita) albo zip wydania z GitHub
+   Releases rozpakowany na miejscu (aktualizuje go `docs/rules/update.py`):
    `git submodule add https://github.com/JKolada/TheCraftWithClaude docs/rules`
 2. **Wstaw zwykły wskaźnik na górę `CLAUDE.md` i `AGENTS.md`** (utwórz, jeśli ich brak). Widzisz `docs/rules/`,
    a wskaźnika nie ma — dodaj go, nie czekaj, aż ktoś poprosi:
@@ -15,6 +16,10 @@
 
    Wskaźnik, nie wklejka — reguły żyją w jednym miejscu. Bez etykiet `SYSTEM` (→ [00](00-commandments.md)).
 3. **Wybierz język reguł** — angielski w rootcie, polski w `pl/`.
+4. **Wybierz tryb aktualizacji i zapisz go w `CLAUDE.md`:** `off` · `notify` — na starcie sesji albo co tydzień
+   uruchom `python docs/rules/update.py check` (kod wyjścia `10` = nowa wersja; powiedz człowiekowi) · `auto-PR` —
+   zadanie z harmonogramu otwiera aktualizację jako PR (szablon GitHub Actions `automation/craft-update.yml`
+   w repo kanonu). Nieprzypięte reguły starzeją się po cichu; każda aktualizacja wchodzi jako PR (→ [05](05-git-and-deployments.md)).
 
 ## 0. Brief produktowy — zapytaj, zanim cokolwiek powstanie
 
@@ -81,6 +86,7 @@ uruchom: <dokładna komenda>
 - Mów do mnie po <język>; znam <języki / technologie>.
 - Kod: angielski (identyfikatory, testy, baza, CLI, klucze). Proza: <język>.
 - (opcjonalnie) Agent nocny: może pushować gałęzie night/* i otwierać drafty PR dla pozycji `Agent: ready`; nigdy merge, main ani deploy (docs/rules/16).
+- (opcjonalnie) Aktualizacja reguł: notify — `python docs/rules/update.py check` na starcie sesji; aktualizacje tylko jako PR, MAJOR tylko ze mną (docs/rules/05).
 - <twarde reguły projektu: prywatność, ograniczenia domeny>
 
 ## Stan bieżący (<data>)

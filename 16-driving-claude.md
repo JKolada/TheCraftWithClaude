@@ -36,7 +36,9 @@ exception, not a silent habit** (→ [00](00-commandments.md), departing from a 
    the criteria. The item's file is deleted only when a human merges.
 6. **Stop instead of improvising:** red tests after a few attempts, an unclear criterion or anything from the "ask"
    column → back to `open` with a note on what was missing. Never weaken a test to get green.
-7. **The morning report is the product** (→ [14](14-operational-resilience.md)): items taken, PRs, test results, what
+7. **Rules updates: check, don't merge:** the night agent may run `python docs/rules/update.py check` and, if
+   `CLAUDE.md` consents, open the update as a draft PR (→ [05](05-git-and-deployments.md)); never a MAJOR.
+8. **The morning report is the product** (→ [14](14-operational-resilience.md)): items taken, PRs, test results, what
    was refused and why, budget used.
 
 ## Anti-patterns

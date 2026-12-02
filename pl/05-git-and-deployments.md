@@ -19,6 +19,9 @@
 3. **Sieroty:** niezacommitowana praca, której nie pisałeś (innej sesji), **nigdy nie trafia do Twojego
    commita ani deployu** bez potwierdzenia — zapytaj, czy to skończona praca, czy eksperyment.
 4. **Opisy commitów po angielsku**, co + dlaczego, `refs <id>` pozycji backlogu (`#N` przy Issues; zamyka je `fixes #N` w PR).
+5. **Reguły wendorowane (`docs/rules/`) się aktualizuje, nigdy nie edytuje.** Aktualizacja przychodzi jako osobna
+   gałąź/PR z changelogiem w opisie — nigdy prosto na `main`; MAJOR tylko z człowiekiem. Reguły własne projektu żyją
+   w jego `CLAUDE.md`/`docs/` — dzięki temu pełna podmiana `docs/rules/` jest bezpieczna.
 
 ## Cofanie: najprawdopodobniej tego nie straciłeś
 
@@ -143,4 +146,5 @@ Każda zmiana trafia na `main` przejrzana — solo recenzentem jest świadomy dr
 - 🚫 Priorytety trzymane w dokumencie obok nośnika — druga kopia, która się rozjeżdża.
 - 🚫 Zależności w prozie („po #119") — niewidoczne dla każdego filtra i grafu.
 - 🚫 Brak tagu deployu — „co jest live?" staje się zgadywanką.
+- 🚫 Reguła projektu dopisana w `docs/rules/` — następna aktualizacja ją odrzuci albo zmiecie; jej miejsce to `CLAUDE.md` projektu.
 - 🚫 Niezmiennik skryptu deployu bez testu (`$(date)` rozwinięty raz → każdy backup nadpisuje ten sam plik).

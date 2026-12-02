@@ -36,7 +36,9 @@ wyjątek, nie cichy nawyk** (→ [00](00-commandments.md), odstępstwo od reguł
    z kryteriów. Plik pozycji znika dopiero, gdy człowiek zrobi merge.
 6. **Stop zamiast improwizacji:** czerwone testy po kilku próbach, niejasne kryterium albo cokolwiek z kolumny
    „zapytaj" → powrót do `open` z notatką, czego zabrakło. Nigdy nie osłabiaj testu, żeby było zielono.
-7. **Poranny raport jest produktem** (→ [14](14-operational-resilience.md)): wzięte pozycje, PR-y, wyniki testów,
+7. **Aktualizacja reguł: sprawdź, nie merguj:** agent nocny może uruchomić `python docs/rules/update.py check`
+   i, jeśli `CLAUDE.md` na to pozwala, otworzyć aktualizację jako draft PR (→ [05](05-git-and-deployments.md)); nigdy MAJOR.
+8. **Poranny raport jest produktem** (→ [14](14-operational-resilience.md)): wzięte pozycje, PR-y, wyniki testów,
    co odrzucone i dlaczego, zużyty budżet.
 
 ## Antywzorce

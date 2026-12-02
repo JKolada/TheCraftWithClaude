@@ -16,6 +16,33 @@ wpisowi poniżej. Każde wydanie tagujemy w gicie (`vMAJOR.MINOR.PATCH`) — Prz
 > rozumieniem). **MINOR** — nowy rozdział lub istotna nowa reguła. **PATCH** — doprecyzowanie,
 > przykład, literówka, drobna korekta.
 
+## 1.2.0 — 2026-12-02
+
+Automatyczne aktualizacje The Craft w projektach — także u osób, które pobrały paczkę z sieci.
+
+### Dodane
+- **`update.py` w paczce** (`docs/rules/update.py`, sama biblioteka standardowa Pythona 3.9+): `check` (kod `0` aktualne /
+  `10` jest nowsza wersja, `--json`) i `apply` (domyślnie na sucho, `--execute` wdraża). Weryfikuje sha256 paczki i jej
+  `manifest.json`, chroni przed zip-slip, odmawia przy lokalnych zmianach w `docs/rules/` (kod `2`, `--force`), przy
+  instalacji sprzed 1.2.0 wymaga `--adopt`, MAJOR tylko z `--allow-major` (kod `3`), submoduł aktualizuje się gitem (kod `4`);
+  `--branch`/`--commit` tworzy gałąź i jeden commit tylko w `docs/rules/` — nigdy nie wypycha.
+- **Wydania na GitHub Releases:** `the-craft-X.Y.Z.zip` (EN+PL), `the-craft-X.Y.Z-en.zip`, `SHA256SUMS`, `latest.json`
+  (wersja, adresy, sumy, notatki z CHANGELOG). Zip deterministyczny, z `manifest.json` (sha256 plików, tekst
+  normalizowany CRLF→LF). Buduje je `release.py` z taga (`--publish` → `gh release`).
+- **`automation/craft-update.yml`:** szablon GitHub Actions — co tydzień `check`, nowa wersja → gałąź
+  `craft/update-<wersja>` + PR z notatkami; MAJOR → issue dla człowieka, nigdy auto.
+- **Testy:** `test_update.py` (24 przypadki) i `test_release.py` (budowa z taga, zakazane pliki, warianty, manifest,
+  powtarzalność).
+
+### Zmienione
+- **[07]** instalacja: submoduł albo zip z Releases; **tryb aktualizacji** w `CLAUDE.md` (`off` / `notify` / `auto-PR`)
+  + opcjonalna linia w szkielecie.
+- **[05]** reguły wendorowane się aktualizuje, nie edytuje: aktualizacja jako osobna gałąź/PR z changelogiem, MAJOR tylko
+  z człowiekiem, reguły projektu w jego własnym `CLAUDE.md`. + antywzorzec.
+- **[16]** nocna zmiana może sprawdzić aktualizację i otworzyć ją jako draft PR; nigdy MAJOR.
+- **`docs/packaging.md`:** sekcja „Wydania i aktualizacje”; `update.py` i `manifest.json` w paczce.
+- **README:** instalacja z zipa i utrzymanie aktualności.
+
 ## 1.1.7 — 2026-12-02
 
 Nocna zmiana dla agenta bez nadzoru oraz przegląd spójności całości w obu językach.

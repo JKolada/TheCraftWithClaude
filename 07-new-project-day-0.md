@@ -5,7 +5,8 @@
 
 ## Wire The Craft in (once)
 
-1. **Place the rules in `docs/rules/`** — a submodule (updatable) or a plain copy:
+1. **Place the rules in `docs/rules/`** — a submodule (updated through git) or the release zip from GitHub
+   Releases unpacked in place (updated by `docs/rules/update.py`):
    `git submodule add https://github.com/JKolada/TheCraftWithClaude docs/rules`
 2. **Put a plain pointer at the top of `CLAUDE.md` and `AGENTS.md`** (create them if missing). If you see
    `docs/rules/` and the pointer isn't there — add it, don't wait to be asked:
@@ -15,6 +16,10 @@
 
    A pointer, not a paste — the rules live in one place. No `SYSTEM` labels (→ [00](00-commandments.md)).
 3. **Pick the rules' language** — English at the root, Polish in `pl/`.
+4. **Choose an update mode and write it in `CLAUDE.md`:** `off` · `notify` — at session start or weekly run
+   `python docs/rules/update.py check` (exit `10` = a new version; tell the human) · `auto-PR` — a scheduled job
+   opens the update as a PR (GitHub Actions template `automation/craft-update.yml` in the canon repo). Unpinned
+   rules age silently; every update lands as a PR (→ [05](05-git-and-deployments.md)).
 
 ## 0. Product brief — ask before anything is built
 
@@ -81,6 +86,7 @@ run: <exact command>
 - Talk to me in <language>; I know <languages / technologies>.
 - Code: English (identifiers, tests, DB, CLI, keys). Prose: <language>.
 - (optional) Night agent: may push night/* branches and open draft PRs for `Agent: ready` items; never merge, main or deploy (docs/rules/16).
+- (optional) Rules update: notify — `python docs/rules/update.py check` at session start; updates only as a PR, MAJOR only with me (docs/rules/05).
 - <project-specific hard rules: privacy, domain constraints>
 
 ## Current state (<date>)
