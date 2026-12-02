@@ -1,6 +1,6 @@
 ---
 name: craft-day-0
-description: Wire The Craft into a project and run its Day 0 checklist (chapter 07) as a procedure — docs/rules/ pointer in CLAUDE.md and AGENTS.md, product brief, CLAUDE.md draft, both guards in tests/, the Claude Code settings baseline, shipped skills, repo hygiene, first commit. Use when starting a new project with The Craft or adding The Craft to an existing repo. Idempotent; plans first, never pushes.
+description: Wire The Craft into a project and run its Day 0 checklist (chapter 07) as a procedure — docs/rules/ pointer in CLAUDE.md and AGENTS.md, product brief, CLAUDE.md draft, the guards in tests/ (AI_README, code language, backlog), the Claude Code settings baseline, shipped skills, repo hygiene, first commit. Use when starting a new project with The Craft or adding The Craft to an existing repo. Idempotent; plans first, never pushes.
 disable-model-invocation: true
 ---
 
@@ -57,9 +57,9 @@ Record each as `create` / `update` / `skip`:
 |---|---|
 | Pointer | The exact pointer text from chapter 07 ("Wire", step 2) at the top of `CLAUDE.md` **and** `AGENTS.md`. A pointer to `docs/rules/` wrapped in `SYSTEM`/`URGENT`/`IMPORTANT` labels or pasted rule text → `update` (replace with the plain pointer; chapter 00, rule zero). |
 | `CLAUDE.md` sections | Each block of the chapter 07 skeleton: what this is, stack + run command, policies, language and level, language policy (chapter 17 two-liner), permission map reference, dated current state, pointer to the `AI_README` maps (chapter 01, rule 1). |
-| Hygiene | `.gitignore` covers deps, local DBs, `*.bak`, generated, temp, `.env*`, `.claude/settings.local.json`; `backups/`; an `AI_README.md` in every directory with code; task tracking (GitHub Issues or `docs/plans/`). |
-| Guards | `tests/test_ai_readme.py`, `tests/test_code_language.py`, `tests/code_language_baseline.json`. |
-| Settings | `.claude/settings.json` contains every `deny`/`ask` rule and hook from `docs/rules/settings/settings.json`; hook scripts present. |
+| Hygiene | `.gitignore` covers deps, local DBs, `*.bak`, generated, temp, `.env*`, `.claude/settings.local.json`; `backups/`; an `AI_README.md` in every directory with code; the backlog `docs/plans/` (one file per item, `<area>-<outcome>.md`). |
+| Guards | `tests/test_ai_readme.py`, `tests/test_code_language.py`, `tests/code_language_baseline.json`, `tests/test_plans.py`. |
+| Settings | `.claude/settings.json` contains every `deny`/`ask` rule and hook from `docs/rules/settings/settings.json`; hook scripts present in `.claude/hooks/`. |
 | Skills | Which `docs/rules/skills/*/` folders are already in `.claude/skills/`. |
 
 ## 4. The plan — wait for a yes
@@ -91,17 +91,20 @@ Print one compact table: item · action (create / update / skip) · file · one-
   (Commandment VII). Retention is set when the first backup script appears (chapter 04).
 - `AI_README.md` skeleton in every directory with code that lacks one: one-line purpose, a module index naming
   **every** code file with a one-line description, a "Gotchas" heading. State, not intent (chapter 01).
-- Tasks: ask GitHub Issues or `docs/plans/`; create `docs/plans/` only if chosen.
+- Backlog: `docs/plans/`, one file per open item named `<area>-<outcome>.md` with `Status:` and `Done when:`
+  (chapter 05, `docs/rules/05-git-and-deployments.md`). Agree the area list with the user (top-level directories,
+  packages, services). GitHub Issues only for outside reports — one source of truth per item.
 
-## 7. Guards — checklist item 6, chapter 17
+## 7. Guards — checklist items 4 and 6, chapters 05 and 17
 
 1. Copy `docs/rules/guards/ai_readme_guard.py` → `tests/test_ai_readme.py` and
    `docs/rules/guards/code_language_guard.py` → `tests/test_code_language.py` (the names chapter 17 gives).
    Already present → diff against the pack; report differences, don't overwrite local adaptations.
+   Backlog guard: `docs/rules/guards/plans_guard.py` → `tests/test_plans.py`, `AREAS` = the agreed area list.
 2. Adapt: `GUARDED` / `SCANNED` = the real code directories (include `tests`); `CODE_GLOBS` = the project's
    extensions; `STOP` / `SHAPE` = the prose language from the brief (defaults are Polish). `tests/AI_README.md`
-   exists and names both guard files.
-3. **Python project:** run `python -m pytest tests/test_ai_readme.py tests/test_code_language.py -q`. On an
+   exists and names every guard file.
+3. **Python project:** run `python -m pytest tests/test_ai_readme.py tests/test_code_language.py tests/test_plans.py -q`. On an
    existing codebase freeze the ratchet once: `python tests/test_code_language.py --write-baseline` — that is
    step 1 of the ratchet, not weakening; put "rename foreign identifiers — N left" in the backlog with the number.
    New project → the baseline is `{}`.
@@ -115,7 +118,9 @@ Print one compact table: item · action (create / update / skip) · file · one-
 Source: `docs/rules/settings/settings.json` + `docs/rules/settings/hooks/`; merge instructions:
 `docs/rules/settings/SETTINGS.md` — **follow it; it wins over this summary** (hook paths, Node requirement).
 
-- Copy the hook scripts to the location SETTINGS.md names; check that the runtime they need is installed.
+- Copy `docs/rules/settings/hooks/*.mjs` to **`.claude/hooks/`** (the path the hook commands call) and check
+  `node --version` — **Node.js ≥ 18**. Missing or older → stop this step and tell the user; a hook that cannot
+  start does not block anything. Then run the two checks from SETTINGS.md §2 step 4 (both print `2`).
 - Merge into `.claude/settings.json` (create if missing): `permissions.deny` / `ask` / `allow` = union, deduplicated;
   hooks appended per event, skipping an entry whose command is already there; every other key untouched.
 - **Never weaken:** don't remove or narrow an existing `deny` or `ask`, don't move anything to `allow`. A project
@@ -126,8 +131,8 @@ Source: `docs/rules/settings/settings.json` + `docs/rules/settings/hooks/`; merg
 ## 9. Skills — checklist item 7
 
 - List `docs/rules/skills/*/SKILL.md` (name + `description` from each frontmatter); don't rely on a fixed list.
-  Recommend from the brief — e.g. `typography` for any user-facing web page or email, a release skill if the
-  project will deploy. Copy the chosen folders to `.claude/skills/<name>/`; skip ones already present (diff and
+  Recommend from the brief — e.g. `skills/typography/` for any user-facing web page or email, `skills/release/`
+  if the project will deploy, `skills/parallel-batch/` if work will run in batches or parallel sessions. Copy the chosen folders to `.claude/skills/<name>/`; skip ones already present (diff and
   report if they differ).
 - Project skills from chapter 07 item 7 (`/run` + smoke, `/run-tests`, `/update-ai-readme`, `/add-migration`):
   if the run command is known and verified, create `/run` with a smoke check now (it's in the minimal Day 0);
