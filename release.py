@@ -36,7 +36,8 @@ CHAPTER_RE = re.compile(r"^\d\d-[^/]+\.md$")
 SKIP_PARTS = {"__pycache__", ".DS_Store", "Thumbs.db"}
 
 # --- manifest hashing: keep identical to update.py ------------------------------------------
-TEXT_EXTS = {".md", ".py", ".js", ".json", ".html", ".txt", ".yml", ".yaml", ".css"}
+TEXT_EXTS = {".md", ".py", ".js", ".mjs", ".cjs", ".ts", ".json", ".html", ".css", ".svg", ".txt", ".csv",
+             ".yml", ".yaml", ".toml", ".ini", ".cfg", ".sh", ".ps1", ".xml"}
 
 
 def file_hash(name, data):
@@ -197,6 +198,16 @@ def build(version=None, ref=None):
     return out, version, assets, notes
 
 
+def short_path(c):
+    """Relative path for display; a temp file on another drive (Windows) stays absolute."""
+    if not os.path.isabs(c):
+        return c
+    try:
+        return os.path.relpath(c, ROOT)
+    except ValueError:
+        return c
+
+
 def publish(version, assets, notes):
     tag = "v" + version
     if shutil.which("gh") is None:
@@ -211,7 +222,7 @@ def publish(version, assets, notes):
             f.write(notes + "\n")
         cmd = ["gh", "release", "create", tag] + assets + [
             "--verify-tag", "--title", "The Craft %s" % version, "--notes-file", notes_path]
-    print("running: " + " ".join(os.path.relpath(c, ROOT) if os.path.isabs(c) else c for c in cmd))
+    print("running: " + " ".join(short_path(c) for c in cmd))
     r = subprocess.run(cmd, cwd=ROOT)
     if not exists:
         shutil.rmtree(tmp, ignore_errors=True)

@@ -14,7 +14,8 @@ import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 UPDATER = os.path.join(HERE, "update.py")
-TEXT_EXTS = {".md", ".py", ".js", ".json", ".html", ".txt", ".yml", ".yaml", ".css"}
+TEXT_EXTS = {".md", ".py", ".js", ".mjs", ".cjs", ".ts", ".json", ".html", ".css", ".svg", ".txt", ".csv",
+             ".yml", ".yaml", ".toml", ".ini", ".cfg", ".sh", ".ps1", ".xml"}
 
 
 def content_hash(name, data):
@@ -31,6 +32,7 @@ def package_files(version, variant="full", extra=None):
         "AI_README.md": ("# AI README %s\n" % version).encode(),
         "00-commandments.md": ("# Commandments %s\n" % version).encode(),
         "guards/guard_example.py": b"print('guard')\n",
+        "skills/typography/typography.mjs": b"export const x = 1;\nexport const y = 2;\n",
         "public/logo.png": b"\x89PNG\r\n\x1a\nbinary-%s" % version.encode(),
     }
     if variant == "full":
@@ -79,7 +81,7 @@ def make_install(path, version, variant="full", manifest=True, crlf=False):
     for rel, data in files.items():
         full = os.path.join(path, *rel.split("/"))
         os.makedirs(os.path.dirname(full), exist_ok=True)
-        if crlf and rel.endswith(".md"):
+        if crlf and os.path.splitext(rel)[1] in TEXT_EXTS:
             data = data.replace(b"\n", b"\r\n")
         with open(full, "wb") as f:
             f.write(data)

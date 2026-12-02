@@ -30,7 +30,8 @@ import urllib.request
 import zipfile
 
 DEFAULT_SOURCE = "https://github.com/JKolada/TheCraftWithClaude/releases/latest/download/latest.json"
-TEXT_EXTS = {".md", ".py", ".js", ".json", ".html", ".txt", ".yml", ".yaml", ".css"}
+TEXT_EXTS = {".md", ".py", ".js", ".mjs", ".cjs", ".ts", ".json", ".html", ".css", ".svg", ".txt", ".csv",
+             ".yml", ".yaml", ".toml", ".ini", ".cfg", ".sh", ".ps1", ".xml"}
 IGNORED_NAMES = {"__pycache__", ".DS_Store"}
 MANIFEST = "manifest.json"
 TIMEOUT = 30

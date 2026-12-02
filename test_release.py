@@ -18,7 +18,8 @@ import unittest
 import zipfile
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-TEXT_EXTS = {".md", ".py", ".js", ".json", ".html", ".txt", ".yml", ".yaml", ".css"}
+TEXT_EXTS = {".md", ".py", ".js", ".mjs", ".cjs", ".ts", ".json", ".html", ".css", ".svg", ".txt", ".csv",
+             ".yml", ".yaml", ".toml", ".ini", ".cfg", ".sh", ".ps1", ".xml"}
 FORBIDDEN_TOP = {"CLAUDE.md", "AGENTS.md", "README.md", "CHANGELOG.md", "add_chapter.py", "release.py",
                  "test.py"}
 FORBIDDEN_DIRS = {"docs", "automation", ".claude", "__pycache__", "dist", "en"}
