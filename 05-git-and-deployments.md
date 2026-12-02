@@ -44,21 +44,31 @@ Only three commands destroy work — and only **uncommitted** work: `git reset -
 
 1. **One task = one issue**: title = outcome, body = context + acceptance criteria. The issue number ties
    branch, commits and PR together; the **PR/merge** closes it, not a work-branch commit.
-2. **Short branches** (`feat/NN-cart`, `fix/NN-login`) living hours–days; small PRs; merge, delete, sync
-   with `main` often.
+2. **Short branches** (`feat/NN-cart`, `fix/NN-login`) living hours–days; small diffs (a PR in a team); merge,
+   delete, sync with the integration branch often.
 3. **Diff before merging into the deploy branch** — a merge ships *every* commit on the source, including
    other sessions' work: `git log <deploy>..<source> --oneline`. An urgent isolated fix is **cherry-picked**.
 4. **After any cherry-pick, verify the result:** `git diff <deploy-base> HEAD --stat` must show only your
    change — a 3-way fallback can drag in a neighbour's hunk (a stray `require` → boot crash → 502).
 5. **One concurrent session = one `git worktree`**, never two sessions in one checkout (→ [16](16-driving-claude.md)).
+6. **Solo, parallel work runs as a batch.** Cut a batch branch from the integration branch (`develop`, or `main`
+   without one); each parallel session gets its own branch + worktree cut from the batch. A reviewer session with
+   **fresh context** reads each branch's diff and merges it into the batch; the green batch merges into the
+   integration branch with `--no-ff`. No PR ceremony solo (→ [`skills/parallel-batch/`](skills/parallel-batch/SKILL.md)).
+7. **Shared files are touched only at integration** — changelog, version, indexes, generated files. Workers stay
+   in disjoint files; the reviewer updates the shared ones once, after the merges.
+8. **In a team, nobody merges their own work** — every branch goes through a PR and human review. The agent may
+   open the PR and answer review comments; it does not merge.
+9. **Merging locally is free; push and deploy still wait for the explicit yes** (→ VI, [06](06-collaboration-and-memory.md)).
 
 **Branching grows with the project — add each rung when a metric forces it:**
-1. Solo, no live users → just `main`, committed to with discipline.
+1. Solo, no live users → just `main`, committed to with discipline; parallel sessions → a batch cut from `main` (rule 6).
 2. First production deploy → every change on a short branch, reviewed, merged to an always-deployable `main`, deploy tagged.
 3. More people / parallel streams → `develop` for integration, releases `develop → main`, verified on a
    preprod copy of prod first (→ [18](18-release-rehearsal.md)).
 
-Every change reaches `main` reviewed — solo, the reviewer is a deliberate second pass over the diff.
+Every change reaches the integration branch reviewed — solo, by a fresh-context reviewer session (or a deliberate
+second pass over your own diff); in a team, by a human on the PR.
 
 ## Deployments — the overriding policy
 
@@ -87,6 +97,9 @@ Every change reaches `main` reviewed — solo, the reviewer is a deliberate seco
 - 🚫 Deploying without reconciling local ⇄ `origin` — unpushed commits silently don't ship.
 - 🚫 Merging a shared branch into the deploy branch without reading what it brings.
 - 🚫 A long-lived "big refactor" branch; an "everything at once" PR.
+- 🚫 Parallel sessions sharing one branch or one checkout — each needs its own branch + worktree.
+- 🚫 Workers editing the shared files (changelog, version, index) — every branch then conflicts with every other.
+- 🚫 The author merging its own work unreviewed — solo, the reviewer is a fresh session; in a team, no self-merge.
 - 🚫 Working without an issue — the "why" is gone a month later.
 - 🚫 No deploy tag — "what's live?" becomes guesswork.
 - 🚫 A deploy-script invariant with no test (`$(date)` expanded once → every backup overwrites the same file).
