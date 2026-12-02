@@ -16,6 +16,30 @@ wpisowi poniżej. Każde wydanie tagujemy w gicie (`vMAJOR.MINOR.PATCH`) — Prz
 > rozumieniem). **MINOR** — nowy rozdział lub istotna nowa reguła. **PATCH** — doprecyzowanie,
 > przykład, literówka, drobna korekta.
 
+## 1.1.7 — 2026-12-02
+
+Nocna zmiana dla agenta bez nadzoru oraz przegląd spójności całości w obu językach.
+
+### Dodane
+- **[16] Nocna zmiana:** agent pracuje na backlogu w nocy jako **zadeklarowany wyjątek** — pisemna zgoda w
+  `CLAUDE.md` projektu, tylko pozycje `Agent: ready` wg priorytetu, okno i budżet jako konfiguracja (z realnie
+  pozostałego budżetu), jeden agent = jedna pozycja = jeden worktree, niezależny agent-recenzent, wynik jako
+  **draft PR** (nigdy merge, `main` ani deploy), stop zamiast improwizacji, **poranny raport** jako produkt. + 2 antywzorce.
+- **[05] `Agent: ready`:** kryteria kwalifikacji (S/M, Zakładając/gdy/wtedy, bez blokady i decyzji człowieka, nic
+  z kolumn „zapytaj"/„nigdy"); ustawia wyłącznie właściciel.
+- **[06]** jedyny trwały wyjątek od środkowej kolumny mapy uprawnień: push `night/*` + draft PR, tylko z pisemną zgodą.
+- **[14]** przebieg agenta bez nadzoru to zadanie cykliczne: runner w chmurze/na serwerze, brak raportu = alarm.
+- **[07]** szkielet `CLAUDE.md`: opcjonalna linia zgody dla agenta nocnego; strażnik planów w kroku testów.
+- **`guards/plans_guard.py`:** `Agent: ready` nie może stać przy pozycji `blocked`.
+
+### Zmienione (przegląd spójności EN ↔ PL)
+- **Logika:** [05] `refs <id>` zamiast samego `#N` (spójnie z backlogiem w plikach) i pełny opis strażnika planów;
+  [17] „dwaj strażnicy z tego rozdziału" — trzeci (`plans_guard`) należy do 05; [03] kryteria historyjki to pierwsze
+  testy; [intro] koordynacja = backlog, nie „issues"; brakujący wiersz `docs/` w `pl/AI_README`; liczby odświeżone.
+- **Język (PL):** jednolicie „użytkownik" zamiast „user" (53 miejsca; „User Story" i nazwy techniczne bez zmian,
+  `User-Agent` zostaje); „Zakładając / gdy / wtedy" zamiast „Dano…" (zgodne z polskimi słowami kluczowymi Gherkina);
+  wzorzec nazwy testu po angielsku także w PL; poprawione kalki („boxie", „stageują", „Tykanie", „Skacz", „mało").
+
 ## 1.1.6 — 2026-12-02
 
 Priorytet, zależności i hierarchia pracy — wnioski z analizy backlogu WhiskyPolska (42 issues: priorytety

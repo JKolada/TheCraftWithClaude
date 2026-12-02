@@ -45,7 +45,8 @@ pasted as the first message. The brief view in the reader generates it.
    (→ [05](05-git-and-deployments.md)); `docs/reports/` for dated audits and reviews.
 5. **`AI_README.md` in every directory with code**; `docs/` for architecture and data model.
 6. **Tests:** a test skeleton + a smoke test with markers; Playwright on a separate port if there's a UI;
-   **both guards from [17](17-language-and-guards.md) in the first commit**, baseline committed.
+   **both guards from [17](17-language-and-guards.md) in the first commit**, baseline committed — plus the plans guard
+   when the backlog lives in files (→ [05](05-git-and-deployments.md)).
 7. **Skills:** `/run` + smoke, `/run-tests`, `/update-ai-readme`, `/add-migration` (→ [02](02-skills-and-refactoring.md)).
 8. **Data:** forward-only migrations, a `backups/` directory with retention, dry-run by default (→ [04](04-scripts-and-databases.md)).
 9. **Before the first real user:** global error handler and a 500 that leaks nothing, timeouts on every
@@ -79,6 +80,7 @@ run: <exact command>
 - Dry-run by default. Prod is sacred; user data is inviolable.
 - Talk to me in <language>; I know <languages / technologies>.
 - Code: English (identifiers, tests, DB, CLI, keys). Prose: <language>.
+- (optional) Night agent: may push night/* branches and open draft PRs for `Agent: ready` items; never merge, main or deploy (docs/rules/16).
 - <project-specific hard rules: privacy, domain constraints>
 
 ## Current state (<date>)

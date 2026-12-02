@@ -28,13 +28,14 @@ Code: English (identifiers, tests, DB, CLI, keys). Prose: Polish (docs, comments
 5. **A rule without a guard is a wish.** One session shipped 95 of 98 commits without touching the index
    it was told to update. Rules that must survive a long session are enforced by the test suite.
 
-## The two guards (ready-made in `guards/`)
+## The two guards of this chapter (ready-made in `guards/`)
 
 Copy them into the project's `tests/` as `test_ai_readme.py` and `test_code_language.py`, adjust the
 directory lists, run them, commit the baseline — in the **first commit** (→ [07](07-new-project-day-0.md)).
 They are **pytest reference implementations**: a Python project copies them; a Go, Rust, Kotlin or TypeScript
 project ports the same spec to its own test runner (the index guard needs only file globs; the language guard
-needs that language's identifier parser or linter). The rule is the spec, not the Python file.
+needs that language's identifier parser or linter). The rule is the spec, not the Python file. (The third file in `guards/`, `plans_guard.py`, belongs to the backlog
+rule → [05](05-git-and-deployments.md).)
 
 - **[`guards/ai_readme_guard.py`](guards/ai_readme_guard.py)** — every directory with code has an
   `AI_README.md`; **every module is named in it**; a **20 kB ceiling** (past it the index stops being an index —

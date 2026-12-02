@@ -18,7 +18,7 @@
    `git diff HEAD` is CRLF noise, not work — don't commit it.
 3. **Orphans:** uncommitted work you didn't write (another session's) is **never swept into your commit or
    deploy** without confirmation — ask whether it's finished work or an experiment.
-4. **Commit messages in English**, what + why, `refs #N` / `fixes #N`.
+4. **Commit messages in English**, what + why, `refs <id>` of the backlog item (`#N` with Issues; the PR's `fixes #N` closes it).
 
 ## Undo: you probably didn't lose it
 
@@ -68,7 +68,8 @@ only if it lives where every session can read it (→ [06](06-collaboration-and-
    `docs/reports/<YYYY-MM-DD>-<topic>.md`, never edited afterwards; designs and architecture → `docs/` or an
    ADR; generated artifacts (dry-run plans, JSON) live next to the scripts that use them.
 10. **A guard enforces the shape:** [`guards/plans_guard.py`](guards/plans_guard.py) — layout, declared area,
-    `Status:` and `Done when:`, no shared list, grandfathered legacy ids listed explicitly.
+    `Status:`, `Priority:` and `Done when:`, `Type:` and `Agent:` when present, the WIP limit, no shared list,
+    grandfathered legacy ids listed explicitly.
 
 **Priority, dependencies and the work hierarchy:**
 1. **The backlog item is a Feature** — a shippable capability (days, one branch, one PR). Above it an **Epic**:
@@ -84,6 +85,10 @@ only if it lives where every session can read it (→ [06](06-collaboration-and-
    copy drifts. **At most 3 items `in progress`** at a time.
 4. **Only hard blockers are dependencies:** `Status: blocked (<id>)` in a file, the native "blocked by" link in
    Issues. "Related to" is not a dependency; a dependency graph is derived from the data, never drawn by hand.
+5. **`Agent: ready` marks work an unattended agent may take** (→ [16](16-driving-claude.md), *Night shift*): size S/M,
+   Given/When/Then criteria, not blocked, no human decision pending, and nothing from the "ask" or "never"
+   columns of the permission map (prod, user data, migrations, secrets, payments, legal, outside contact).
+   **Only the owner sets it** — never the agent, never the author of an outside report.
 
 **Short branches** living hours–days; small PRs; merge, delete, sync with `main` often:
 1. **Diff before merging into the deploy branch** — a merge ships *every* commit on the source, including

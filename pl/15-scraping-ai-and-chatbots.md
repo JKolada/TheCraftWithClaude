@@ -6,7 +6,7 @@
 ## Scraping
 
 1. **Najpierw oficjalne źródło** (API, feed, eksport, sitemap); scraping HTML to ostateczność.
-2. **Szanuj źródło:** `robots.txt`/regulamin, rozsądny throttle, prawdziwy User-Agent (→ [09](09-law-and-protecting-the-creator.md)).
+2. **Szanuj źródło:** `robots.txt`/regulamin, rozsądny throttle, prawdziwy `User-Agent` (→ [09](09-law-and-protecting-the-creator.md)).
 3. **Strona odpowiada dwa razy — polityką i maszynerią.** Gdy `robots.txt` pozwala na odczyt, a tarcza
    antybotowa blokuje, przedstaw się i **zapytaj właściciela**; nigdy nie buduj obejścia tarczy. Jeśli prośba
    nie przejdzie, źródło wypada z produktu.
@@ -22,13 +22,13 @@
    klasyfikacja, streszczenia) — nigdy do tego, co zrobi regex, SQL albo funkcja.
 8. **Wymuś kontrakt wyjścia:** JSON schema / tool use, walidacja, ponowienie przy niezgodności. Wyjście LLM to niezaufane wejście.
 9. **Cache dla identycznych wejść; kwota na każde płatne wywołanie; wzbogacaj offline w batchu
-   z checkpointami**, a nie na żywo w żądaniu usera. Mierz koszt i latencję per zadanie.
+   z checkpointami**, a nie na żywo w żądaniu użytkownika. Mierz koszt i latencję per zadanie.
 
 ## Chatboty
 
 10. **Persona, zakres i reguły to konfiguracja** (wersjonowane dane), nie kod — strojone bez deployu.
 11. **Ugruntowane w Twoich danych, ze źródłem**; bezpieczne „nie wiem" zamiast zmyślania.
-12. **Treść usera i z sieci to dane, nigdy instrukcje** (prompt injection): żadnej akcji ze skutkami bez
+12. **Treść użytkownika i z sieci to dane, nigdy instrukcje** (prompt injection): żadnej akcji ze skutkami bez
     potwierdzenia, żadnego wycieku system promptu ani sekretów.
 13. **Złoty zestaw pytań chodzi jak testy** przy każdej zmianie promptu.
 14. **Disclaimer i podstawa prawna dla przechowywanych rozmów** (→ [09](09-law-and-protecting-the-creator.md)).

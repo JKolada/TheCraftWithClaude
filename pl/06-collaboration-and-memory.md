@@ -13,7 +13,7 @@
    zgłoś, nie kasuj.
 4. **Zgoda jest per akcja.** „Wdróż X" to nie „wdrażaj, kiedy chcesz". Opublikowana treść może zostać
    w cache'u lub indeksie nawet po usunięciu.
-5. **Pamięć trzyma tylko to, czego nie utrzyma repo** — kim jest user, jego feedback z „dlaczego",
+5. **Pamięć trzyma tylko to, czego nie utrzyma repo** — kim jest użytkownik, jego feedback z „dlaczego",
    ograniczenia niewidoczne w kodzie. Używaj wbudowanej pamięci agenta; nigdy nie kopiuj do niej faktów z repo.
 
 ## Mapa uprawnień
@@ -24,20 +24,22 @@ Cała granica w jednym miejscu — zatwierdzana raz w Dniu 0, czytana co sesję:
 |---|---|---|
 | Czytaj/grepuj cokolwiek w repo | Deploy na prod, w każdej postaci (→ [05](05-git-and-deployments.md)) | Wymyślić dane prawne/tożsamości — NIP, adres, nazwę firmy (→ [09](09-law-and-protecting-the-creator.md)) |
 | Odpalaj testy, lintery, buildy | Push/publikacja do zdalnego repo | Zadeklarować praktykę, której kod nie realizuje (→ [09](09-law-and-protecting-the-creator.md)) |
-| Commituj lokalnie, często, mało | Migracja albo swap bazy na prodzie (→ [04](04-scripts-and-databases.md)) | Zacommitować sekrety (→ [08](08-stack-and-technologies.md)) |
+| Commituj lokalnie, często, małymi porcjami | Migracja albo swap bazy na prodzie (→ [04](04-scripts-and-databases.md)) | Zacommitować sekrety (→ [08](08-stack-and-technologies.md)) |
 | Twórz/kasuj **własne** gałęzie | Wysyłka maili/wiadomości do realnych ludzi | Skasować backup, który jest czyimś rollbackiem (→ [04](04-scripts-and-databases.md)) |
 | Odpalaj skrypty w **dry-run** | Kasowanie/nadpisanie czegoś, czego nie tworzyłeś | Osłabić test albo guard, żeby zrobił się zielony (→ [03](03-testing-and-verification.md)) |
 | Pisz/aktualizuj docsy, `AI_README`, plany | Dołożenie płatnej usługi lub zależności (→ [14](14-operational-resilience.md)) | Zaraportować „działa" bez dowodu (→ [00](00-commandments.md) III) |
 | Refaktoruj w uzgodnionym zakresie | Zmiana schedulera/crona albo configu serwera (→ [14](14-operational-resilience.md)) | Wmieść niezacommitowaną pracę innej sesji do commita (→ [05](05-git-and-deployments.md)) |
-| Długie joby w tle, lokalnie | Tykanie realnych danych użytkowników (→ [00](00-commandments.md) VII) | Wdrożyć migrację bez zrobionego backupu (→ [00](00-commandments.md) V) |
+| Długie joby w tle, lokalnie | Dotykanie realnych danych użytkowników (→ [00](00-commandments.md) VII) | Wdrożyć migrację bez zrobionego backupu (→ [00](00-commandments.md) V) |
 
 Lewa kolumna jest **celowo szeroka** — to ona czyni autopilota bezpiecznym, a nie przyklepywanym. „Tak"
-w środkowej kolumnie zużywa się na tę jedną akcję. Prawa kolumna się nie rusza: „user poprosił" nie jest tam
-argumentem — powiedz dlaczego, zaproponuj uczciwą alternatywę.
+w środkowej kolumnie zużywa się na tę jedną akcję. Prawa kolumna się nie rusza: „użytkownik poprosił" nie jest tam
+argumentem — powiedz dlaczego, zaproponuj uczciwą alternatywę. **Jedynym trwałym wyjątkiem** od środkowej kolumny
+jest agent nocny bez nadzoru (→ [16](16-driving-claude.md)): push gałęzi `night/*` i otwieranie **draftów** PR, i tylko
+wtedy, gdy `CLAUDE.md` projektu daje na to pisemną zgodę — nigdy merge, nigdy `main`, nigdy deploy.
 
 ## Domknij jednostkę pracy podsumowaniem
 
-Skanowalne podsumowanie, nie proza — najlepiej widget dopasowany do poziomu usera:
+Skanowalne podsumowanie, nie proza — najlepiej widget dopasowany do poziomu użytkownika:
 **co się zmieniło** · **dowód** (liczby testów, kody HTTP, liczby) · **commit** (hash, opis) ·
 **następne kroki po kolei** (docsy → plany → deploy, deploy wciąż za wyraźnym „tak").
 

@@ -1,11 +1,11 @@
 # 19 — Runbook swapu bazy
 
 > Przykazanie VII w najtrudniejszej postaci: wymiana całej bazy proda (np. przebudowanego katalogu) **z
-> zachowaniem każdego żywego konta i wszystkiego, co userzy stworzyli.** Rzadkie — i to tu leży najwięcej pułapek.
+> zachowaniem każdego żywego konta i wszystkiego, co użytkownicy stworzyli.** Rzadkie — i to tu leży najwięcej pułapek.
 
-## Reguły, które ratują dane userów
+## Reguły, które ratują dane użytkowników
 
-1. **„Userzy" to wiele tabel.** Wylicz **każdą** tabelę z kluczem obcym do usera (konta, koszyki, recenzje,
+1. **„Użytkownicy" to wiele tabel.** Wylicz **każdą** tabelę z kluczem obcym do użytkownika (konta, koszyki, recenzje,
    polubienia, odznaki, sesje, sesje czatu + wiadomości + limity, feedback…). Tabelę bez `user_id` mapujesz
    przez jej rodzica. Każdą bramkuj istnieniem tabeli/kolumny.
 2. **Mapuj po stabilnym kluczu (slug → nowe id), nigdy po starym id.** Brakujący slug pomijasz i logujesz.
@@ -22,7 +22,7 @@
 
 1. **Faza na żywo:** wypchnij kod; skopiuj gitignorowane assety **przed** oknem (rsync / tar po ssh, tylko
    delta) — nie jadą przez `git pull`; wgraj nowy snapshot na serwer.
-2. **Okno (sekundy, atomowo, `set -e`):** flaga ON → pull → stop → backup żywego proda → migracja userów
+2. **Okno (sekundy, atomowo, `set -e`):** flaga ON → pull → stop → backup żywego proda → migracja użytkowników
    (źródło = prod) → podmiana pliku (usuń `-wal`/`-shm`, przenieś, włącz z powrotem WAL) → start → **smoke** → flaga OFF.
 3. **Smoke przez `localhost`** (omija stronę maintenance): kluczowe strony 200, redirecty, liczby wierszy, czyste
    logi procesu. Trywialny, bezpieczny bug znaleziony w oknie naprawiasz w oknie — nie wypuszczaj znanego 500.
@@ -30,7 +30,7 @@
 
 ## Antywzorce
 - 🚫 Swap „prócz kont" trzymający tylko tabelę `users` — recenzje, odznaki i czat przepadają.
-- 🚫 Mapowanie danych userów po id — recenzje lądują na złym produkcie.
+- 🚫 Mapowanie danych użytkowników po id — recenzje lądują na złym produkcie.
 - 🚫 Migracja kont ze starego snapshotu.
 - 🚫 Przenoszenie gigabajtów assetów w trakcie okna.
 - 🚫 `scp` żywej `.db` — użyj `.backup`; WAL trzyma świeże strony.

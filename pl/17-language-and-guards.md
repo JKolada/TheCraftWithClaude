@@ -8,7 +8,7 @@
 | Warstwa | Język |
 |---|---|
 | **Kod** — identyfikatory (moduły, klasy, funkcje, zmienne, fixture'y, **nazwy testów**), nazwy plików kodu, tabele i kolumny bazy, flagi CLI, klucze configu i API, wartości enumów/stanów, klucze logów, opisy commitów | **angielski, zawsze** |
-| **Proza** — docsy, plany, `AI_README`, komentarze, docstringi, tekst dla usera | **język projektu**, zadeklarowany raz w `CLAUDE.md` |
+| **Proza** — docsy, plany, `AI_README`, komentarze, docstringi, tekst dla użytkownika | **język projektu**, zadeklarowany raz w `CLAUDE.md` |
 
 ```
 # CLAUDE.md
@@ -19,7 +19,7 @@ Code: English (identifiers, tests, DB, CLI, keys). Prose: Polish (docs, comments
 
 1. **Angielski kod to język ekosystemu** — narzędzia, autouzupełnianie, błędy i następny inżynier mówią nim;
    identyfikator w języku natywnym transliteruje się na trzy różne sposoby.
-2. **Testy to kod.** `test_<podmiot>_<warunek>_<oczekiwanie>` po angielsku; *dlaczego* (incydent, data, koszt)
+2. **Testy to kod.** `test_<subject>_<condition>_<expected>` (podmiot, warunek, oczekiwany wynik) po angielsku; *dlaczego* (incydent, data, koszt)
    trafia do docstringa, w języku prozy.
 3. **Żadnych mieszanych identyfikatorów** (`test_cost_NIE_ISTNIEJE_in_window`) — nieczytelne i niegrepowalne.
 4. **Nazwy, które drukuje narzędzie, zostają po angielsku wewnątrz prozy** — komenda, flaga, status, plik
@@ -28,13 +28,14 @@ Code: English (identifiers, tests, DB, CLI, keys). Prose: Polish (docs, comments
 5. **Reguła bez strażnika to życzenie.** Jedna sesja wypuściła 95 z 98 commitów bez dotknięcia indeksu,
    który miała aktualizować. Reguły, które mają przeżyć długą sesję, egzekwuje suite testów.
 
-## Dwa strażniki (gotowe w `guards/`)
+## Dwaj strażnicy z tego rozdziału (gotowi w `guards/`)
 
 Skopiuj je do `tests/` projektu jako `test_ai_readme.py` i `test_code_language.py`, dopasuj listy katalogów,
-odpal, zacommituj baseline — w **pierwszym commicie** (→ [07](07-new-project-day-0.md)).
+uruchom je, zacommituj baseline — w **pierwszym commicie** (→ [07](07-new-project-day-0.md)).
 To **referencyjne implementacje w pyteście**: projekt w Pythonie je kopiuje; projekt w Go, Rust, Kotlinie albo
 TypeScripcie przenosi tę samą specyfikację do własnego test runnera (strażnik indeksu potrzebuje tylko globów
-plików; strażnik języka — parsera identyfikatorów albo lintera danego języka). Regułą jest specyfikacja, nie plik w Pythonie.
+plików; strażnik języka — parsera identyfikatorów albo lintera danego języka). Regułą jest specyfikacja, nie plik w Pythonie. (Trzeci plik w `guards/`, `plans_guard.py`, należy do reguły backlogu
+→ [05](05-git-and-deployments.md).)
 
 - **[`guards/ai_readme_guard.py`](../guards/ai_readme_guard.py)** — każdy katalog z kodem ma `AI_README.md`;
   **każdy moduł jest w nim wymieniony**; **sufit 20 kB** (powyżej indeks przestaje być indeksem — dziel

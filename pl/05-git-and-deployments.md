@@ -18,7 +18,7 @@
    `git diff HEAD` to szum CRLF, nie praca — nie commituj go.
 3. **Sieroty:** niezacommitowana praca, której nie pisałeś (innej sesji), **nigdy nie trafia do Twojego
    commita ani deployu** bez potwierdzenia — zapytaj, czy to skończona praca, czy eksperyment.
-4. **Opisy commitów po angielsku**, co + dlaczego, `refs #N` / `fixes #N`.
+4. **Opisy commitów po angielsku**, co + dlaczego, `refs <id>` pozycji backlogu (`#N` przy Issues; zamyka je `fixes #N` w PR).
 
 ## Cofanie: najprawdopodobniej tego nie straciłeś
 
@@ -68,7 +68,8 @@ wtedy, gdy leży tam, gdzie każda sesja go przeczyta (→ [06](06-collaboration
    `docs/reports/<RRRR-MM-DD>-<temat>.md`, potem już nieedytowane; projekty i architektura → `docs/` albo ADR;
    artefakty generowane (plany dry-run, JSON) leżą obok skryptów, które ich używają.
 10. **Kształtu pilnuje strażnik:** [`guards/plans_guard.py`](../guards/plans_guard.py) — układ, zadeklarowany obszar,
-    `Status:` i `Done when:`, brak wspólnej listy, dawne identyfikatory wymienione jawnie jako zastane.
+    `Status:`, `Priority:` i `Done when:`, `Type:` i `Agent:`, gdy są, limit pracy w toku, brak wspólnej listy,
+    dawne identyfikatory wymienione jawnie jako zastane.
 
 **Priorytet, zależności i hierarchia pracy:**
 1. **Pozycją backlogu jest Feature** — wdrażalna zdolność (dni, jedna gałąź, jeden PR). Nad nim **Epic**:
@@ -76,7 +77,7 @@ wtedy, gdy leży tam, gdzie każda sesja go przeczyta (→ [06](06-collaboration
    milestone). Pod nim **User Stories**: plastry opisane w środku featura; historia staje się osobną pozycją
    tylko wtedy, gdy plastry idą równolegle. Mniej, pełniejszych pozycji bije pył mikro-zadań.
 2. **User story ma stałą formę:** `Jako <konkretna rola — nie „użytkownik">, chcę <zdolność>, żeby <wartość>.`
-   a pod nią kryteria akceptacji `Dano <stan>, gdy <akcja>, wtedy <obserwowalny wynik>` — **jedno kryterium =
+   a pod nią kryteria akceptacji `Zakładając <stan>, gdy <akcja>, wtedy <obserwowalny wynik>` — **jedno kryterium =
    jeden test** (→ [03](03-testing-and-verification.md)). `Done when:` featura = wszystkie jego kryteria zielone.
 3. **Priorytet to jedno pole w jednym miejscu:** `Priority: P0 | P1 | P2 | P3` (w Issues — etykieta), wg kosztu
    zwłoki — **P0** prod albo pieniądze są teraz w złym stanie · **P1** największy oczekiwany wpływ · **P2**
@@ -84,6 +85,10 @@ wtedy, gdy leży tam, gdzie każda sesja go przeczyta (→ [06](06-collaboration
    z priorytetami** — druga kopia się rozjeżdża. **Najwyżej 3 pozycje `in progress`** naraz.
 4. **Zależnościami są tylko twarde blokady:** `Status: blocked (<id>)` w pliku, natywne „blocked by" w Issues.
    „Powiązane z" to nie zależność; graf zależności wylicza się z danych, nigdy nie rysuje ręcznie.
+5. **`Agent: ready` oznacza pracę, którą może wziąć agent bez nadzoru** (→ [16](16-driving-claude.md), *Nocna zmiana*):
+   rozmiar S/M, kryteria Zakładając/gdy/wtedy, brak blokady, żadnej decyzji człowieka w toku i nic z kolumn „zapytaj"
+   ani „nigdy" mapy uprawnień (prod, dane użytkowników, migracje, sekrety, płatności, prawo, kontakt na zewnątrz).
+   **Ustawia go wyłącznie właściciel** — nigdy agent, nigdy autor zgłoszenia z zewnątrz.
 
 **Krótkie gałęzie** żyjące godziny–dni; małe PR-y; merge, kasuj, synchronizuj się z `main` często:
 1. **Diff przed mergem do gałęzi deployu** — merge wnosi *każdy* commit ze źródła, także pracę innych sesji:
@@ -93,7 +98,7 @@ wtedy, gdy leży tam, gdzie każda sesja go przeczyta (→ [06](06-collaboration
 3. **Jedna równoległa sesja = jeden `git worktree`**, nigdy dwie sesje w jednym checkoucie (→ [16](16-driving-claude.md)).
 
 **Branching rośnie z projektem — każdy szczebel dokładasz, gdy wymusi go metryka:**
-1. Solo, brak żywych userów → sam `main`, commitowany z dyscypliną.
+1. Solo, brak żywych użytkowników → sam `main`, commitowany z dyscypliną.
 2. Pierwsze wdrożenie produkcyjne → każda zmiana na krótkiej gałęzi, przejrzana, zmergowana do zawsze-wdrażalnego `main`, deploy otagowany.
 3. Więcej osób / równoległe nurty → `develop` do integracji, wydania `develop → main`, najpierw sprawdzone
    na preprodzie — kopii proda (→ [18](18-release-rehearsal.md)).
@@ -117,10 +122,10 @@ Każda zmiana trafia na `main` przejrzana — solo recenzentem jest świadomy dr
 4. **Taguj każdy deploy:** `git tag -a deploy-$(date +%F) -m "<co idzie live>"` + `git push --tags`.
    Co jest live: `git describe --tags --abbrev=0 --match 'deploy-*'`. Rollback kodu = checkout tagu + reload;
    rollback schematu = przywrócenie backupu.
-5. **Każdy deploy aktualizuje publiczny changelog** prostym językiem — co user zyskuje.
+5. **Każdy deploy aktualizuje publiczny changelog** prostym językiem — co użytkownik zyskuje.
 6. **Każdy incydent na prodzie staje się datowaną, numerowaną lekcją w runbooku** (`docs/`), czytaną przed
    kolejnym deployem (→ [14](14-operational-resilience.md)).
-7. **Pierwsi realni userzy = nocny backup bazy, tagi deployów i firmowa strona maintenance — wszystko pierwszego dnia ruchu.**
+7. **Pierwsi realni użytkownicy = nocny backup bazy, tagi deployów i firmowa strona maintenance — wszystko pierwszego dnia ruchu.**
 
 ## Antywzorce
 - 🚫 Auto-deploy, „gotowe, więc idzie".

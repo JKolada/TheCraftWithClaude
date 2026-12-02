@@ -3,7 +3,8 @@
 Copy to the project's `tests/test_plans.py` and configure:
 - LAYOUT  "prefix" -> docs/plans/<area>-<outcome>.md   |  "subdir" -> docs/plans/<area>/<outcome>.md
 - AREAS   the declared vocabulary of the product's domains (code parts and non-code: web, privacy, seo…)
-- Fields  Status, Priority (P0–P3), Done when; Type optional (epic | feature | story; default feature)
+- Fields  Status, Priority (P0–P3), Done when; Type optional (epic | feature | story; default feature);
+          Agent: ready optional — set by the owner only, never on a blocked item (chapter 16, night shift)
 - LEGACY  ids that code or commits already cite: grandfathered, checked only for Status/Done when if listed
           in LEGACY_ITEMS; never renamed (move the file, keep the name)
 Skip this guard entirely when the backlog lives in GitHub Issues (chapter 05, rule 1).
@@ -57,6 +58,12 @@ def test_item_has_status_and_done_when(path):
     assert PRIORITY.search(text), f"{path.name}: needs 'Priority: P0 | P1 | P2 | P3' (cost of delay)"
     kind = TYPE.search(text)
     assert not kind or kind["type"] in {"epic", "feature", "story"}, f"{path.name}: Type must be epic | feature | story"
+
+
+def test_agent_ready_is_not_blocked():
+    bad = [p.name for p in items()
+           if re.search(r"^Agent:\s*ready", t := p.read_text(encoding="utf-8"), re.M) and re.search(r"^Status:\s*blocked", t, re.M)]
+    assert not bad, f"an unattended agent cannot take blocked items: {bad}"
 
 
 def test_at_most_three_in_progress():

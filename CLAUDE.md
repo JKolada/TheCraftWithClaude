@@ -130,10 +130,10 @@ python test.py                  # smoke: parytet PL/EN, martwe linki, świeżoś
   publikacji, commit + **annotated tag** `vX.Y.Z` (Przykazanie VIII). `version` musi zgadzać się z
   najwyższym wpisem changeloga. Witryna `ClaudeBuildCodexWeb` (Rzemiosło Web) konsumuje to przy buildzie i stempluje.
 
-## Stan bieżący (2026-12-02, v1.1.6)
+## Stan bieżący (2026-12-02, v1.1.7)
 
 - **20 rozdziałów** (`00`–`19`) + `intro.md` + `README.md`. Rdzeń: 00–08; pogłębienie: 09–19.
-  Treść EN ~62 tys. znaków po przejściu tnącym w 1.1.1 (przegląd z Claude Opus 5.5).
+  Treść EN ~72 tys. znaków (po przejściu tnącym w 1.1.1 z Claude Opus 5.5 i regułach backlogu 1.1.4–1.1.7).
 - **Paczka niesie też narzędzia:** `guards/` (strażnicy z rozdz. 17) i od 1.1.3 `skills/` (gotowe skille agenta;
   pierwszy: `typography/` — reguła 10 w rozdz. 10, łamanie tekstu i twarde spacje).
 - **Dwa języki:** **EN kanonicznie w rootcie (baza)**, PL w `pl/` (te same nazwy plików). `content.js`
