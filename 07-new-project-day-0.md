@@ -15,6 +15,11 @@
 
    A pointer, not a paste — the rules live in one place. No `SYSTEM` labels (→ [00](00-commandments.md)).
 3. **Pick the rules' language** — English at the root, Polish in `pl/`.
+4. **Merge the Claude Code baseline** — `settings/settings.json` (deny/ask rules + hooks) into the project's
+   `.claude/settings.json`, keeping its entries and never weakening a `deny` → [`settings/SETTINGS.md`](settings/SETTINGS.md).
+
+`/craft-day-0` ([`skills/craft-day-0/`](skills/craft-day-0/SKILL.md)) runs this chapter as a procedure — plan
+first, idempotent, never pushes. This chapter stays the source of truth.
 
 ## 0. Product brief — ask before anything is built
 

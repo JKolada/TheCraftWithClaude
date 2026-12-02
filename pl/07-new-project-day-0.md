@@ -15,6 +15,11 @@
 
    Wskaźnik, nie wklejka — reguły żyją w jednym miejscu. Bez etykiet `SYSTEM` (→ [00](00-commandments.md)).
 3. **Wybierz język reguł** — angielski w rootcie, polski w `pl/`.
+4. **Scal bazowe ustawienia Claude Code** — `settings/settings.json` (reguły deny/ask + hooki) z `.claude/settings.json`
+   projektu, zachowując jego wpisy i nigdy nie osłabiając `deny` → [`settings/SETTINGS.md`](../settings/SETTINGS.md).
+
+`/craft-day-0` ([`skills/craft-day-0/`](../skills/craft-day-0/SKILL.md)) wykonuje ten rozdział jako procedurę —
+najpierw plan, idempotentnie, nigdy nie pushuje. Źródłem prawdy zostaje ten rozdział.
 
 ## 0. Brief produktowy — zapytaj, zanim cokolwiek powstanie
 
