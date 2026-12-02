@@ -16,6 +16,16 @@ wpisowi poniżej. Każde wydanie tagujemy w gicie (`vMAJOR.MINOR.PATCH`) — Prz
 > rozumieniem). **MINOR** — nowy rozdział lub istotna nowa reguła. **PATCH** — doprecyzowanie,
 > przykład, literówka, drobna korekta.
 
+## 1.2.1 — 2026-12-02
+
+Poprawki aktualizatora znalezione w teście na żywym wydaniu 1.2.0. Treść reguł bez zmian.
+
+### Naprawione
+- **`update.py`:** klon z `autocrlf=true` zamieniał `skills/typography/typography.mjs` na CRLF i aktualizator
+  brał go za lokalną edycję (kod `2`) — szersza lista rozszerzeń tekstowych (`.mjs`, `.ts`, `.svg`, `.sh`…), wspólna
+  z `release.py`; zgodna z manifestem 1.2.0.
+- **`release.py --publish`** na Windows z plikiem tymczasowym na innym dysku.
+
 ## 1.2.0 — 2026-12-02
 
 Automatyczne aktualizacje The Craft w projektach — także u osób, które pobrały paczkę z sieci.

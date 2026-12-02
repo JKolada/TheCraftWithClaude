@@ -134,7 +134,7 @@ python test.py                  # smoke: parytet PL/EN, martwe linki, świeżoś
   najwyższym wpisem changeloga. Po pushu tagu (za zgodą): `python release.py --publish` — GitHub Release
   z zipami (`full` + `en`), `SHA256SUMS` i `latest.json`, z których korzysta `update.py` u gospodarzy. Witryna `ClaudeBuildCodexWeb` (Rzemiosło Web) konsumuje to przy buildzie i stempluje.
 
-## Stan bieżący (2026-12-02, v1.2.0)
+## Stan bieżący (2026-12-02, v1.2.1)
 
 - **20 rozdziałów** (`00`–`19`) + `intro.md` + `README.md`. Rdzeń: 00–08; pogłębienie: 09–19.
   Treść EN ~79 tys. znaków (po przejściu tnącym w 1.1.1 z Claude Opus 5.5, regułach backlogu 1.1.4–1.1.7 i aktualizacjach 1.2.0).
