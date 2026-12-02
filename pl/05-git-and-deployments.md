@@ -58,7 +58,7 @@ wtedy, gdy leży tam, gdzie każda sesja go przeczyta (→ [06](06-collaboration
 4. **Żadnego wspólnego pliku-listy** (`BACKLOG.md`, `TODO.md`): edytuje go każda sesja, każda gałąź ma na nim
    konflikt. Indeks, który *mapuje* pozycje (kolejność, zależności), jest OK; pozycje w nim nie mieszkają.
 5. **Jeden ekran na pozycję:** rezultat jako tytuł, `Status: open | in progress (<gałąź>) | blocked (<przez co>)`,
-   dlaczego, `Done when:` (kryteria zaliczenia). Etykiety pól zostają po angielsku — czyta je strażnik (→ [17](17-language-and-guards.md)).
+   `Priority:`, dlaczego, `Done when:` (kryteria zaliczenia). Etykiety pól zostają po angielsku — czyta je strażnik (→ [17](17-language-and-guards.md)).
 6. **Backlog zmienia się w tym samym commicie co kod:** pierwszy commit na gałęzi ustawia
    `in progress (<gałąź>)` — to rezerwacja widoczna dla innych sesji; commit kończący pozycję **usuwa jej plik**.
    Historię trzyma git; osobny commit „aktualizacja backlogu" znaczy, że stan się rozjechał.
@@ -69,6 +69,21 @@ wtedy, gdy leży tam, gdzie każda sesja go przeczyta (→ [06](06-collaboration
    artefakty generowane (plany dry-run, JSON) leżą obok skryptów, które ich używają.
 10. **Kształtu pilnuje strażnik:** [`guards/plans_guard.py`](../guards/plans_guard.py) — układ, zadeklarowany obszar,
     `Status:` i `Done when:`, brak wspólnej listy, dawne identyfikatory wymienione jawnie jako zastane.
+
+**Priorytet, zależności i hierarchia pracy:**
+1. **Pozycją backlogu jest Feature** — wdrażalna zdolność (dni, jedna gałąź, jeden PR). Nad nim **Epic**:
+   mierzalny rezultat biznesowy na tygodnie (pozycja `Type: epic` z listą swoich featurów albo issue-rodzic /
+   milestone). Pod nim **User Stories**: plastry opisane w środku featura; historia staje się osobną pozycją
+   tylko wtedy, gdy plastry idą równolegle. Mniej, pełniejszych pozycji bije pył mikro-zadań.
+2. **User story ma stałą formę:** `Jako <konkretna rola — nie „użytkownik">, chcę <zdolność>, żeby <wartość>.`
+   a pod nią kryteria akceptacji `Dano <stan>, gdy <akcja>, wtedy <obserwowalny wynik>` — **jedno kryterium =
+   jeden test** (→ [03](03-testing-and-verification.md)). `Done when:` featura = wszystkie jego kryteria zielone.
+3. **Priorytet to jedno pole w jednym miejscu:** `Priority: P0 | P1 | P2 | P3` (w Issues — etykieta), wg kosztu
+   zwłoki — **P0** prod albo pieniądze są teraz w złym stanie · **P1** największy oczekiwany wpływ · **P2**
+   potrzebne, by zdecydować, co budować dalej · **P3** dług chroniący poprawność. **Żadnego osobnego dokumentu
+   z priorytetami** — druga kopia się rozjeżdża. **Najwyżej 3 pozycje `in progress`** naraz.
+4. **Zależnościami są tylko twarde blokady:** `Status: blocked (<id>)` w pliku, natywne „blocked by" w Issues.
+   „Powiązane z" to nie zależność; graf zależności wylicza się z danych, nigdy nie rysuje ręcznie.
 
 **Krótkie gałęzie** żyjące godziny–dni; małe PR-y; merge, kasuj, synchronizuj się z `main` często:
 1. **Diff przed mergem do gałęzi deployu** — merge wnosi *każdy* commit ze źródła, także pracę innych sesji:
@@ -118,5 +133,9 @@ Każda zmiana trafia na `main` przejrzana — solo recenzentem jest świadomy dr
 - 🚫 Audyty, raporty i projekty zaparkowane w backlogu — nie mają `Done when:`; ich miejsce to `docs/reports/` / `docs/`.
 - 🚫 Skończone pozycje trzymane „dla porządku" albo backlog aktualizowany osobnym commitem — zapisem jest git.
 - 🚫 To samo zadanie w issue i w pliku — dwa nośniki, dwie prawdy, jedna z nich nieaktualna.
+- 🚫 Backlog z mikro-zadań bez featura ani epiku nad nimi — nikt nie widzi rezultatu.
+- 🚫 „Jako użytkownik chcę…" bez kryteriów akceptacji — życzenie, nie historia.
+- 🚫 Priorytety trzymane w dokumencie obok nośnika — druga kopia, która się rozjeżdża.
+- 🚫 Zależności w prozie („po #119") — niewidoczne dla każdego filtra i grafu.
 - 🚫 Brak tagu deployu — „co jest live?" staje się zgadywanką.
 - 🚫 Niezmiennik skryptu deployu bez testu (`$(date)` rozwinięty raz → każdy backup nadpisuje ten sam plik).

@@ -16,6 +16,25 @@ wpisowi poniżej. Każde wydanie tagujemy w gicie (`vMAJOR.MINOR.PATCH`) — Prz
 > rozumieniem). **MINOR** — nowy rozdział lub istotna nowa reguła. **PATCH** — doprecyzowanie,
 > przykład, literówka, drobna korekta.
 
+## 1.1.6 — 2026-12-02
+
+Priorytet, zależności i hierarchia pracy — wnioski z analizy backlogu WhiskyPolska (42 issues: priorytety
+w trzech miejscach, które się rozjechały; zależności tylko w prozie; epiki udawane prefiksami tytułów;
+zero historyjek, kryteria w 17 z 42).
+
+### Dodane
+- **[05] Pozycją backlogu jest Feature** (wdrażalna zdolność: dni, gałąź, PR); nad nim **Epic** (mierzalny
+  rezultat na tygodnie, `Type: epic` / issue-rodzic / milestone), pod nim **User Stories** jako plastry w środku
+  featura. Mniej, pełniejszych pozycji zamiast pyłu mikro-zadań.
+- **[05] Stała forma historyjki:** `Jako <konkretna rola>, chcę <zdolność>, żeby <wartość>` + kryteria
+  `Dano / gdy / wtedy` — jedno kryterium = jeden test; `Done when:` featura = kryteria zielone.
+- **[05] Priorytet = jedno pole w jednym miejscu** (`Priority: P0–P3` wg kosztu zwłoki, w Issues etykieta),
+  bez osobnych dokumentów priorytetów; **limit 3 pozycji `in progress`**.
+- **[05] Zależności = tylko twarde blokady**, zapisane natywnie (`Status: blocked (<id>)` / „blocked by");
+  graf wyliczany z danych. + 4 antywzorce.
+- **`guards/plans_guard.py`:** wymaga `Priority:`, sprawdza `Type:` (epic | feature | story) i limit WIP.
+  Repo stosuje to u siebie (`test.py`, priorytety w `docs/plans/`).
+
 ## 1.1.5 — 2026-12-02
 
 Reguła backlogu poprawiona po przeglądzie `docs/plans` w sześciu projektach-gospodarzach: 1.1.4 opisywała tylko

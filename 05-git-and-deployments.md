@@ -58,7 +58,7 @@ only if it lives where every session can read it (→ [06](06-collaboration-and-
 4. **No shared list file** (`BACKLOG.md`, `TODO.md`): every session edits it, every branch conflicts on it.
    An index that *maps* items (order, dependencies) is fine; it is not where items live.
 5. **One screen per item:** the outcome as the title, `Status: open | in progress (<branch>) | blocked (<by what>)`,
-   why, `Done when:` (acceptance criteria). The field labels stay English — a guard reads them (→ [17](17-language-and-guards.md)).
+   `Priority:`, why, `Done when:` (acceptance criteria). The field labels stay English — a guard reads them (→ [17](17-language-and-guards.md)).
 6. **The backlog changes in the same commit as the code:** the first commit on the branch sets
    `in progress (<branch>)` — the claim other sessions see; the commit that finishes the item **deletes its
    file**. Git keeps the history; a separate "update backlog" commit means the state drifted.
@@ -69,6 +69,21 @@ only if it lives where every session can read it (→ [06](06-collaboration-and-
    ADR; generated artifacts (dry-run plans, JSON) live next to the scripts that use them.
 10. **A guard enforces the shape:** [`guards/plans_guard.py`](guards/plans_guard.py) — layout, declared area,
     `Status:` and `Done when:`, no shared list, grandfathered legacy ids listed explicitly.
+
+**Priority, dependencies and the work hierarchy:**
+1. **The backlog item is a Feature** — a shippable capability (days, one branch, one PR). Above it an **Epic**:
+   a measurable business outcome spanning weeks (`Type: epic` item listing its features, or a parent issue /
+   milestone). Below it **User Stories**: slices written inside the feature; a story becomes its own item only
+   when slices run in parallel. Fewer, fuller items beat a dust of micro-tasks.
+2. **A user story has a fixed form:** `As a <concrete role — not "user">, I want <capability>, so that <value>.`
+   followed by acceptance criteria `Given <state>, when <action>, then <observable result>` — **one criterion =
+   one test** (→ [03](03-testing-and-verification.md)). The feature's `Done when:` = all its criteria green.
+3. **Priority is one field in one place:** `Priority: P0 | P1 | P2 | P3` (the label, in Issues), set by the cost
+   of delay — **P0** prod or money is wrong now · **P1** the biggest expected impact · **P2** needed to decide
+   what to build next · **P3** debt that protects correctness. **No separate priority document** — a second
+   copy drifts. **At most 3 items `in progress`** at a time.
+4. **Only hard blockers are dependencies:** `Status: blocked (<id>)` in a file, the native "blocked by" link in
+   Issues. "Related to" is not a dependency; a dependency graph is derived from the data, never drawn by hand.
 
 **Short branches** living hours–days; small PRs; merge, delete, sync with `main` often:
 1. **Diff before merging into the deploy branch** — a merge ships *every* commit on the source, including
@@ -118,5 +133,9 @@ Every change reaches `main` reviewed — solo, the reviewer is a deliberate seco
 - 🚫 Audits, reports and designs parked in the backlog — they have no `Done when:`; they belong in `docs/reports/` / `docs/`.
 - 🚫 Finished items kept "for the record", or the backlog updated in a separate commit — git is the record.
 - 🚫 The same task in an issue and in a file — two trackers, two truths, one of them stale.
+- 🚫 A backlog of micro-tasks with no feature or epic above them — nobody sees the outcome.
+- 🚫 "As a user, I want…" with no acceptance criteria — a wish, not a story.
+- 🚫 Priorities kept in a document beside the tracker — a second copy that drifts.
+- 🚫 Dependencies in prose ("after #119") — invisible to every filter and graph.
 - 🚫 No deploy tag — "what's live?" becomes guesswork.
 - 🚫 A deploy-script invariant with no test (`$(date)` expanded once → every backup overwrites the same file).

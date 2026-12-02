@@ -3,6 +3,7 @@
 Copy to the project's `tests/test_plans.py` and configure:
 - LAYOUT  "prefix" -> docs/plans/<area>-<outcome>.md   |  "subdir" -> docs/plans/<area>/<outcome>.md
 - AREAS   the declared vocabulary of the product's domains (code parts and non-code: web, privacy, seo…)
+- Fields  Status, Priority (P0–P3), Done when; Type optional (epic | feature | story; default feature)
 - LEGACY  ids that code or commits already cite: grandfathered, checked only for Status/Done when if listed
           in LEGACY_ITEMS; never renamed (move the file, keep the name)
 Skip this guard entirely when the backlog lives in GitHub Issues (chapter 05, rule 1).
@@ -23,6 +24,8 @@ INDEX_FILES = {"AI_README.md", "README.md"}                 # maps of the backlo
 SLUG = r"(?=[a-z0-9-]*[a-z])[a-z0-9]+(?:-[a-z0-9]+)*"   # kebab-case with a word in it — not a bare counter
 STATUS = re.compile(r"^Status:\s*(open|in progress \(\S.*\)|blocked \(\S.*\))\s*$", re.M)
 DONE_WHEN = re.compile(r"^Done when:", re.M)
+PRIORITY = re.compile(r"^Priority:\s*P[0-3]\s*$", re.M)
+TYPE = re.compile(r"^Type:\s*(?P<type>\S+)", re.M)                # optional; default: feature
 
 
 def items() -> list[pathlib.Path]:
@@ -51,6 +54,14 @@ def test_item_has_status_and_done_when(path):
     text = path.read_text(encoding="utf-8")
     assert STATUS.search(text), f"{path.name}: needs 'Status: open | in progress (<branch>) | blocked (<by what>)'"
     assert DONE_WHEN.search(text), f"{path.name}: needs 'Done when:' with acceptance criteria"
+    assert PRIORITY.search(text), f"{path.name}: needs 'Priority: P0 | P1 | P2 | P3' (cost of delay)"
+    kind = TYPE.search(text)
+    assert not kind or kind["type"] in {"epic", "feature", "story"}, f"{path.name}: Type must be epic | feature | story"
+
+
+def test_at_most_three_in_progress():
+    busy = [p.name for p in items() if re.search(r"^Status:\s*in progress", p.read_text(encoding="utf-8"), re.M)]
+    assert len(busy) <= 3, f"WIP limit is 3 items in progress: {busy}"
 
 
 def test_no_shared_list_and_no_stray_files():
