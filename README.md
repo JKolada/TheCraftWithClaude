@@ -23,7 +23,7 @@ Then put a plain pointer at the top of your project's `CLAUDE.md` and `AGENTS.md
 > Read `docs/rules/00-commandments.md` first, then `grep -i <keyword> docs/rules/AI_README.md` and read
 > only the matched chapter.
 
-The ready-made test guards from chapter 17 are in [`guards/`](guards/).
+Ready-made test guards (chapter 17: index + code language; chapter 05: backlog shape) are in [`guards/`](guards/).
 
 ## Languages
 

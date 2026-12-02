@@ -37,20 +37,39 @@ commit is free, private until pushed, and is your save point.
 Only three commands destroy work — and only **uncommitted** work: `git reset --hard`, `git restore .` /
 `git checkout .`, `git clean -fd`. Git has no dry-run for them: **committing first is the dry-run** (→ IV).
 
-## Parallel work: issues and short branches
+## Parallel work: backlog and short branches
 
 "Solo" is still multi-writer: one developer routinely runs **several Claude sessions** on one repo. The
 "other party" is usually another session — read "teammate" as "the other session".
 
-1. **One task = one issue**: title = outcome, body = context + acceptance criteria. The issue number ties
-   branch, commits and PR together; the **PR/merge** closes it, not a work-branch commit.
-2. **Short branches** (`feat/NN-cart`, `fix/NN-login`) living hours–days; small PRs; merge, delete, sync
-   with `main` often.
-3. **Diff before merging into the deploy branch** — a merge ships *every* commit on the source, including
+**The backlog lives in the repo, one file per open item** — every session can read it, it moves with the
+code, and it survives a lost context (→ [06](06-collaboration-and-memory.md)):
+
+1. **The file name is the address: `docs/plans/<area>-<outcome>.md`.** `<area>` is the product or part of the
+   system the item changes, named exactly as in the repo (top-level directory, package, service) and taken from
+   a declared list; `<outcome>` is the result in kebab-case — `web-cart-keeps-items-after-refresh.md`.
+   `ls docs/plans/web-*` is that area's backlog. **No sequential numbers** (two parallel sessions both take
+   `0008`) and **never one shared `BACKLOG.md`** (every session edits it, every branch conflicts on it).
+2. **Several products in one repo → each keeps its own `docs/plans/` next to its code**, with areas inside
+   that product. The rule stays the same; only its root moves.
+3. **One screen per item:** the outcome as the title, then `Status: open | in progress (<branch>) | blocked (<by what>)`,
+   why, and `Done when:` (acceptance criteria). The field labels stay English — a guard reads them (→ [17](17-language-and-guards.md)).
+4. **The backlog changes in the same commit as the code:** the first commit on the branch sets
+   `in progress (<branch>)` — the claim other sessions see; the commit that finishes the item **deletes its
+   file**. Git keeps the history; a separate "update backlog" commit means the state drifted.
+5. **The item ties the work together:** branch `feat/<area>-<outcome>` / `fix/…`, commits `refs <area>-<outcome>`.
+6. **A stale item is a decision, not a zombie:** untouched for weeks → do it, re-scope it or delete it.
+7. **GitHub Issues are optional** — for outside reports, discussion and assignees. One source of truth per
+   item: it lives in an issue **or** in a file, never both (the file may link the issue; then `fixes #N` in the PR).
+8. **A guard enforces the shape:** [`guards/plans_guard.py`](guards/plans_guard.py) — names `<area>-<outcome>.md`
+   with a declared area, `Status:` and `Done when:` present.
+
+**Short branches** living hours–days; small PRs; merge, delete, sync with `main` often:
+1. **Diff before merging into the deploy branch** — a merge ships *every* commit on the source, including
    other sessions' work: `git log <deploy>..<source> --oneline`. An urgent isolated fix is **cherry-picked**.
-4. **After any cherry-pick, verify the result:** `git diff <deploy-base> HEAD --stat` must show only your
+2. **After any cherry-pick, verify the result:** `git diff <deploy-base> HEAD --stat` must show only your
    change — a 3-way fallback can drag in a neighbour's hunk (a stray `require` → boot crash → 502).
-5. **One concurrent session = one `git worktree`**, never two sessions in one checkout (→ [16](16-driving-claude.md)).
+3. **One concurrent session = one `git worktree`**, never two sessions in one checkout (→ [16](16-driving-claude.md)).
 
 **Branching grows with the project — add each rung when a metric forces it:**
 1. Solo, no live users → just `main`, committed to with discipline.
@@ -87,6 +106,9 @@ Every change reaches `main` reviewed — solo, the reviewer is a deliberate seco
 - 🚫 Deploying without reconciling local ⇄ `origin` — unpushed commits silently don't ship.
 - 🚫 Merging a shared branch into the deploy branch without reading what it brings.
 - 🚫 A long-lived "big refactor" branch; an "everything at once" PR.
-- 🚫 Working without an issue — the "why" is gone a month later.
+- 🚫 Working without a backlog item — the "why" is gone a month later.
+- 🚫 One shared `BACKLOG.md` or numbered items — parallel sessions collide on the same file or number.
+- 🚫 Finished items kept "for the record", or the backlog updated in a separate commit — git is the record.
+- 🚫 The same task in an issue and in a file — two truths, one of them stale.
 - 🚫 No deploy tag — "what's live?" becomes guesswork.
 - 🚫 A deploy-script invariant with no test (`$(date)` expanded once → every backup overwrites the same file).

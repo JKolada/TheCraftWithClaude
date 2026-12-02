@@ -41,7 +41,8 @@ wklejona jako pierwsza wiadomość. Generuje go widok briefu w czytniku.
 3. **Polityka językowa** — dwie linie w `CLAUDE.md`: kod po angielsku (identyfikatory, testy, baza, CLI,
    klucze), proza w języku projektu (→ [17](17-language-and-guards.md)).
 4. **Higiena repo:** `.gitignore` (zależności, lokalne bazy, `*.bak`, generowane, temp); konwencja commitów
-   i tagów deployu; zadania w GitHub Issues / `docs/plans/`.
+   i tagów deployu; backlog w `docs/plans/`, jeden plik na pozycję nazwany `<obszar>-<rezultat>.md`, ze
+   strażnikiem planów (→ [05](05-git-and-deployments.md)); GitHub Issues tylko na zgłoszenia z zewnątrz.
 5. **`AI_README.md` w każdym katalogu z kodem**; `docs/` na architekturę i model danych.
 6. **Testy:** szkielet testów + smoke z markerami; Playwright na osobnym porcie, jeśli jest UI;
    **oba strażniki z [17](17-language-and-guards.md) w pierwszym commicie**, baseline zacommitowany.

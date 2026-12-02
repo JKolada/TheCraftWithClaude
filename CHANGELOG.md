@@ -16,6 +16,29 @@ wpisowi poniżej. Każde wydanie tagujemy w gicie (`vMAJOR.MINOR.PATCH`) — Prz
 > rozumieniem). **MINOR** — nowy rozdział lub istotna nowa reguła. **PATCH** — doprecyzowanie,
 > przykład, literówka, drobna korekta.
 
+## 1.1.4 — 2026-12-02
+
+Backlog w repo — z adresem w nazwie pliku i strażnikiem.
+
+### Dodane
+- **[05] Backlog żyje w repo, jeden plik na otwartą pozycję:** `docs/plans/<obszar>-<rezultat>.md`. Obszar = produkt
+  albo część systemu nazwana tak jak w repo, z zadeklarowanej listy; `ls docs/plans/<obszar>-*` to backlog obszaru.
+  **Bez numerów porządkowych** (równoległe sesje zderzają się na tym samym numerze) i **bez wspólnego `BACKLOG.md`**
+  (każda gałąź ma na nim konflikt). Kilka produktów w repo → każdy ma własne `docs/plans/` obok swojego kodu.
+- **[05] Pozycja na jeden ekran:** `Status: open | in progress (<gałąź>) | blocked (<przez co>)` + `Done when:`.
+  **Zmienia się w tym samym commicie co kod:** start = rezerwacja (`in progress`), koniec = usunięcie pliku.
+  Gałąź i commity niosą `<obszar>-<rezultat>`. Zastała pozycja to decyzja, nie zombie.
+- **`guards/plans_guard.py`** — strażnik kształtu backlogu (nazwa, obszar z listy, `Status:`, `Done when:`, brak `BACKLOG.md`).
+
+### Zmienione
+- **[05] GitHub Issues są opcjonalne** — na zgłoszenia z zewnątrz i dyskusję; jedno źródło prawdy na pozycję (issue
+  **albo** plik). Antywzorzec „praca bez issue" → „praca bez pozycji w backlogu". Przywrócona reguła „backlog to
+  lista, nie pamięć", zgubiona przy cięciu w 1.1.1.
+- **[01, 07]** spięte z 05: `docs/plans/` to backlog; Dzień 0 zakłada go od razu ze strażnikiem.
+- **Repo stosuje regułę u siebie:** `0002`/`0003` → `doctrine-payments`, `doctrine-authorization`,
+  `doctrine-secrets-and-leak-runbook`, `doctrine-ci-cd`, `doctrine-accessibility` (FinOps usunięty — był „na razie
+  skip", czyli nie otwarty); `test.py` pilnuje kształtu.
+
 ## 1.1.3 — 2026-12-02
 
 Łamanie tekstu jako część lokalizacji — z gotowym skillem.
