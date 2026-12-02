@@ -42,27 +42,33 @@ Tylko trzy komendy niszczą pracę — i tylko **niezacommitowaną**: `git reset
 „Solo" to i tak wielu piszących: jeden developer rutynowo odpala **kilka sesji Claude** na jednym repo.
 „Drugą stroną" jest zwykle inna sesja — czytaj „współpracownik" jako „inna sesja".
 
-**Backlog żyje w repo, jeden plik na otwartą pozycję** — każda sesja go czyta, jedzie razem z kodem i przeżywa
-urwanie kontekstu (→ [06](06-collaboration-and-memory.md)):
+**Backlog to lista, nie pamięć — jeden nośnik na repo, dobrany do skali.** Przeżyje urwanie kontekstu tylko
+wtedy, gdy leży tam, gdzie każda sesja go przeczyta (→ [06](06-collaboration-and-memory.md)):
 
-1. **Nazwa pliku to adres: `docs/plans/<obszar>-<rezultat>.md`.** `<obszar>` to produkt albo część systemu,
-   którą pozycja zmienia, nazwana dokładnie tak jak w repo (katalog najwyższego poziomu, pakiet, usługa) i wzięta
-   z zadeklarowanej listy; `<rezultat>` to efekt w kebab-case — `web-cart-keeps-items-after-refresh.md`.
-   `ls docs/plans/web-*` to backlog tego obszaru. **Bez numerów porządkowych** (dwie równoległe sesje wezmą
-   to samo `0008`) i **nigdy jeden wspólny `BACKLOG.md`** (edytuje go każda sesja, każda gałąź ma na nim konflikt).
-2. **Kilka produktów w jednym repo → każdy trzyma własne `docs/plans/` obok swojego kodu**, z obszarami
-   wewnątrz tego produktu. Reguła ta sama; przesuwa się tylko jej korzeń.
-3. **Jeden ekran na pozycję:** rezultat jako tytuł, potem `Status: open | in progress (<gałąź>) | blocked (<przez co>)`,
-   dlaczego i `Done when:` (kryteria zaliczenia). Etykiety pól zostają po angielsku — czyta je strażnik (→ [17](17-language-and-guards.md)).
-4. **Backlog zmienia się w tym samym commicie co kod:** pierwszy commit na gałęzi ustawia
+1. **Domyślnie pliki w `docs/plans/`; GitHub Issues, gdy pozycji są dziesiątki albo liczą się zależności**
+   („blocked by", etykiety, filtry). Jeden nośnik na repo — drugi trzyma tylko to, czego tamten nie umie: indeks,
+   projekt. Ta sama pozycja nigdy nie żyje w obu (plik może linkować swoje issue; wtedy `fixes #N` w PR).
+2. **Jeden plik na otwartą pozycję, z adresem obszaru:** `docs/plans/<obszar>-<rezultat>.md` albo
+   `docs/plans/<obszar>/<rezultat>.md` — jeden układ na repo; podkatalogi lepiej się skalują. `<obszar>` pochodzi
+   z **zadeklarowanego słownika dziedzin produktu** — części kodu i te spoza kodu (`web`, `api`, `privacy`,
+   `seo`, `legal`); w Issues ta sama lista to etykiety `area:*`.
+3. **Identyfikatory są stabilne i bezkolizyjne:** slug rezultatu (opcjonalnie z datą, `2026-12-02-…`) albo numer
+   issue — nadaje go serwer. **Żadnych lokalnych liczników:** dwie równoległe sesje wezmą to samo `0008`.
+   Identyfikatora już cytowanego z kodu lub commitów **nigdy się nie przemianowuje** — przenosisz plik, nazwa zostaje.
+4. **Żadnego wspólnego pliku-listy** (`BACKLOG.md`, `TODO.md`): edytuje go każda sesja, każda gałąź ma na nim
+   konflikt. Indeks, który *mapuje* pozycje (kolejność, zależności), jest OK; pozycje w nim nie mieszkają.
+5. **Jeden ekran na pozycję:** rezultat jako tytuł, `Status: open | in progress (<gałąź>) | blocked (<przez co>)`,
+   dlaczego, `Done when:` (kryteria zaliczenia). Etykiety pól zostają po angielsku — czyta je strażnik (→ [17](17-language-and-guards.md)).
+6. **Backlog zmienia się w tym samym commicie co kod:** pierwszy commit na gałęzi ustawia
    `in progress (<gałąź>)` — to rezerwacja widoczna dla innych sesji; commit kończący pozycję **usuwa jej plik**.
    Historię trzyma git; osobny commit „aktualizacja backlogu" znaczy, że stan się rozjechał.
-5. **Pozycja spina pracę:** gałąź `feat/<obszar>-<rezultat>` / `fix/…`, commity `refs <obszar>-<rezultat>`.
-6. **Zastała pozycja to decyzja, nie zombie:** nietknięta od tygodni → zrób, przytnij zakres albo usuń.
-7. **GitHub Issues są opcjonalne** — na zgłoszenia z zewnątrz, dyskusję i przypisanie osób. Jedno źródło prawdy
-   na pozycję: żyje w issue **albo** w pliku, nigdy w obu (plik może linkować issue; wtedy `fixes #N` w PR).
-8. **Kształtu pilnuje strażnik:** [`guards/plans_guard.py`](../guards/plans_guard.py) — nazwy `<obszar>-<rezultat>.md`
-   z zadeklarowanym obszarem, obecne `Status:` i `Done when:`.
+7. **Pozycja spina pracę:** gałąź `feat/<obszar>-<rezultat>` / `fix/…`, commity `refs <id>`.
+8. **Zastała pozycja to decyzja, nie zombie:** nietknięta od tygodni → zrób, przytnij zakres albo usuń.
+9. **`docs/plans/` trzyma wyłącznie pozycje backlogu.** Raporty i audyty to datowane zdjęcia stanu →
+   `docs/reports/<RRRR-MM-DD>-<temat>.md`, potem już nieedytowane; projekty i architektura → `docs/` albo ADR;
+   artefakty generowane (plany dry-run, JSON) leżą obok skryptów, które ich używają.
+10. **Kształtu pilnuje strażnik:** [`guards/plans_guard.py`](../guards/plans_guard.py) — układ, zadeklarowany obszar,
+    `Status:` i `Done when:`, brak wspólnej listy, dawne identyfikatory wymienione jawnie jako zastane.
 
 **Krótkie gałęzie** żyjące godziny–dni; małe PR-y; merge, kasuj, synchronizuj się z `main` często:
 1. **Diff przed mergem do gałęzi deployu** — merge wnosi *każdy* commit ze źródła, także pracę innych sesji:
@@ -107,8 +113,10 @@ Każda zmiana trafia na `main` przejrzana — solo recenzentem jest świadomy dr
 - 🚫 Merge wspólnej gałęzi do gałęzi deployu bez przeczytania, co wnosi.
 - 🚫 Długo żyjąca gałąź „wielki refaktor"; PR „wszystko naraz".
 - 🚫 Praca bez pozycji w backlogu — po miesiącu nikt nie wie „dlaczego".
-- 🚫 Jeden wspólny `BACKLOG.md` albo numerowane pozycje — równoległe sesje zderzają się na tym samym pliku lub numerze.
+- 🚫 Jeden wspólny `BACKLOG.md` albo identyfikatory z lokalnego licznika — równoległe sesje zderzają się na tym samym pliku lub numerze.
+- 🚫 Przemianowanie identyfikatora, który cytują kod i commity — pęka każde odwołanie; przenieś plik, zostaw nazwę.
+- 🚫 Audyty, raporty i projekty zaparkowane w backlogu — nie mają `Done when:`; ich miejsce to `docs/reports/` / `docs/`.
 - 🚫 Skończone pozycje trzymane „dla porządku" albo backlog aktualizowany osobnym commitem — zapisem jest git.
-- 🚫 To samo zadanie w issue i w pliku — dwie prawdy, jedna z nich nieaktualna.
+- 🚫 To samo zadanie w issue i w pliku — dwa nośniki, dwie prawdy, jedna z nich nieaktualna.
 - 🚫 Brak tagu deployu — „co jest live?" staje się zgadywanką.
 - 🚫 Niezmiennik skryptu deployu bez testu (`$(date)` rozwinięty raz → każdy backup nadpisuje ten sam plik).

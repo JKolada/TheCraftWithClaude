@@ -26,9 +26,9 @@ fact go? Ask who reads it** — and write it once; the other files link.
    worse than none. Numbers (records, tests) go stale → update them.
 6. **`docs/` describes the current version only.** History lives in git and the `CHANGELOG`; update the doc,
    don't keep the old version beside it.
-7. **`docs/plans/` is the backlog — one file per open item** (naming, status, same-commit updates → [05](05-git-and-deployments.md)).
-   A plan for a decision reads problem → options → choice → why; when it lands, fold the decision into the
-   doc / `CLAUDE.md` it governs and **delete the file** — git keeps the record.
+7. **`docs/plans/` is the backlog — one file per open item, nothing else** (naming, status, trackers → [05](05-git-and-deployments.md)).
+   Reports and audits → `docs/reports/<YYYY-MM-DD>-<topic>.md`; a decision → ADR / the doc it governs. When an
+   item lands, fold any decision into its doc / `CLAUDE.md` and **delete the file** — git keeps the record.
 8. **A new directory is created together with its `AI_README.md`** — never "later".
 9. **Generated artifacts (HTML, snapshots) are derivatives:** commit them, never edit them by hand,
    regenerate on command (a skill), not on every commit.

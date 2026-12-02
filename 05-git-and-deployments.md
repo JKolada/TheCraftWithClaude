@@ -42,27 +42,33 @@ Only three commands destroy work — and only **uncommitted** work: `git reset -
 "Solo" is still multi-writer: one developer routinely runs **several Claude sessions** on one repo. The
 "other party" is usually another session — read "teammate" as "the other session".
 
-**The backlog lives in the repo, one file per open item** — every session can read it, it moves with the
-code, and it survives a lost context (→ [06](06-collaboration-and-memory.md)):
+**The backlog is a list, not memory — one tracker per repo, chosen by scale.** It survives a lost context
+only if it lives where every session can read it (→ [06](06-collaboration-and-memory.md)):
 
-1. **The file name is the address: `docs/plans/<area>-<outcome>.md`.** `<area>` is the product or part of the
-   system the item changes, named exactly as in the repo (top-level directory, package, service) and taken from
-   a declared list; `<outcome>` is the result in kebab-case — `web-cart-keeps-items-after-refresh.md`.
-   `ls docs/plans/web-*` is that area's backlog. **No sequential numbers** (two parallel sessions both take
-   `0008`) and **never one shared `BACKLOG.md`** (every session edits it, every branch conflicts on it).
-2. **Several products in one repo → each keeps its own `docs/plans/` next to its code**, with areas inside
-   that product. The rule stays the same; only its root moves.
-3. **One screen per item:** the outcome as the title, then `Status: open | in progress (<branch>) | blocked (<by what>)`,
-   why, and `Done when:` (acceptance criteria). The field labels stay English — a guard reads them (→ [17](17-language-and-guards.md)).
-4. **The backlog changes in the same commit as the code:** the first commit on the branch sets
+1. **Files in `docs/plans/` by default; GitHub Issues when items run into dozens or dependencies matter**
+   ("blocked by", labels, filters). One tracker per repo — the other holds only what it can't: an index, a
+   design. The same item never lives in both (a file may link its issue; then `fixes #N` in the PR).
+2. **One file per open item, addressed by area:** `docs/plans/<area>-<outcome>.md` or
+   `docs/plans/<area>/<outcome>.md` — one layout per repo; subdirectories scale better. `<area>` comes from a
+   **declared vocabulary of the product's domains** — code parts and non-code ones alike (`web`, `api`,
+   `privacy`, `seo`, `legal`); in Issues the same list is the `area:*` labels.
+3. **Ids are stable and collision-free:** the outcome slug (optionally date-prefixed, `2026-12-02-…`) or an
+   issue number — the server allocates it. **No local counters:** two parallel sessions both take `0008`.
+   An id already cited from code or commits is **never renamed** — move the file, keep the name.
+4. **No shared list file** (`BACKLOG.md`, `TODO.md`): every session edits it, every branch conflicts on it.
+   An index that *maps* items (order, dependencies) is fine; it is not where items live.
+5. **One screen per item:** the outcome as the title, `Status: open | in progress (<branch>) | blocked (<by what>)`,
+   why, `Done when:` (acceptance criteria). The field labels stay English — a guard reads them (→ [17](17-language-and-guards.md)).
+6. **The backlog changes in the same commit as the code:** the first commit on the branch sets
    `in progress (<branch>)` — the claim other sessions see; the commit that finishes the item **deletes its
    file**. Git keeps the history; a separate "update backlog" commit means the state drifted.
-5. **The item ties the work together:** branch `feat/<area>-<outcome>` / `fix/…`, commits `refs <area>-<outcome>`.
-6. **A stale item is a decision, not a zombie:** untouched for weeks → do it, re-scope it or delete it.
-7. **GitHub Issues are optional** — for outside reports, discussion and assignees. One source of truth per
-   item: it lives in an issue **or** in a file, never both (the file may link the issue; then `fixes #N` in the PR).
-8. **A guard enforces the shape:** [`guards/plans_guard.py`](guards/plans_guard.py) — names `<area>-<outcome>.md`
-   with a declared area, `Status:` and `Done when:` present.
+7. **The item ties the work together:** branch `feat/<area>-<outcome>` / `fix/…`, commits `refs <id>`.
+8. **A stale item is a decision, not a zombie:** untouched for weeks → do it, re-scope it or delete it.
+9. **`docs/plans/` holds backlog items only.** Reports and audits are dated snapshots →
+   `docs/reports/<YYYY-MM-DD>-<topic>.md`, never edited afterwards; designs and architecture → `docs/` or an
+   ADR; generated artifacts (dry-run plans, JSON) live next to the scripts that use them.
+10. **A guard enforces the shape:** [`guards/plans_guard.py`](guards/plans_guard.py) — layout, declared area,
+    `Status:` and `Done when:`, no shared list, grandfathered legacy ids listed explicitly.
 
 **Short branches** living hours–days; small PRs; merge, delete, sync with `main` often:
 1. **Diff before merging into the deploy branch** — a merge ships *every* commit on the source, including
@@ -107,8 +113,10 @@ Every change reaches `main` reviewed — solo, the reviewer is a deliberate seco
 - 🚫 Merging a shared branch into the deploy branch without reading what it brings.
 - 🚫 A long-lived "big refactor" branch; an "everything at once" PR.
 - 🚫 Working without a backlog item — the "why" is gone a month later.
-- 🚫 One shared `BACKLOG.md` or numbered items — parallel sessions collide on the same file or number.
+- 🚫 One shared `BACKLOG.md`, or ids from a local counter — parallel sessions collide on the same file or number.
+- 🚫 Renaming an id that code and commits cite — every reference breaks; move the file, keep the name.
+- 🚫 Audits, reports and designs parked in the backlog — they have no `Done when:`; they belong in `docs/reports/` / `docs/`.
 - 🚫 Finished items kept "for the record", or the backlog updated in a separate commit — git is the record.
-- 🚫 The same task in an issue and in a file — two truths, one of them stale.
+- 🚫 The same task in an issue and in a file — two trackers, two truths, one of them stale.
 - 🚫 No deploy tag — "what's live?" becomes guesswork.
 - 🚫 A deploy-script invariant with no test (`$(date)` expanded once → every backup overwrites the same file).

@@ -16,6 +16,27 @@ wpisowi poniżej. Każde wydanie tagujemy w gicie (`vMAJOR.MINOR.PATCH`) — Prz
 > rozumieniem). **MINOR** — nowy rozdział lub istotna nowa reguła. **PATCH** — doprecyzowanie,
 > przykład, literówka, drobna korekta.
 
+## 1.1.5 — 2026-12-02
+
+Reguła backlogu poprawiona po przeglądzie `docs/plans` w sześciu projektach-gospodarzach: 1.1.4 opisywała tylko
+jeden z czterech rodzajów dokumentów, które tam realnie leżą, i była za ciasna w nazewnictwie.
+
+### Zmienione
+- **[05] Jeden nośnik na repo, dobrany do skali:** domyślnie pliki w `docs/plans/`; **GitHub Issues**, gdy pozycji
+  są dziesiątki albo liczą się zależności (tak wybrały dwa najdojrzalsze projekty). Drugi nośnik trzyma tylko to,
+  czego pierwszy nie umie (indeks, projekt).
+- **[05] Obszar = zadeklarowany słownik dziedzin produktu**, także spoza kodu (`privacy`, `seo`, `legal`) — w Issues
+  to samo jako etykiety `area:*`. Układ do wyboru, jeden na repo: prefiks `<obszar>-<rezultat>.md` albo
+  **podkatalog** `<obszar>/<rezultat>.md` (lepiej się skaluje).
+- **[05] Identyfikatory stabilne i bezkolizyjne** zamiast zakazu numerów: slug (opcjonalnie z datą) albo numer
+  issue (nadaje serwer); zakazane są **lokalne liczniki**. **Identyfikatora cytowanego z kodu lub commitów nie
+  przemianowuje się** — przenosi się plik.
+- **[05, 01, 07] `docs/plans/` trzyma wyłącznie pozycje backlogu:** raporty i audyty → `docs/reports/<RRRR-MM-DD>-<temat>.md`
+  (datowane, nieedytowane), projekty i architektura → `docs/` / ADR, artefakty (plany dry-run, JSON) → obok skryptów.
+  Indeks mapujący pozycje jest OK; wspólna lista pozycji nie.
+- **`guards/plans_guard.py`:** oba układy (`LAYOUT`), dawne identyfikatory jawnie jako zastane (`LEGACY`), rezultat
+  musi zawierać słowo (nie goły licznik), żadnych artefaktów w `docs/plans/`. + 3 antywzorce.
+
 ## 1.1.4 — 2026-12-02
 
 Backlog w repo — z adresem w nazwie pliku i strażnikiem.

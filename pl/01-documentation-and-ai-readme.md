@@ -26,9 +26,9 @@ fakt? Zapytaj, kto go czyta** — i wpisz raz; pozostałe pliki linkują.
    niż żaden. Liczby (rekordy, testy) się starzeją → aktualizuj je.
 6. **`docs/` opisuje wyłącznie bieżącą wersję.** Historia żyje w gicie i `CHANGELOG`; aktualizujesz dokument,
    nie trzymasz starej wersji obok.
-7. **`docs/plans/` to backlog — jeden plik na otwartą pozycję** (nazewnictwo, status, zmiana w tym samym commicie → [05](05-git-and-deployments.md)).
-   Plan decyzji idzie: problem → opcje → wybór → dlaczego; gdy wejdzie, wpisz decyzję do dokumentu /
-   `CLAUDE.md`, którym rządzi, i **usuń plik** — git trzyma zapis.
+7. **`docs/plans/` to backlog — jeden plik na otwartą pozycję i nic więcej** (nazewnictwo, status, nośniki → [05](05-git-and-deployments.md)).
+   Raporty i audyty → `docs/reports/<RRRR-MM-DD>-<temat>.md`; decyzja → ADR / dokument, którym rządzi. Gdy pozycja
+   wejdzie, wpisz decyzję do jej dokumentu / `CLAUDE.md` i **usuń plik** — git trzyma zapis.
 8. **Nowy katalog powstaje razem ze swoim `AI_README.md`** — nigdy „później".
 9. **Artefakty generowane (HTML, snapshoty) to pochodne:** commituj, nigdy nie edytuj ręcznie, regeneruj na
    polecenie (skill), nie przy każdym commicie.
