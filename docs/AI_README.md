@@ -8,7 +8,7 @@ w numerowanych rozdziałach `NN-*.md` w rootcie i w `pl/`). Konwencja z rozdzia�
 | Ścieżka | Po co |
 |---------|-------|
 | `packaging.md` | **Kontrakt z Web:** co trafia do paczki `docs/rules/`, a co nie; układ; zasady rozsyłania do gospodarzy. Dokument stanu bieżącego. |
-| `plans/` | **Backlog repo** — jeden plik na otwartą pozycję: `<obszar>-<rezultat>.md`. `ls docs/plans/doctrine-*` = backlog doktryny. |
+| `plans/` | **Backlog repo** — jeden plik na otwartą pozycję: `<obszar>-<rezultat>.md`. `ls docs/plans/doctrine-*` = backlog doktryny. Tylko pozycje — raporty i audyty szłyby do `docs/reports/<RRRR-MM-DD>-<temat>.md` (dziś brak). |
 
 ## Backlog (reguła z rozdziału 05, pilnowana przez `test.py`)
 

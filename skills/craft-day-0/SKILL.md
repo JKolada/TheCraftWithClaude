@@ -58,7 +58,7 @@ Record each as `create` / `update` / `skip`:
 |---|---|
 | Pointer | The exact pointer text from chapter 07 ("Wire", step 2) at the top of `CLAUDE.md` **and** `AGENTS.md`. A pointer to `docs/rules/` wrapped in `SYSTEM`/`URGENT`/`IMPORTANT` labels or pasted rule text → `update` (replace with the plain pointer; chapter 00, rule zero). |
 | `CLAUDE.md` sections | Each block of the chapter 07 skeleton: what this is, stack + run command, policies, language and level, language policy (chapter 17 two-liner), permission map reference, dated current state, pointer to the `AI_README` maps (chapter 01, rule 1). |
-| Hygiene | `.gitignore` covers deps, local DBs, `*.bak`, generated, temp, `.env*`, `.claude/settings.local.json`; `backups/`; an `AI_README.md` in every directory with code; the backlog `docs/plans/` (one file per item, `<area>-<outcome>.md`). |
+| Hygiene | `.gitignore` covers deps, local DBs, `*.bak`, generated, temp, `.env*`, `.claude/settings.local.json`; `backups/`; an `AI_README.md` in every directory with code; the backlog (`docs/plans/`, one file per item, `<area>-<outcome>.md` or `<area>/<outcome>.md` — or GitHub Issues at scale); `docs/reports/` for dated audits. |
 | Guards | `tests/test_ai_readme.py`, `tests/test_code_language.py`, `tests/code_language_baseline.json`, `tests/test_plans.py`. |
 | Settings | `.claude/settings.json` contains every `deny`/`ask` rule and hook from `docs/rules/settings/settings.json`; hook scripts present in `.claude/hooks/`. |
 | Skills | Which `docs/rules/skills/*/` folders are already in `.claude/skills/`. |
@@ -92,16 +92,21 @@ Print one compact table: item · action (create / update / skip) · file · one-
   (Commandment VII). Retention is set when the first backup script appears (chapter 04).
 - `AI_README.md` skeleton in every directory with code that lacks one: one-line purpose, a module index naming
   **every** code file with a one-line description, a "Gotchas" heading. State, not intent (chapter 01).
-- Backlog: `docs/plans/`, one file per open item named `<area>-<outcome>.md` with `Status:` and `Done when:`
-  (chapter 05, `docs/rules/05-git-and-deployments.md`). Agree the area list with the user (top-level directories,
-  packages, services). GitHub Issues only for outside reports — one source of truth per item.
+- Backlog — one tracker per repo, chosen by scale (chapter 05, `docs/rules/05-git-and-deployments.md`): files in
+  `docs/plans/` by default, GitHub Issues when items run into dozens or dependencies matter (areas as `area:*`
+  labels). Files: one per open item, `<area>-<outcome>.md` or `<area>/<outcome>.md` (one layout per repo), with
+  `Status:` and `Done when:`. Agree the area vocabulary with the user — the product's domains, code parts and
+  non-code ones (`web`, `api`, `privacy`, `seo`). Stable ids, no local counters; ids already cited from code or
+  commits are never renamed. `docs/plans/` holds backlog items only — reports and audits go to
+  `docs/reports/<YYYY-MM-DD>-<topic>.md`.
 
 ## 7. Guards — checklist items 4 and 6, chapters 05 and 17
 
 1. Copy `docs/rules/guards/ai_readme_guard.py` → `tests/test_ai_readme.py` and
    `docs/rules/guards/code_language_guard.py` → `tests/test_code_language.py` (the names chapter 17 gives).
    Already present → diff against the pack; report differences, don't overwrite local adaptations.
-   Backlog guard: `docs/rules/guards/plans_guard.py` → `tests/test_plans.py`, `AREAS` = the agreed area list.
+   Backlog guard (file tracker): `docs/rules/guards/plans_guard.py` → `tests/test_plans.py`; `AREAS` = the agreed
+   vocabulary, `LAYOUT` = the chosen layout, existing cited ids → `LEGACY`.
 2. Adapt: `GUARDED` / `SCANNED` = the real code directories (include `tests`); `CODE_GLOBS` = the project's
    extensions; `STOP` / `SHAPE` = the prose language from the brief (defaults are Polish). `tests/AI_README.md`
    exists and names every guard file.
