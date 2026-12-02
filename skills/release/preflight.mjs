@@ -122,7 +122,7 @@ if (st.length === 0) row(OK, 'working tree clean');
 else {
   const untracked = st.filter((l) => l.startsWith('??')).length;
   row(BLOCK, `working tree not clean: ${st.length} entr${st.length === 1 ? 'y' : 'ies'} (${untracked} untracked)`,
-    [...capped(st, opt.max), 'Yours → commit or drop. Not yours (another session) → ask before touching it (ch. 05 rule 3).']);
+    [...capped(st, opt.max), 'Yours → commit or drop. Not yours (another session) → ask before touching it (ch. 05, Git habits 3).']);
 }
 row(current ? OK : WARN, current ? `current branch: ${current}` : 'detached HEAD — pass --source explicitly');
 
@@ -217,7 +217,7 @@ if (!clAtSource.ok) {
   if (lastTag) {
     const changed = !git(['diff', '--quiet', lastTag, sourceRef, '--', clPath]).ok;
     if (changed) row(OK, `${clPath} changed since ${lastTag}`);
-    else row(since.length ? BLOCK : WARN, `${clPath} unchanged since ${lastTag} — every deploy updates the public changelog (ch. 05 rule 5)`);
+    else row(since.length ? BLOCK : WARN, `${clPath} unchanged since ${lastTag} — every deploy updates the public changelog (ch. 05, Deployments 5)`);
   } else row(INFO, `${clPath} present (no deploy tag to diff against)`);
   if (clAtSource.out.includes(day)) row(OK, `${clPath} has an entry dated ${day}`);
   else row(WARN, `no "${day}" in ${clPath} — release date must be the deploy day (another date format? check by eye)`);

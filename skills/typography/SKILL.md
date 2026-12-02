@@ -5,7 +5,7 @@ description: Audit and fix text wrapping on a website — balanced headings, no 
 
 # Typography: line wrapping (The Craft, chapter 10)
 
-The rule (chapter 10): **line wrapping is part of localization.** CSS `text-wrap` is only a safety net; languages
+The rule (The Craft, chapter 10 — `docs/rules/10-seo-and-translations.md`): **line wrapping is part of localization.** CSS `text-wrap` is only a safety net; languages
 with typographic rules get **non-breaking spaces inserted automatically at render time**, and a test guards it.
 This skill is the recipe. Reference implementation: [`typography.mjs`](typography.mjs) (pure ESM, no dependencies).
 
@@ -53,7 +53,7 @@ Pick the layer that sees **all** user-facing text, not just markdown:
 
 Locale comes from `<html lang>` (or the request locale) — never apply Polish rules to English pages.
 
-## 4. Test it (the rule without a guard is a wish — chapter 17)
+## 4. Test it (the rule without a guard is a wish — chapter 17, `docs/rules/17-language-and-guards.md`)
 
 - **Unit** (copy the cases from `CASES` in `typography.mjs`): glue happens, the space is replaced (output never contains
   U+00A0 followed by a normal space), idempotent, tags/attributes/code untouched, `<head>` untouched, English pages get no

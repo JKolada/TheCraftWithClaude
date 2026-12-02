@@ -9,7 +9,8 @@ disable-model-invocation: true
 **The source of truth is `docs/rules/07-new-project-day-0.md`.** This skill executes it in order; it does not
 restate it. Read chapter 07 (and `00-commandments.md`) before step 1 and take every template — the pointer, the brief
 questions, the `CLAUDE.md` skeleton — **verbatim from there**. If this file and chapter 07 disagree, chapter 07 wins;
-say so in the summary so the skill gets fixed.
+say so in the summary so the skill gets fixed. Chapters are cited by number: chapter NN = `docs/rules/NN-*.md`
+(Polish: `docs/rules/pl/NN-*.md`).
 
 Install: copy this folder to `.claude/skills/craft-day-0/` (one project) or `~/.claude/skills/craft-day-0/`
 (every project), then type `/craft-day-0`.

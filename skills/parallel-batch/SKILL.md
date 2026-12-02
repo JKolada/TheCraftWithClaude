@@ -17,6 +17,8 @@ A sequential batch is the same flow with one unit: work on `<batch>` itself, ski
 fresh-context review and the `--no-ff` merge. Only a single trivial fix goes straight to `<int>`. Units that can't be
 split into disjoint files run one after another, not in parallel.
 
+Install: copy this folder to `.claude/skills/parallel-batch/`, then type `/parallel-batch`.
+
 Names used below: `<int>` = integration branch (`develop`, or `main` when there is none) · `<batch>` = batch branch
 (e.g. `batch/2026-12-cart`) · `<unit>` = one worker's branch (e.g. `feat/cart-api`) · `<repo>` = the repo folder name.
 
@@ -112,7 +114,7 @@ batch goes up as one PR — then that PR is the human review.
    shared files integrated on it. Body: the goal, the acceptance criteria, how it was verified, the checklist results.
 3. **Stop.** You may answer review comments and push fixes (each push behind its yes); a human reviews and merges.
 
-## 7. Close with a summary (chapter 06)
+## 7. Close with a summary (chapter 06, `docs/rules/06-collaboration-and-memory.md`)
 
 **What changed** (per unit) · **proof** (test counts, build output) · **commits** (merge hashes on `<batch>` and `<int>`)
 · **next actions in order** — push and deploy listed as still waiting for the explicit yes.
