@@ -1,9 +1,11 @@
 """Backlog guard (The Craft, chapter 05).
 
-Copy to the project's `tests/test_plans.py`; declare AREAS — the products / parts of the system,
-named exactly as in the repo (top-level directory, package, service). Enforces: one file per open
-item named `<area>-<outcome>.md`, the area is declared, and every item carries `Status:` and
-`Done when:`. In a repo with several products, point PLANS_DIRS at each product's `docs/plans/`.
+Copy to the project's `tests/test_plans.py` and configure:
+- LAYOUT  "prefix" -> docs/plans/<area>-<outcome>.md   |  "subdir" -> docs/plans/<area>/<outcome>.md
+- AREAS   the declared vocabulary of the product's domains (code parts and non-code: web, privacy, seo…)
+- LEGACY  ids that code or commits already cite: grandfathered, checked only for Status/Done when if listed
+          in LEGACY_ITEMS; never renamed (move the file, keep the name)
+Skip this guard entirely when the backlog lives in GitHub Issues (chapter 05, rule 1).
 Stdlib + pytest only.
 """
 import pathlib
@@ -12,36 +14,47 @@ import re
 import pytest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]          # tests/ -> project root
-PLANS_DIRS = (ROOT / "docs" / "plans",)
+PLANS = ROOT / "docs" / "plans"
+LAYOUT = "prefix"                                           # or "subdir"
 AREAS = ("web", "api", "data", "infra")                     # declare yours; unknown area = failing test
-SKIPPED = {"AI_README.md", "README.md"}
+LEGACY = set()                                              # e.g. {"0064-broker-model.md"} — cited, kept
+INDEX_FILES = {"AI_README.md", "README.md"}                 # maps of the backlog, not items
 
-NAME = re.compile(r"^(?P<area>[a-z0-9]+)-[a-z0-9]+(?:-[a-z0-9]+)*\.md$")
+SLUG = r"(?=[a-z0-9-]*[a-z])[a-z0-9]+(?:-[a-z0-9]+)*"   # kebab-case with a word in it — not a bare counter
 STATUS = re.compile(r"^Status:\s*(open|in progress \(\S.*\)|blocked \(\S.*\))\s*$", re.M)
 DONE_WHEN = re.compile(r"^Done when:", re.M)
 
 
 def items() -> list[pathlib.Path]:
-    found = []
-    for directory in PLANS_DIRS:
-        found += [p for p in sorted(directory.glob("*.md")) if p.name not in SKIPPED]
-    return found
+    found = [p for p in PLANS.rglob("*.md") if p.name not in INDEX_FILES]
+    return sorted(p for p in found if p.name not in LEGACY)
 
 
-@pytest.mark.parametrize("path", items(), ids=lambda p: p.name)
-def test_name_is_area_and_outcome(path):
-    match = NAME.match(path.name)
-    assert match, f"{path.name}: expected <area>-<outcome>.md (kebab-case, no numbers as ids)"
-    assert match["area"] in AREAS, f"{path.name}: area '{match['area']}' not in AREAS — declare it or rename"
+def area_of(path: pathlib.Path) -> str | None:
+    rel = path.relative_to(PLANS).parts
+    if LAYOUT == "subdir":
+        return rel[0] if len(rel) == 2 and re.fullmatch(SLUG + r"\.md", rel[1]) else None
+    match = re.fullmatch(r"(?P<area>[a-z0-9]+)-" + SLUG + r"\.md", rel[0]) if len(rel) == 1 else None
+    return match["area"] if match else None
 
 
-@pytest.mark.parametrize("path", items(), ids=lambda p: p.name)
+@pytest.mark.parametrize("path", items(), ids=lambda p: p.relative_to(PLANS).as_posix())
+def test_item_is_addressed_by_a_declared_area(path):
+    area = area_of(path)
+    shape = "<area>/<outcome>.md" if LAYOUT == "subdir" else "<area>-<outcome>.md"
+    assert area, f"{path.relative_to(PLANS)}: expected {shape} (kebab-case slug, no local counters)"
+    assert area in AREAS, f"{path.relative_to(PLANS)}: area '{area}' not in AREAS — declare it or move the file"
+
+
+@pytest.mark.parametrize("path", items(), ids=lambda p: p.relative_to(PLANS).as_posix())
 def test_item_has_status_and_done_when(path):
     text = path.read_text(encoding="utf-8")
     assert STATUS.search(text), f"{path.name}: needs 'Status: open | in progress (<branch>) | blocked (<by what>)'"
     assert DONE_WHEN.search(text), f"{path.name}: needs 'Done when:' with acceptance criteria"
 
 
-def test_no_shared_backlog_file():
-    shared = [p for d in PLANS_DIRS for p in d.glob("*") if p.name.lower() in {"backlog.md", "todo.md"}]
+def test_no_shared_list_and_no_stray_files():
+    shared = [p for p in PLANS.rglob("*") if p.name.lower() in {"backlog.md", "todo.md"}]
+    stray = [p for p in PLANS.rglob("*") if p.is_file() and p.suffix != ".md"]
     assert not shared, f"one file per item, not a shared list: {shared}"
+    assert not stray, f"only items live here — move artifacts next to their scripts: {stray}"

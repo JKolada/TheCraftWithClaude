@@ -122,7 +122,7 @@ def main():
     # 9) Backlog repo wg rozdziału 05: docs/plans/<obszar>-<rezultat>.md, obszar z listy, Status: + Done when:.
     areas = ("doctrine", "reader", "web", "repo")
     for p in sorted((ROOT / "docs" / "plans").glob("*")):
-        m = re.match(r"^([a-z0-9]+)-[a-z0-9]+(?:-[a-z0-9]+)*\.md$", p.name)
+        m = re.match(r"^([a-z0-9]+)-(?=[a-z0-9-]*[a-z])[a-z0-9]+(?:-[a-z0-9]+)*\.md$", p.name)
         if not m or m.group(1) not in areas:
             err(f"docs/plans: {p.name} — nazwa ma być <obszar>-<rezultat>.md, obszar z {areas}")
             continue
