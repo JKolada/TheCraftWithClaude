@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * block-secrets — PreToolUse hook (The Craft, chapter 16; "never commit secrets", chapter 06).
- * Node, no dependencies, cross-platform. Copy to the project's `.claude/hooks/` and wire it in
+ * Node.js >= 18, no dependencies, cross-platform. Copy to the project's `.claude/hooks/` and wire it in
  * `.claude/settings.json` (see SETTINGS.md).
  *
  * Contract: reads the hook JSON from stdin ({ tool_name, tool_input, ... }), scans the NEW text the call would

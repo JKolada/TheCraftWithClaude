@@ -38,7 +38,7 @@ block the call.
 
 | Hook | Blocks when | Default list |
 |---|---|---|
-| `protect-paths.mjs` | the target (`tool_input.file_path`, `.path` or `.notebook_path`) matches a protected pattern | `docs/rules/` (the vendored doctrine is replaced wholesale on update — fix a rule at its source repo), `.env`, `.env.*`, `*.pem`, `*.key`. **Lock files are not protected** — package managers rewrite them in normal work. |
+| `protect-paths.mjs` | the target (`tool_input.file_path`, `.path` or `.notebook_path`) matches a protected pattern | `docs/rules/` (the vendored doctrine: change a rule in the canon repo, `ClaudeBuildCodex`, with its `pl/` translation, then refresh the copy — the hook keeps the copy from drifting), `.env`, `.env.*`, `*.pem`, `*.key`. **Lock files are not protected** — package managers rewrite them in normal work. |
 | `block-secrets.mjs` | the new text (`content`, `new_string`, `edits[].new_string`, `new_source`) contains a PEM private key (header **and** key material), an AWS access key ID, an Anthropic/OpenAI `sk-…` key, a Stripe live key or a GitHub token — each at realistic length | Placeholders pass (`EXAMPLE`, `dummy`, `xxxxxx`…); `old_string` is never scanned, so removing a secret is allowed. |
 
 The `deny` rules and `protect-paths` overlap on `.env` and keys on purpose: the rule is the hard line, the hook
@@ -46,7 +46,8 @@ gives the agent a reason it can act on and is where project-specific paths go.
 
 ## 2. Install — merge, never overwrite
 
-1. Copy `hooks/*.mjs` to the project's `.claude/hooks/`. Node must be on `PATH` (any current LTS).
+1. Copy `hooks/*.mjs` to the project's **`.claude/hooks/`** — the path the commands in `settings.json` call.
+   **Node.js ≥ 18** must be on `PATH` (the hooks use no dependencies).
 2. **Merge** `settings.json` into `.claude/settings.json`; never replace the project's file:
    - no `.claude/settings.json` yet → copy the file as is;
    - otherwise append each `deny`/`ask` entry to the existing arrays (skip duplicates), and append the
@@ -66,6 +67,8 @@ gives the agent a reason it can act on and is where project-specific paths go.
 
 ## 3. Extend and adapt
 
+- **A project that deliberately edits its vendored copy** of the doctrine: remove the `docs/rules/` entry from
+  `PROTECTED` in `protect-paths.mjs` — and port each change to the canon repo, or the copy drifts silently.
 - **More protected paths:** add `{ pattern, why }` entries to `PROTECTED` at the top of `protect-paths.mjs`, or set
   `CRAFT_PROTECTED_PATHS` (comma- or semicolon-separated) in the shell or in the `env` block of the settings
   file — e.g. `"migrations/applied/,*.sqlite"`. Pattern syntax: `dir/` = directory prefix from the project root;

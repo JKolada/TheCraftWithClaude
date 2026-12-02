@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * protect-paths — PreToolUse hook (The Craft, chapter 16: zero-exception rules are enforced, not written down).
- * Node, no dependencies, cross-platform. Copy to the project's `.claude/hooks/` and wire it in
+ * Node.js >= 18, no dependencies, cross-platform. Copy to the project's `.claude/hooks/` and wire it in
  * `.claude/settings.json` (see SETTINGS.md).
  *
  * Contract: reads the hook JSON from stdin ({ tool_name, tool_input, cwd, ... }), takes the target path from
@@ -22,7 +22,7 @@ import { realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 export const PROTECTED = [
-  { pattern: 'docs/rules/', why: 'vendored doctrine (The Craft) — replaced wholesale on update; change the rule at its source repo' },
+  { pattern: 'docs/rules/', why: 'vendored copy of The Craft — change the rule in the canon repo (ClaudeBuildCodex, with pl/), then refresh the copy; to edit the copy on purpose, remove this entry (settings/SETTINGS.md)' },
   { pattern: '.env', why: 'secrets file — edit it by hand, never through the agent' },
   { pattern: '.env.*', why: 'secrets file — edit it by hand, never through the agent' },
   { pattern: '*.pem', why: 'key or certificate material' },

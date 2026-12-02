@@ -8,10 +8,12 @@
 >
 > Dlatego opisane niżej kroki **w kopii wendorowanej najczęściej nie mają zastosowania** —
 > `test.py`, katalog `pl/` i `docs/plans/` zwykle w niej nie jadą (w tej kopii ich nie ma).
-> Podróżuje wyłącznie **treść**: numerowane rozdziały + `intro.md` + `AI_README.md` + `guards/` + `skills/`.
+> Podróżuje wyłącznie **treść**: numerowane rozdziały + `intro.md` + `AI_README.md` + `guards/` + `skills/` + `settings/`.
 >
-> Poprawiasz regułę, pracując w projekcie-gospodarzu? Zrób to tutaj, a potem **przenieś zmianę
-> do kanonu** (`ClaudeBuildCodex`, wraz z tłumaczeniem `pl/`) — inaczej kanon cicho się rozjedzie.
+> Chcesz zmienić regułę, pracując w projekcie-gospodarzu? **Nie edytuj tej kopii** — zmień regułę w kanonie
+> (`ClaudeBuildCodex`, wraz z tłumaczeniem `pl/`) i odśwież kopię wendorowaną. Domyślny hook `protect-paths`
+> blokuje edycje `docs/rules/` właśnie po to, żeby kopia się nie rozjechała; projekt, który świadomie edytuje
+> swoją kopię, usuwa ten wzorzec (→ `settings/SETTINGS.md`).
 
 > Konstytucja tego repozytorium. Instrukcje tutaj **mają pierwszeństwo** przed domyślnym
 > zachowaniem agenta. Czytane co sesję — utrzymuj je aktualne (Przykazanie I).
