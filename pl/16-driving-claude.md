@@ -22,7 +22,8 @@
 7. **Rozpraszaj na subagentów**, gdy realnie pomaga szerokość, równoległe niezależne edycje albo
    adwersarialna weryfikacja — zostaje wniosek, nie zrzuty. Nie do poprawki na jedną linię.
 8. **Jedna równoległa sesja = jeden `git worktree`.** Dwie sesje w jednym checkoucie dzielą index:
-   stageują sobie pliki i wmiatają pół-gotowe edycje do commitów (→ [05](05-git-and-deployments.md)).
+   stageują sobie pliki i wmiatają pół-gotowe edycje do commitów (→ [05](05-git-and-deployments.md); równoległa paczka
+   z recenzentem o świeżym kontekście → [`skills/parallel-batch/`](../skills/parallel-batch/SKILL.md)).
 9. **Czyść kontekst między niepowiązanymi zadaniami; po dwóch nieudanych poprawkach przestań łatać.** Resztki
    kontekstu sterują nową pracą. Wyczyść go i napisz prompt od nowa — z tym, czego nauczyły porażki.
 10. **Powtarzalne procedury stają się skillami; „zawsze rób X po Y" staje się hookiem** (→ [02](02-skills-and-refactoring.md)).

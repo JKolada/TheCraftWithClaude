@@ -95,6 +95,8 @@ fix: świadomy drugi przegląd własnego diffu); w zespole przez człowieka na P
 > maintenance — **tylko na wyraźne „wdrażaj" użytkownika.** Możesz zaproponować deploy; czekasz na „tak".
 > Commit i push to nie deploy. Ta reguła bije każdy tryb auto.
 
+Procedura — preflight, STOP przed „wdrażaj", tag, changelog → [`skills/release/`](../skills/release/SKILL.md).
+
 1. **Serwer wdraża `origin/<gałąź>`, nie Twój laptop.** Przed każdym deployem: `git fetch`, potem
    `git log origin/<g>..<g>` (niewypchnięte commity → najpierw push) i `git log <g>..origin/<g>` (inna sesja
    wypchnęła → najpierw pull).

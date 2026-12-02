@@ -2,6 +2,7 @@
 
 > Commandments V and VI: a migration or a database swap run for the **first time** in the prod
 > maintenance window is tested on your users. Run the exact runbook once on a faithful copy first.
+> The deploy itself → [`skills/release/`](skills/release/SKILL.md).
 
 ## Three environments, three jobs
 

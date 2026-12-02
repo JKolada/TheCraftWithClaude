@@ -2,6 +2,7 @@
 
 > Przykazania V i VI: migracja albo swap bazy odpalony **pierwszy raz** w prodowym oknie maintenance jest
 > testowany na Twoich userach. Najpierw odpal dokładnie ten runbook raz na wiernej kopii.
+> Sam deploy → [`skills/release/`](../skills/release/SKILL.md).
 
 ## Trzy środowiska, trzy zadania
 

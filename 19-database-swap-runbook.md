@@ -2,6 +2,7 @@
 
 > Commandment VII at its hardest: replace the prod database wholesale (e.g. a rebuilt catalog) **while
 > keeping every live account and everything users created.** Rare — and where most traps are.
+> The deploy around the swap → [`skills/release/`](skills/release/SKILL.md).
 
 ## Rules that save user data
 

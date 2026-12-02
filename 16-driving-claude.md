@@ -22,7 +22,8 @@
 7. **Fan out to subagents** when breadth, parallel independent edits or adversarial verification genuinely
    help — keep the conclusion, not the dumps. Not for a one-line fix.
 8. **One concurrent session = one `git worktree`.** Two sessions in one checkout share an index: they stage
-   each other's files and sweep half-done edits into commits (→ [05](05-git-and-deployments.md)).
+   each other's files and sweep half-done edits into commits (→ [05](05-git-and-deployments.md); a parallel batch with a
+   fresh-context reviewer → [`skills/parallel-batch/`](skills/parallel-batch/SKILL.md)).
 9. **Clear the context between unrelated tasks; after two failed corrections, stop patching.** Leftover context
    steers new work. Clear it and rewrite the prompt with what the failures taught you.
 10. **Repeated procedures become skills; "always do X after Y" becomes a hook** (→ [02](02-skills-and-refactoring.md)).

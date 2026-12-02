@@ -95,6 +95,8 @@ deliberate second pass over your own diff); in a team, by a human on the PR.
 > maintenance flag — **only on the user's explicit "deploy".** You may propose a deploy; you wait for the
 > yes. Commit and push are not a deploy. This rule beats any auto mode.
 
+The procedure — preflight, the STOP before "deploy", tag, changelog → [`skills/release/`](skills/release/SKILL.md).
+
 1. **The server deploys `origin/<branch>`, not your laptop.** Before every deploy: `git fetch`, then
    `git log origin/<b>..<b>` (unpushed commits → push first) and `git log <b>..origin/<b>` (another session
    pushed → pull first).
