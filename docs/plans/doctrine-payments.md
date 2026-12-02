@@ -1,15 +1,14 @@
-# 0002 — Monetyzacja i integracja płatności
+# Monetyzacja i integracja płatności
 
-> Status: **planowany / niezrealizowany.** Brak hands-on experience — **świadomie nie powstał rozdział
-> doktryny** o płatnościach. Data: 2026-06-18.
+Status: blocked (brak wdrożonych płatności w żadnym projekcie — reguły piszemy z przeżytego)
 
-## Dlaczego to plan, a nie rozdział
+Done when: lekcje z pierwszego realnego wdrożenia płatności zebrane w runbooku i przekute w rozdział doktryny (EN + PL).
 
 The Craft opisuje to, co **przeżyte i zweryfikowane** (Przykazanie III: *weryfikuj, nie deklaruj*).
 Monetyzacji i integracji płatności **jeszcze nie wdrożyliśmy** w projekcie referencyjnym — więc nie
 piszemy o nich reguł, bo nie mamy z czego destylować antywzorców. Ten plan trzyma **kierunek i pytania
 do rozstrzygnięcia**, gdy realnie to zrobimy. Dopiero **lekcje z wdrożenia** awansują do rozdziału
-(np. nowy rozdział „Płatności", wpięty przez `add_chapter.py`) z prawdziwymi „dlaczego" i antywzorcami z życia.
+(nowy rozdział „Płatności", wpięty przez `add_chapter.py`) z prawdziwymi „dlaczego" i antywzorcami z życia.
 
 > Brief (rozdz. 07) już **pyta** o monetyzację — ale „zaplanować" to nie „mieć wdrożone". Tu trzymamy
 > granicę: pytanie o monetyzację jest w doktrynie, *implementacja płatności* czeka na hands-on.

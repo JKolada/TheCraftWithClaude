@@ -37,20 +37,39 @@ commit jest darmowy, prywatny do pushu i jest Twoim punktem zapisu.
 Tylko trzy komendy niszczą pracę — i tylko **niezacommitowaną**: `git reset --hard`, `git restore .` /
 `git checkout .`, `git clean -fd`. Git nie ma dla nich dry-runu: **wcześniejszy commit jest dry-runem** (→ IV).
 
-## Praca równoległa: issues i krótkie gałęzie
+## Praca równoległa: backlog i krótkie gałęzie
 
 „Solo" to i tak wielu piszących: jeden developer rutynowo odpala **kilka sesji Claude** na jednym repo.
 „Drugą stroną" jest zwykle inna sesja — czytaj „współpracownik" jako „inna sesja".
 
-1. **Jedno zadanie = jeden issue**: tytuł = rezultat, treść = kontekst + kryteria zaliczenia. Numer issue
-   spina gałąź, commity i PR; zamyka go **PR/merge**, nie commit na gałęzi roboczej.
-2. **Krótkie gałęzie** (`feat/NN-koszyk`, `fix/NN-logowanie`) żyjące godziny–dni; małe PR-y; merge, kasuj,
-   synchronizuj się z `main` często.
-3. **Diff przed mergem do gałęzi deployu** — merge wnosi *każdy* commit ze źródła, także pracę innych sesji:
+**Backlog żyje w repo, jeden plik na otwartą pozycję** — każda sesja go czyta, jedzie razem z kodem i przeżywa
+urwanie kontekstu (→ [06](06-collaboration-and-memory.md)):
+
+1. **Nazwa pliku to adres: `docs/plans/<obszar>-<rezultat>.md`.** `<obszar>` to produkt albo część systemu,
+   którą pozycja zmienia, nazwana dokładnie tak jak w repo (katalog najwyższego poziomu, pakiet, usługa) i wzięta
+   z zadeklarowanej listy; `<rezultat>` to efekt w kebab-case — `web-cart-keeps-items-after-refresh.md`.
+   `ls docs/plans/web-*` to backlog tego obszaru. **Bez numerów porządkowych** (dwie równoległe sesje wezmą
+   to samo `0008`) i **nigdy jeden wspólny `BACKLOG.md`** (edytuje go każda sesja, każda gałąź ma na nim konflikt).
+2. **Kilka produktów w jednym repo → każdy trzyma własne `docs/plans/` obok swojego kodu**, z obszarami
+   wewnątrz tego produktu. Reguła ta sama; przesuwa się tylko jej korzeń.
+3. **Jeden ekran na pozycję:** rezultat jako tytuł, potem `Status: open | in progress (<gałąź>) | blocked (<przez co>)`,
+   dlaczego i `Done when:` (kryteria zaliczenia). Etykiety pól zostają po angielsku — czyta je strażnik (→ [17](17-language-and-guards.md)).
+4. **Backlog zmienia się w tym samym commicie co kod:** pierwszy commit na gałęzi ustawia
+   `in progress (<gałąź>)` — to rezerwacja widoczna dla innych sesji; commit kończący pozycję **usuwa jej plik**.
+   Historię trzyma git; osobny commit „aktualizacja backlogu" znaczy, że stan się rozjechał.
+5. **Pozycja spina pracę:** gałąź `feat/<obszar>-<rezultat>` / `fix/…`, commity `refs <obszar>-<rezultat>`.
+6. **Zastała pozycja to decyzja, nie zombie:** nietknięta od tygodni → zrób, przytnij zakres albo usuń.
+7. **GitHub Issues są opcjonalne** — na zgłoszenia z zewnątrz, dyskusję i przypisanie osób. Jedno źródło prawdy
+   na pozycję: żyje w issue **albo** w pliku, nigdy w obu (plik może linkować issue; wtedy `fixes #N` w PR).
+8. **Kształtu pilnuje strażnik:** [`guards/plans_guard.py`](../guards/plans_guard.py) — nazwy `<obszar>-<rezultat>.md`
+   z zadeklarowanym obszarem, obecne `Status:` i `Done when:`.
+
+**Krótkie gałęzie** żyjące godziny–dni; małe PR-y; merge, kasuj, synchronizuj się z `main` często:
+1. **Diff przed mergem do gałęzi deployu** — merge wnosi *każdy* commit ze źródła, także pracę innych sesji:
    `git log <deploy>..<źródło> --oneline`. Pilny izolowany fix idzie **cherry-pickiem**.
-4. **Po każdym cherry-picku sprawdź wynik:** `git diff <baza-deployu> HEAD --stat` ma pokazać tylko Twoją
+2. **Po każdym cherry-picku sprawdź wynik:** `git diff <baza-deployu> HEAD --stat` ma pokazać tylko Twoją
    zmianę — fallback 3-way potrafi wciągnąć cudzy hunk (zabłąkany `require` → crash przy starcie → 502).
-5. **Jedna równoległa sesja = jeden `git worktree`**, nigdy dwie sesje w jednym checkoucie (→ [16](16-driving-claude.md)).
+3. **Jedna równoległa sesja = jeden `git worktree`**, nigdy dwie sesje w jednym checkoucie (→ [16](16-driving-claude.md)).
 
 **Branching rośnie z projektem — każdy szczebel dokładasz, gdy wymusi go metryka:**
 1. Solo, brak żywych userów → sam `main`, commitowany z dyscypliną.
@@ -87,6 +106,9 @@ Każda zmiana trafia na `main` przejrzana — solo recenzentem jest świadomy dr
 - 🚫 Deploy bez uzgodnienia lokalne ⇄ `origin` — niewypchnięte commity po cichu nie jadą.
 - 🚫 Merge wspólnej gałęzi do gałęzi deployu bez przeczytania, co wnosi.
 - 🚫 Długo żyjąca gałąź „wielki refaktor"; PR „wszystko naraz".
-- 🚫 Praca bez issue — po miesiącu nikt nie wie „dlaczego".
+- 🚫 Praca bez pozycji w backlogu — po miesiącu nikt nie wie „dlaczego".
+- 🚫 Jeden wspólny `BACKLOG.md` albo numerowane pozycje — równoległe sesje zderzają się na tym samym pliku lub numerze.
+- 🚫 Skończone pozycje trzymane „dla porządku" albo backlog aktualizowany osobnym commitem — zapisem jest git.
+- 🚫 To samo zadanie w issue i w pliku — dwie prawdy, jedna z nich nieaktualna.
 - 🚫 Brak tagu deployu — „co jest live?" staje się zgadywanką.
 - 🚫 Niezmiennik skryptu deployu bez testu (`$(date)` rozwinięty raz → każdy backup nadpisuje ten sam plik).

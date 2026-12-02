@@ -41,7 +41,8 @@ pasted as the first message. The brief view in the reader generates it.
 3. **Language policy** — two lines in `CLAUDE.md`: code English (identifiers, tests, DB, CLI, keys), prose in
    the project's language (→ [17](17-language-and-guards.md)).
 4. **Repo hygiene:** `.gitignore` (deps, local DBs, `*.bak`, generated, temp); commit and deploy-tag convention;
-   tasks in GitHub Issues / `docs/plans/`.
+   the backlog in `docs/plans/`, one file per item named `<area>-<outcome>.md`, with the plans guard
+   (→ [05](05-git-and-deployments.md)); GitHub Issues only for outside reports.
 5. **`AI_README.md` in every directory with code**; `docs/` for architecture and data model.
 6. **Tests:** a test skeleton + a smoke test with markers; Playwright on a separate port if there's a UI;
    **both guards from [17](17-language-and-guards.md) in the first commit**, baseline committed.

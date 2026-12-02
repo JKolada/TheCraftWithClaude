@@ -130,7 +130,7 @@ python test.py                  # smoke: parytet PL/EN, martwe linki, świeżoś
   publikacji, commit + **annotated tag** `vX.Y.Z` (Przykazanie VIII). `version` musi zgadzać się z
   najwyższym wpisem changeloga. Witryna `ClaudeBuildCodexWeb` (Rzemiosło Web) konsumuje to przy buildzie i stempluje.
 
-## Stan bieżący (2026-12-02, v1.1.3)
+## Stan bieżący (2026-12-02, v1.1.4)
 
 - **20 rozdziałów** (`00`–`19`) + `intro.md` + `README.md`. Rdzeń: 00–08; pogłębienie: 09–19.
   Treść EN ~62 tys. znaków po przejściu tnącym w 1.1.1 (przegląd z Claude Opus 5.5).
@@ -142,7 +142,9 @@ python test.py                  # smoke: parytet PL/EN, martwe linki, świeżoś
   select rozdziałów, prev/next, responsywny, przełącznik jasny/ciemny **i przełącznik treści PL/EN**).
   Treść: fetch świeżych `.md` (EN z rootu / PL z `pl/`), a po `file://` — snapshot `content.js`.
 - `build.py` → `content.js` (snapshot dla `file://`). `CLAUDE.md` + `AI_README.md` — dokumentacja repo.
-- Brak otwartych TODO w treści. Wersja żywa — rozszerzana po projektach, które czegoś nauczyły.
+- **Backlog repo:** `docs/plans/<obszar>-<rezultat>.md` (obszary: `doctrine`, `reader`, `web`, `repo`), pilnowany
+  przez `test.py` — ta sama reguła, którą doktryna daje projektom (rozdz. 05). Pozycję zmieniasz w commicie z pracą.
+- Wersja żywa — rozszerzana po projektach, które czegoś nauczyły.
 
 ## Dla agenta zaczynającego sesję tutaj
 
