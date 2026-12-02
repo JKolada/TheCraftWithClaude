@@ -70,10 +70,10 @@ code, and it survives a lost context (→ [06](06-collaboration-and-memory.md)):
 2. **After any cherry-pick, verify the result:** `git diff <deploy-base> HEAD --stat` must show only your
    change — a 3-way fallback can drag in a neighbour's hunk (a stray `require` → boot crash → 502).
 3. **One concurrent session = one `git worktree`**, never two sessions in one checkout (→ [16](16-driving-claude.md)).
-4. **Solo, parallel work runs as a batch.** Cut a batch branch from the integration branch (`develop`, or `main`
-   without one); each parallel session gets its own branch + worktree cut from the batch. A reviewer session with
-   **fresh context** reads each branch's diff and merges it into the batch; the green batch merges into the
-   integration branch with `--no-ff`. No PR ceremony solo (→ [`skills/parallel-batch/`](skills/parallel-batch/SKILL.md)).
+4. **Solo, every batch of work runs on a batch branch, sequential or parallel.** Cut it from the integration
+   branch (`develop`, or `main` without one); parallel units get their own branch + worktree cut from the batch. A
+   reviewer session with **fresh context** reviews and merges; the green batch goes into the integration branch
+   with `--no-ff`. A single trivial fix may go straight to the integration branch (→ [`skills/parallel-batch/`](skills/parallel-batch/SKILL.md)).
 5. **Shared files are touched only at integration** — changelog, version, indexes, generated files. Workers stay
    in disjoint files; the reviewer updates the shared ones once, after the merges.
 6. **In a team, nobody merges their own work** — every branch goes through a PR and human review. The agent may
@@ -81,13 +81,13 @@ code, and it survives a lost context (→ [06](06-collaboration-and-memory.md)):
 7. **Merging locally is free; push and deploy still wait for the explicit yes** (→ VI, [06](06-collaboration-and-memory.md)).
 
 **Branching grows with the project — add each rung when a metric forces it:**
-1. Solo, no live users → just `main`, committed to with discipline; parallel sessions → a batch cut from `main` (rule 4).
+1. Solo, no live users → just `main`, committed to with discipline: work arrives as reviewed batches (rule 4).
 2. First production deploy → every change on a short branch, reviewed, merged to an always-deployable `main`, deploy tagged.
 3. More people / parallel streams → `develop` for integration, releases `develop → main`, verified on a
    preprod copy of prod first (→ [18](18-release-rehearsal.md)).
 
-Every change reaches the integration branch reviewed — solo, by a fresh-context reviewer session (or a deliberate
-second pass over your own diff); in a team, by a human on the PR.
+Every change reaches the integration branch reviewed — solo, by a fresh-context reviewer session (a trivial fix: a
+deliberate second pass over your own diff); in a team, by a human on the PR.
 
 ## Deployments — the overriding policy
 

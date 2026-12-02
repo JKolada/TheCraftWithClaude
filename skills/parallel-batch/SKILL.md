@@ -1,18 +1,21 @@
 ---
 name: parallel-batch
-description: Run a batch of work in parallel — one branch + git worktree per independent unit, then a fresh-context reviewer reviews and merges each branch. Use when a task splits into independent pieces that can run in parallel with a reviewer/merger. Solo mode merges locally (units → batch branch → integration branch, --no-ff); team mode opens PRs instead and stops. Never pushes or deploys without an explicit yes.
+description: Run a batch of work on a batch branch — in parallel, one branch + git worktree per independent unit (or sequentially, one unit), then a fresh-context reviewer reviews and merges each branch. Use when a task splits into independent pieces that can run in parallel with a reviewer/merger. Solo mode merges locally (units → batch branch → integration branch, --no-ff); team mode opens PRs instead and stops. Never pushes or deploys without an explicit yes.
 disable-model-invocation: true
 ---
 
 # Parallel batch: workers in worktrees, one reviewer merges (The Craft, chapter 05)
 
-The rule (chapter 05, rules 6–9): **solo, parallel work runs as a batch.** A batch branch is cut from the integration
-branch; every parallel session works on its own branch in its own worktree; a reviewer with **fresh context** reviews
-each diff and merges it into the batch; shared files are touched only at integration; the green batch merges into the
+The rule (The Craft, chapter 05 — `docs/rules/05-git-and-deployments.md`, "Short branches" rules 4–7): **solo, every
+batch of work runs on a batch branch, sequential or parallel.** The batch branch is cut from the integration branch;
+every parallel session works on its own branch in its own worktree; a reviewer with **fresh context** reviews each
+diff and merges it into the batch; shared files are touched only at integration; the green batch merges into the
 integration branch with `--no-ff`. **In a team nobody merges their own work** — branches go through PRs and human
 review. **Merging locally is free; push and deploy still wait for the explicit yes** (Commandment VI).
 
-Not worth it for a one-unit change or when the units can't be split into disjoint files — do those sequentially.
+A sequential batch is the same flow with one unit: work on `<batch>` itself, skip the worktrees, keep the
+fresh-context review and the `--no-ff` merge. Only a single trivial fix goes straight to `<int>`. Units that can't be
+split into disjoint files run one after another, not in parallel.
 
 Names used below: `<int>` = integration branch (`develop`, or `main` when there is none) · `<batch>` = batch branch
 (e.g. `batch/2026-12-cart`) · `<unit>` = one worker's branch (e.g. `feat/cart-api`) · `<repo>` = the repo folder name.

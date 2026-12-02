@@ -70,10 +70,10 @@ urwanie kontekstu (→ [06](06-collaboration-and-memory.md)):
 2. **Po każdym cherry-picku sprawdź wynik:** `git diff <baza-deployu> HEAD --stat` ma pokazać tylko Twoją
    zmianę — fallback 3-way potrafi wciągnąć cudzy hunk (zabłąkany `require` → crash przy starcie → 502).
 3. **Jedna równoległa sesja = jeden `git worktree`**, nigdy dwie sesje w jednym checkoucie (→ [16](16-driving-claude.md)).
-4. **Solo równoległa praca idzie paczką (batch).** Odetnij gałąź paczki od gałęzi integracyjnej (`develop`, a gdy
-   go nie ma — `main`); każda równoległa sesja dostaje własną gałąź + worktree odcięte od paczki. Sesja-recenzent ze
-   **świeżym kontekstem** czyta diff każdej gałęzi i merguje ją do paczki; zielona paczka wchodzi do gałęzi
-   integracyjnej przez `--no-ff`. Solo bez ceremonii PR (→ [`skills/parallel-batch/`](../skills/parallel-batch/SKILL.md)).
+4. **Solo każda paczka pracy (batch) idzie na gałęzi paczki — sekwencyjna czy równoległa.** Odetnij ją od gałęzi
+   integracyjnej (`develop`, a gdy go nie ma — `main`); równoległe jednostki dostają własną gałąź + worktree odcięte
+   od paczki. Sesja-recenzent ze **świeżym kontekstem** przegląda i merguje; zielona paczka wchodzi do gałęzi
+   integracyjnej przez `--no-ff`. Pojedynczy trywialny fix może wejść wprost do gałęzi integracyjnej (→ [`skills/parallel-batch/`](../skills/parallel-batch/SKILL.md)).
 5. **Pliki wspólne rusza się tylko przy integracji** — changelog, wersja, indeksy, pliki generowane. Wykonawcy
    siedzą w rozłącznych plikach; recenzent aktualizuje wspólne raz, po mergach.
 6. **W zespole nikt nie merguje własnej pracy** — każda gałąź idzie przez PR i przegląd człowieka. Agent może
@@ -81,13 +81,13 @@ urwanie kontekstu (→ [06](06-collaboration-and-memory.md)):
 7. **Lokalny merge jest wolny; push i deploy nadal czekają na wyraźne „tak"** (→ VI, [06](06-collaboration-and-memory.md)).
 
 **Branching rośnie z projektem — każdy szczebel dokładasz, gdy wymusi go metryka:**
-1. Solo, brak żywych userów → sam `main`, commitowany z dyscypliną; równoległe sesje → paczka odcięta od `main` (reguła 4).
+1. Solo, brak żywych userów → sam `main`, commitowany z dyscypliną: praca wchodzi przejrzanymi paczkami (reguła 4).
 2. Pierwsze wdrożenie produkcyjne → każda zmiana na krótkiej gałęzi, przejrzana, zmergowana do zawsze-wdrażalnego `main`, deploy otagowany.
 3. Więcej osób / równoległe nurty → `develop` do integracji, wydania `develop → main`, najpierw sprawdzone
    na preprodzie — kopii proda (→ [18](18-release-rehearsal.md)).
 
-Każda zmiana trafia do gałęzi integracyjnej przejrzana — solo przez sesję-recenzenta ze świeżym kontekstem (albo
-świadomy drugi przegląd własnego diffu); w zespole przez człowieka na PR.
+Każda zmiana trafia do gałęzi integracyjnej przejrzana — solo przez sesję-recenzenta ze świeżym kontekstem (trywialny
+fix: świadomy drugi przegląd własnego diffu); w zespole przez człowieka na PR.
 
 ## Wdrożenia — polityka nadrzędna
 
