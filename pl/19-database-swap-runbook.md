@@ -2,6 +2,7 @@
 
 > Przykazanie VII w najtrudniejszej postaci: wymiana całej bazy proda (np. przebudowanego katalogu) **z
 > zachowaniem każdego żywego konta i wszystkiego, co userzy stworzyli.** Rzadkie — i to tu leży najwięcej pułapek.
+> Deploy wokół swapu → [`skills/release/`](../skills/release/SKILL.md).
 
 ## Reguły, które ratują dane userów
 

@@ -8,10 +8,12 @@
 >
 > Dlatego opisane niżej kroki **w kopii wendorowanej najczęściej nie mają zastosowania** —
 > `test.py`, katalog `pl/` i `docs/plans/` zwykle w niej nie jadą (w tej kopii ich nie ma).
-> Podróżuje wyłącznie **treść**: numerowane rozdziały + `intro.md` + `AI_README.md` + `guards/` + `skills/`.
+> Podróżuje wyłącznie **treść**: numerowane rozdziały + `intro.md` + `AI_README.md` + `guards/` + `skills/` + `settings/`.
 >
-> Poprawiasz regułę, pracując w projekcie-gospodarzu? Zrób to tutaj, a potem **przenieś zmianę
-> do kanonu** (`ClaudeBuildCodex`, wraz z tłumaczeniem `pl/`) — inaczej kanon cicho się rozjedzie.
+> Chcesz zmienić regułę, pracując w projekcie-gospodarzu? **Nie edytuj tej kopii** — zmień regułę w kanonie
+> (`ClaudeBuildCodex`, wraz z tłumaczeniem `pl/`) i odśwież kopię wendorowaną. Domyślny hook `protect-paths`
+> blokuje edycje `docs/rules/` właśnie po to, żeby kopia się nie rozjechała; projekt, który świadomie edytuje
+> swoją kopię, usuwa ten wzorzec (→ `settings/SETTINGS.md`).
 
 > Konstytucja tego repozytorium. Instrukcje tutaj **mają pierwszeństwo** przed domyślnym
 > zachowaniem agenta. Czytane co sesję — utrzymuj je aktualne (Przykazanie I).
@@ -65,7 +67,8 @@ Tu, w rdzeniu: **nie dodawaj badge'y edycji ani marketingu** (to warstwa Web). K
 
 **Jedyny build to `build.py`** (concat `.md` → `content.js`) — żadnego bundlera, package.json ani
 backendu. Narzędzia: `test.py` (smoke), `add_chapter.py` (wpinanie rozdziału), `guards/` (szablony testów
-dla projektów, rozdz. 17), `skills/` (gotowe skille agenta, np. `typography/` z rozdz. 10). To repozytorium **dokumentacji**; trzymaj prosto (→ [12](12-flexibility-and-scalability.md)).
+dla projektów, rozdz. 17), `skills/` (gotowe skille agenta, np. `typography/` z rozdz. 10), `settings/` (bazowe
+ustawienia Claude Code, rozdz. 16). To repozytorium **dokumentacji**; trzymaj prosto (→ [12](12-flexibility-and-scalability.md)).
 
 ## Jak uruchomić / podejrzeć
 
@@ -130,12 +133,15 @@ python test.py                  # smoke: parytet PL/EN, martwe linki, świeżoś
   publikacji, commit + **annotated tag** `vX.Y.Z` (Przykazanie VIII). `version` musi zgadzać się z
   najwyższym wpisem changeloga. Witryna `ClaudeBuildCodexWeb` (Rzemiosło Web) konsumuje to przy buildzie i stempluje.
 
-## Stan bieżący (2026-12-02, v1.1.4)
+## Stan bieżący (2026-12-02, v1.2.0)
 
 - **20 rozdziałów** (`00`–`19`) + `intro.md` + `README.md`. Rdzeń: 00–08; pogłębienie: 09–19.
   Treść EN ~62 tys. znaków po przejściu tnącym w 1.1.1 (przegląd z Claude Opus 5.5).
-- **Paczka niesie też narzędzia:** `guards/` (strażnicy z rozdz. 17) i od 1.1.3 `skills/` (gotowe skille agenta;
-  pierwszy: `typography/` — reguła 10 w rozdz. 10, łamanie tekstu i twarde spacje).
+- **Paczka niesie też narzędzia:** `guards/` (strażnicy z rozdz. 17 + `plans_guard.py` z rozdz. 05), `skills/` (gotowe
+  skille agenta: `typography/` — rozdz. 10; od 1.2.0 `craft-day-0/` — rozdz. 07 jako procedura, `release/` — deploy
+  z rozdz. 05/18/19 z preflightem, `parallel-batch/` — paczki pracy z rozdz. 05) i od 1.2.0 `settings/` (bazowe
+  ustawienia Claude Code z rozdz. 16: deny/ask + hooki `protect-paths`/`block-secrets` w Node ≥ 18). Skille cytują
+  rozdziały ścieżką gospodarza (`docs/rules/NN-*.md`), nie linkiem względnym — kopiuje się je do `.claude/skills/`.
 - **Dwa języki:** **EN kanonicznie w rootcie (baza)**, PL w `pl/` (te same nazwy plików). `content.js`
   trzyma oba: `{lang:{slug:md}}`.
 - `index.html` — SPA-czytnik: strona główna (dekalog + karty) i widok rozdziału (render `.md`,

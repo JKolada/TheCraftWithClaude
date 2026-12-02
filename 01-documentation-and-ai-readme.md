@@ -17,20 +17,26 @@ fact go? Ask who reads it** — and write it once; the other files link.
 ## Rules
 
 1. **`CLAUDE.md` points to the `AI_README.md` maps** — without that pointer a new session doesn't know they exist.
-2. **`AI_README.md` is updated before the commit**, in the same commit as the code. A test enforces the
+2. **A line belongs in `CLAUDE.md` only if the agent couldn't learn it by reading the repo** (or wouldn't
+   think to look). Everything else dilutes the lines that matter: no ALL-CAPS emphasis, no architecture
+   essays — those go to `docs/`.
+3. **Area-specific instructions live with the area** — a path-scoped rule file (e.g. `.claude/rules/` with
+   a path filter) or a nested `CLAUDE.md` — not in one ever-growing root file. They load when the agent
+   works there.
+4. **`AI_README.md` is updated before the commit**, in the same commit as the code. A test enforces the
    index (every module named, size ceiling) → [17](17-language-and-guards.md).
-3. **Write the index for `grep`, not for reading.** Keyword-dense one-liners: concrete names, synonyms, both
+5. **Write the index for `grep`, not for reading.** Keyword-dense one-liners: concrete names, synonyms, both
    languages if the project is bilingual. `grep -i <topic>` should hit **one line** pointing at **one file**.
-4. **One file = one topic.** A topic spread over five files is five hits and burned context.
-5. **State, not intent.** Describe what the code does now; delete entries for removed code — a dead entry is
+6. **One file = one topic.** A topic spread over five files is five hits and burned context.
+7. **State, not intent.** Describe what the code does now; delete entries for removed code — a dead entry is
    worse than none. Numbers (records, tests) go stale → update them.
-6. **`docs/` describes the current version only.** History lives in git and the `CHANGELOG`; update the doc,
+8. **`docs/` describes the current version only.** History lives in git and the `CHANGELOG`; update the doc,
    don't keep the old version beside it.
-7. **`docs/plans/` is the backlog — one file per open item** (naming, status, same-commit updates → [05](05-git-and-deployments.md)).
+9. **`docs/plans/` is the backlog — one file per open item** (naming, status, same-commit updates → [05](05-git-and-deployments.md)).
    A plan for a decision reads problem → options → choice → why; when it lands, fold the decision into the
    doc / `CLAUDE.md` it governs and **delete the file** — git keeps the record.
-8. **A new directory is created together with its `AI_README.md`** — never "later".
-9. **Generated artifacts (HTML, snapshots) are derivatives:** commit them, never edit them by hand,
+10. **A new directory is created together with its `AI_README.md`** — never "later".
+11. **Generated artifacts (HTML, snapshots) are derivatives:** commit them, never edit them by hand,
    regenerate on command (a skill), not on every commit.
 
 Update the docs for: a new module/function/script/flag, a schema change, a behavior change (threshold,
@@ -41,3 +47,4 @@ fallback), changed counts. Not for: a pure bugfix with no API change, typos.
 - 🚫 An `AI_README` describing wishes instead of state.
 - 🚫 The same state copied into five files — one source of truth, the rest link.
 - 🚫 Generic descriptions ("helpers", "various rules") — grep misses, the agent reads everything.
+- 🚫 A root `CLAUDE.md` that grows with every lesson learned — hundreds of lines in capitals that nobody, the agent included, follows.

@@ -64,26 +64,38 @@ code, and it survives a lost context (→ [06](06-collaboration-and-memory.md)):
 8. **A guard enforces the shape:** [`guards/plans_guard.py`](guards/plans_guard.py) — names `<area>-<outcome>.md`
    with a declared area, `Status:` and `Done when:` present.
 
-**Short branches** living hours–days; small PRs; merge, delete, sync with `main` often:
+**Short branches** living hours–days; small diffs (a PR in a team); merge, delete, sync with the integration branch often:
 1. **Diff before merging into the deploy branch** — a merge ships *every* commit on the source, including
    other sessions' work: `git log <deploy>..<source> --oneline`. An urgent isolated fix is **cherry-picked**.
 2. **After any cherry-pick, verify the result:** `git diff <deploy-base> HEAD --stat` must show only your
    change — a 3-way fallback can drag in a neighbour's hunk (a stray `require` → boot crash → 502).
 3. **One concurrent session = one `git worktree`**, never two sessions in one checkout (→ [16](16-driving-claude.md)).
+4. **Solo, every batch of work runs on a batch branch, sequential or parallel.** Cut it from the integration
+   branch (`develop`, or `main` without one); parallel units get their own branch + worktree cut from the batch. A
+   reviewer session with **fresh context** reviews and merges; the green batch goes into the integration branch
+   with `--no-ff`. A single trivial fix may go straight to the integration branch (→ [`skills/parallel-batch/`](skills/parallel-batch/SKILL.md)).
+5. **Shared files are touched only at integration** — changelog, version, indexes, generated files. Workers stay
+   in disjoint files; the reviewer updates the shared ones once, after the merges.
+6. **In a team, nobody merges their own work** — every branch goes through a PR and human review. The agent may
+   open the PR and answer review comments; it does not merge.
+7. **Merging locally is free; push and deploy still wait for the explicit yes** (→ VI, [06](06-collaboration-and-memory.md)).
 
 **Branching grows with the project — add each rung when a metric forces it:**
-1. Solo, no live users → just `main`, committed to with discipline.
+1. Solo, no live users → just `main`, committed to with discipline: work arrives as reviewed batches (rule 4).
 2. First production deploy → every change on a short branch, reviewed, merged to an always-deployable `main`, deploy tagged.
 3. More people / parallel streams → `develop` for integration, releases `develop → main`, verified on a
    preprod copy of prod first (→ [18](18-release-rehearsal.md)).
 
-Every change reaches `main` reviewed — solo, the reviewer is a deliberate second pass over the diff.
+Every change reaches the integration branch reviewed — solo, by a fresh-context reviewer session (a trivial fix: a
+deliberate second pass over your own diff); in a team, by a human on the PR.
 
 ## Deployments — the overriding policy
 
 > ⛔ **Never deploy to prod automatically.** Pull on the server, reload, migration, database swap, the
 > maintenance flag — **only on the user's explicit "deploy".** You may propose a deploy; you wait for the
 > yes. Commit and push are not a deploy. This rule beats any auto mode.
+
+The procedure — preflight, the STOP before "deploy", tag, changelog → [`skills/release/`](skills/release/SKILL.md).
 
 1. **The server deploys `origin/<branch>`, not your laptop.** Before every deploy: `git fetch`, then
    `git log origin/<b>..<b>` (unpushed commits → push first) and `git log <b>..origin/<b>` (another session
@@ -106,6 +118,9 @@ Every change reaches `main` reviewed — solo, the reviewer is a deliberate seco
 - 🚫 Deploying without reconciling local ⇄ `origin` — unpushed commits silently don't ship.
 - 🚫 Merging a shared branch into the deploy branch without reading what it brings.
 - 🚫 A long-lived "big refactor" branch; an "everything at once" PR.
+- 🚫 Parallel sessions sharing one branch or one checkout — each needs its own branch + worktree.
+- 🚫 Workers editing the shared files (changelog, version, index) — every branch then conflicts with every other.
+- 🚫 The author merging its own work unreviewed — solo, the reviewer is a fresh session; in a team, no self-merge.
 - 🚫 Working without a backlog item — the "why" is gone a month later.
 - 🚫 One shared `BACKLOG.md` or numbered items — parallel sessions collide on the same file or number.
 - 🚫 Finished items kept "for the record", or the backlog updated in a separate commit — git is the record.

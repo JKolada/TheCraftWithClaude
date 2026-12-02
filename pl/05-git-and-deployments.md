@@ -64,26 +64,38 @@ urwanie kontekstu (→ [06](06-collaboration-and-memory.md)):
 8. **Kształtu pilnuje strażnik:** [`guards/plans_guard.py`](../guards/plans_guard.py) — nazwy `<obszar>-<rezultat>.md`
    z zadeklarowanym obszarem, obecne `Status:` i `Done when:`.
 
-**Krótkie gałęzie** żyjące godziny–dni; małe PR-y; merge, kasuj, synchronizuj się z `main` często:
+**Krótkie gałęzie** żyjące godziny–dni; małe diffy (w zespole — PR); merge, kasuj, synchronizuj się z gałęzią integracyjną często:
 1. **Diff przed mergem do gałęzi deployu** — merge wnosi *każdy* commit ze źródła, także pracę innych sesji:
    `git log <deploy>..<źródło> --oneline`. Pilny izolowany fix idzie **cherry-pickiem**.
 2. **Po każdym cherry-picku sprawdź wynik:** `git diff <baza-deployu> HEAD --stat` ma pokazać tylko Twoją
    zmianę — fallback 3-way potrafi wciągnąć cudzy hunk (zabłąkany `require` → crash przy starcie → 502).
 3. **Jedna równoległa sesja = jeden `git worktree`**, nigdy dwie sesje w jednym checkoucie (→ [16](16-driving-claude.md)).
+4. **Solo każda paczka pracy (batch) idzie na gałęzi paczki — sekwencyjna czy równoległa.** Odetnij ją od gałęzi
+   integracyjnej (`develop`, a gdy go nie ma — `main`); równoległe jednostki dostają własną gałąź + worktree odcięte
+   od paczki. Sesja-recenzent ze **świeżym kontekstem** przegląda i merguje; zielona paczka wchodzi do gałęzi
+   integracyjnej przez `--no-ff`. Pojedynczy trywialny fix może wejść wprost do gałęzi integracyjnej (→ [`skills/parallel-batch/`](../skills/parallel-batch/SKILL.md)).
+5. **Pliki wspólne rusza się tylko przy integracji** — changelog, wersja, indeksy, pliki generowane. Wykonawcy
+   siedzą w rozłącznych plikach; recenzent aktualizuje wspólne raz, po mergach.
+6. **W zespole nikt nie merguje własnej pracy** — każda gałąź idzie przez PR i przegląd człowieka. Agent może
+   otworzyć PR i odpowiadać na uwagi z review; nie merguje.
+7. **Lokalny merge jest wolny; push i deploy nadal czekają na wyraźne „tak"** (→ VI, [06](06-collaboration-and-memory.md)).
 
 **Branching rośnie z projektem — każdy szczebel dokładasz, gdy wymusi go metryka:**
-1. Solo, brak żywych userów → sam `main`, commitowany z dyscypliną.
+1. Solo, brak żywych userów → sam `main`, commitowany z dyscypliną: praca wchodzi przejrzanymi paczkami (reguła 4).
 2. Pierwsze wdrożenie produkcyjne → każda zmiana na krótkiej gałęzi, przejrzana, zmergowana do zawsze-wdrażalnego `main`, deploy otagowany.
 3. Więcej osób / równoległe nurty → `develop` do integracji, wydania `develop → main`, najpierw sprawdzone
    na preprodzie — kopii proda (→ [18](18-release-rehearsal.md)).
 
-Każda zmiana trafia na `main` przejrzana — solo recenzentem jest świadomy drugi przegląd diffu.
+Każda zmiana trafia do gałęzi integracyjnej przejrzana — solo przez sesję-recenzenta ze świeżym kontekstem (trywialny
+fix: świadomy drugi przegląd własnego diffu); w zespole przez człowieka na PR.
 
 ## Wdrożenia — polityka nadrzędna
 
 > ⛔ **Nigdy nie deployuj na prod automatycznie.** Pull na serwerze, reload, migracja, swap bazy, flaga
 > maintenance — **tylko na wyraźne „wdrażaj" użytkownika.** Możesz zaproponować deploy; czekasz na „tak".
 > Commit i push to nie deploy. Ta reguła bije każdy tryb auto.
+
+Procedura — preflight, STOP przed „wdrażaj", tag, changelog → [`skills/release/`](../skills/release/SKILL.md).
 
 1. **Serwer wdraża `origin/<gałąź>`, nie Twój laptop.** Przed każdym deployem: `git fetch`, potem
    `git log origin/<g>..<g>` (niewypchnięte commity → najpierw push) i `git log <g>..origin/<g>` (inna sesja
@@ -106,6 +118,9 @@ Każda zmiana trafia na `main` przejrzana — solo recenzentem jest świadomy dr
 - 🚫 Deploy bez uzgodnienia lokalne ⇄ `origin` — niewypchnięte commity po cichu nie jadą.
 - 🚫 Merge wspólnej gałęzi do gałęzi deployu bez przeczytania, co wnosi.
 - 🚫 Długo żyjąca gałąź „wielki refaktor"; PR „wszystko naraz".
+- 🚫 Równoległe sesje na jednej gałęzi albo w jednym checkoucie — każda potrzebuje własnej gałęzi + worktree.
+- 🚫 Wykonawcy edytujący pliki wspólne (changelog, wersja, indeks) — wtedy każda gałąź konfliktuje z każdą.
+- 🚫 Autor mergujący własną pracę bez przeglądu — solo recenzentem jest świeża sesja; w zespole żadnego self-merge.
 - 🚫 Praca bez pozycji w backlogu — po miesiącu nikt nie wie „dlaczego".
 - 🚫 Jeden wspólny `BACKLOG.md` albo numerowane pozycje — równoległe sesje zderzają się na tym samym pliku lub numerze.
 - 🚫 Skończone pozycje trzymane „dla porządku" albo backlog aktualizowany osobnym commitem — zapisem jest git.

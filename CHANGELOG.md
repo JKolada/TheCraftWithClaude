@@ -16,6 +16,41 @@ wpisowi poniżej. Każde wydanie tagujemy w gicie (`vMAJOR.MINOR.PATCH`) — Prz
 > rozumieniem). **MINOR** — nowy rozdział lub istotna nowa reguła. **PATCH** — doprecyzowanie,
 > przykład, literówka, drobna korekta.
 
+## 1.2.0 — 2026-12-02
+
+Reguły bez wyjątków egzekwuje konfiguracja, nie zdanie w `CLAUDE.md` — z gotowymi ustawieniami i trzema skillami-procedurami.
+
+### Dodane
+- **[16] reguła 3: regułę bez wyjątków egzekwuje konfiguracja agenta** (deny/ask uprawnień, hooki, sandbox), nie
+  sformułowanie w `CLAUDE.md` — to tylko wskazówka, którą model waży. Start: `settings/`.
+- **[16] reguła 6: przebieg bez nadzoru** (headless, z harmonogramu) startuje tylko z definicją „gotowe", sprawdzeniem,
+  które sam uruchomi, zakresem, twardymi limitami (tury, budżet) i znanym miejscem na wynik.
+- **[16] reguła 9: higiena kontekstu** — czyść kontekst między niepowiązanymi zadaniami; po dwóch nieudanych poprawkach
+  przestań łatać i napisz prompt od nowa. + 2 antywzorce („NIGDY" wielkimi literami jako jedyna bariera; headless bez limitów).
+- **[01] reguła 2: linia trafia do `CLAUDE.md` tylko, gdy agent nie wyczyta jej z repo**; reguła 3: instrukcje dla
+  obszaru mieszkają przy nim (`.claude/rules/` z zakresem ścieżek albo zagnieżdżony `CLAUDE.md`). + antywzorzec.
+- **[05] reguły 4–7 (krótkie gałęzie): praca solo idzie paczkami** — każda paczka (sekwencyjna czy równoległa) na gałęzi
+  paczki odciętej od gałęzi integracyjnej, przegląd sesją ze świeżym kontekstem, merge `--no-ff`; pojedynczy trywialny
+  fix wprost. Pliki wspólne tylko przy integracji; w zespole nikt nie merguje własnej pracy; lokalny merge wolny, push
+  i deploy czekają na „tak". + 3 antywzorce.
+- **[07] Wpięcie, krok 4: scal bazowe ustawienia Claude Code** (`settings/settings.json` → `.claude/settings.json`,
+  bez osłabiania `deny`).
+- **`settings/`** — bazowe ustawienia Claude Code: `settings.json` (deny: force-push, `rm -rf /`, `.env*`/klucze; ask:
+  push, `--execute`, deploy, ssh/rsync, publikacja), hooki `PreToolUse` w Node (≥ 18, bez zależności):
+  `protect-paths.mjs` (`docs/rules/`, `.env*`, klucze) i `block-secrets.mjs` (żywe klucze/tokeny w zapisywanym tekście);
+  `SETTINGS.md` — instalacja przez scalenie, sprawdzenie, kontrakt.
+- **Skille:** `craft-day-0/` (rozdz. 07 jako procedura `/craft-day-0` — najpierw plan, idempotentnie, bez pusha),
+  `release/` (rozdz. 05/18/19 — preflight tylko do odczytu `preflight.mjs`, STOP do „deploy", tag, changelog),
+  `parallel-batch/` (rozdz. 05 — gałąź paczki, worktree na jednostkę, recenzent merguje; `reviewer-checklist.md`).
+
+### Zmienione
+- **[05]** drabina branchowania i linia o przeglądzie spięte z paczkami; [05], [16], [18], [19] wskazują skille
+  `release/` i `parallel-batch/`. Numeracja reguł w [01] i [16] przesunięta (treść dotychczasowych reguł bez zmian).
+- **Kopia wendorowana:** reguły zmienia się w kanonie (`ClaudeBuildCodex` + `pl/`) i odświeża kopię; domyślny hook
+  blokuje edycję `docs/rules/`, żeby kopia się nie rozjechała (wyłączenie → `settings/SETTINGS.md`).
+- Skille cytują rozdziały zwykłym tekstem ze ścieżką gospodarza (`docs/rules/NN-*.md`) — działają po skopiowaniu do
+  `.claude/skills/`. Paczka zawiera `settings/` i wszystkie `skills/*` (→ `docs/packaging.md`); mapy `AI_README` (EN+PL).
+
 ## 1.1.4 — 2026-12-02
 
 Backlog w repo — z adresem w nazwie pliku i strażnikiem.
