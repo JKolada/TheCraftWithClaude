@@ -136,7 +136,9 @@ def git(args, cwd):
     except OSError as e:
         raise Fail("git not available: %s" % e)
     if res.returncode != 0:
-        raise Fail("git %s failed: %s" % (" ".join(args), (res.stderr or res.stdout).strip()))
+        out = [l for l in (res.stderr or res.stdout).splitlines()
+               if l.strip() and "LF will be replaced by CRLF" not in l]
+        raise Fail("git %s failed: %s" % (" ".join(args), "\n".join(out[-8:])))
     return res.stdout.strip()
 
 
@@ -316,6 +318,8 @@ def cmd_apply(args):
     repo = None
     if args.branch or args.commit:
         repo = git(["rev-parse", "--show-toplevel"], install.path)
+    if args.commit:
+        git(["var", "GIT_AUTHOR_IDENT"], repo)  # no git identity -> fail before touching files
     check_local_content(install, args)
 
     zf, manifest = fetch_package(latest, source, install.variant, ua)

@@ -34,6 +34,14 @@ python docs/rules/update.py apply              # dry run: what would change + re
 python docs/rules/update.py apply --execute --branch craft/update-X.Y.Z --commit   # never pushes
 ```
 
+Installed before 1.2.0 (no `update.py` yet)? Fetch it once, then update with `--adopt` (an old install has
+no manifest, so check `git diff docs/rules` first):
+
+```bash
+curl -fsSL -o docs/rules/update.py https://raw.githubusercontent.com/JKolada/TheCraftWithClaude/main/update.py
+python docs/rules/update.py apply --adopt --execute --branch craft/update --commit
+```
+
 It verifies checksums, refuses if you edited files inside `docs/rules/` (project rules belong in your own
 `CLAUDE.md`), and never takes a MAJOR release without `--allow-major`. A submodule updates through git
 (`git -C docs/rules checkout vX.Y.Z`, then commit the pointer). For a weekly PR, copy the GitHub Actions

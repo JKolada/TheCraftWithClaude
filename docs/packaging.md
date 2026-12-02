@@ -63,7 +63,8 @@ Od 1.2.0. Jedno wydanie GitHub na tag `vX.Y.Z` (repo `JKolada/TheCraftWithClaude
   potem pełna podmiana katalogu. Odmawia: lokalne zmiany względem manifestu albo brak manifestu (`2`; `--force` /
   `--adopt`), MAJOR bez `--allow-major` (`3`), submoduł (`4` — aktualizacja przez gita: `fetch --tags`, `checkout vX.Y.Z`
   i commit wskaźnika). `--branch NAME` / `--commit` robią gałąź i commit u gospodarza; **nigdy nie pushuje**.
-  Źródło: `--source URL|ścieżka` albo `CRAFT_UPDATE_SOURCE`.
+  Źródło: `--source URL|ścieżka` albo `CRAFT_UPDATE_SOURCE`. Instalacja sprzed 1.2.0 nie ma `update.py`: pobierz go
+  raz z `main` (raw), potem `apply --adopt` (README → „Keep it up to date”).
 - **Tryby u gospodarza** (zapisane w jego `CLAUDE.md`, → [07](../07-new-project-day-0.md)): `off` / `notify` / `auto-PR`
   (szablon GitHub Actions `automation/craft-update.yml` — kopiowany do `.github/workflows/`, nie jedzie w paczce).
 - **Procedura wydania:** podnieś `craft.json` + wpis w `CHANGELOG.md` → commit → annotated tag `vX.Y.Z` → push

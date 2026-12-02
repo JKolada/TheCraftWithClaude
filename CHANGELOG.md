@@ -31,7 +31,7 @@ Automatyczne aktualizacje The Craft w projektach — także u osób, które pobr
   normalizowany CRLF→LF). Buduje je `release.py` z taga (`--publish` → `gh release`).
 - **`automation/craft-update.yml`:** szablon GitHub Actions — co tydzień `check`, nowa wersja → gałąź
   `craft/update-<wersja>` + PR z notatkami; MAJOR → issue dla człowieka, nigdy auto.
-- **Testy:** `test_update.py` (24 przypadki) i `test_release.py` (budowa z taga, zakazane pliki, warianty, manifest,
+- **Testy:** `test_update.py` (25 przypadków) i `test_release.py` (budowa z taga, zakazane pliki, warianty, manifest,
   powtarzalność).
 
 ### Zmienione

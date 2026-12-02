@@ -414,6 +414,23 @@ class UpdaterTest(unittest.TestCase):
         self.assertExit(res, 1)
         self.assertEqual(read_version(self.install), "1.2.0")
 
+    def test_commit_without_git_identity_fails_before_touching(self):
+        host = os.path.join(self.tmp, "host")
+        make_install(self.install, "1.2.0")
+        empty_cfg = os.path.join(self.tmp, "empty.gitconfig")
+        open(empty_cfg, "w").close()
+        env = {"GIT_CONFIG_GLOBAL": empty_cfg, "GIT_CONFIG_NOSYSTEM": "1",
+               "GIT_AUTHOR_NAME": "", "GIT_AUTHOR_EMAIL": "", "GIT_COMMITTER_NAME": "",
+               "GIT_COMMITTER_EMAIL": "", "EMAIL": ""}
+        subprocess.run(["git", "-C", host, "init", "-q"], check=True, capture_output=True,
+                       env=dict(os.environ, **env))
+        subprocess.run(["git", "-C", host, "config", "user.useConfigOnly", "true"], check=True,
+                       capture_output=True, env=dict(os.environ, **env))
+        make_release(self.rel_dir, "1.3.0")
+        res = self.upd("apply", "--execute", "--branch", "craft/x", "--commit", env=env)
+        self.assertExit(res, 1)
+        self.assertEqual(read_version(self.install), "1.2.0")
+
 
 if __name__ == "__main__":
     unittest.main()
