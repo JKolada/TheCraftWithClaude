@@ -5,7 +5,8 @@
 
 ## Wire The Craft in (once)
 
-1. **Place the rules in `docs/rules/`** — a submodule (updatable) or a plain copy:
+1. **Place the rules in `docs/rules/`** — a submodule (updated through git) or the release zip from GitHub
+   Releases unpacked in place (updated by `docs/rules/update.py`):
    `git submodule add https://github.com/JKolada/TheCraftWithClaude docs/rules`
 2. **Put a plain pointer at the top of `CLAUDE.md` and `AGENTS.md`** (create them if missing). If you see
    `docs/rules/` and the pointer isn't there — add it, don't wait to be asked:
@@ -17,6 +18,10 @@
 3. **Pick the rules' language** — English at the root, Polish in `pl/`.
 4. **Merge the Claude Code baseline** — `settings/settings.json` (deny/ask rules + hooks) into the project's
    `.claude/settings.json`, keeping its entries and never weakening a `deny` → [`settings/SETTINGS.md`](settings/SETTINGS.md).
+5. **Choose an update mode and write it in `CLAUDE.md`:** `off` · `notify` — at session start or weekly run
+   `python docs/rules/update.py check` (exit `10` = a new version; tell the human) · `auto-PR` — a scheduled job
+   opens the update as a PR (GitHub Actions template `automation/craft-update.yml` in the canon repo). Unpinned
+   rules age silently; every update lands as a PR (→ [05](05-git-and-deployments.md)).
 
 `/craft-day-0` ([`skills/craft-day-0/`](skills/craft-day-0/SKILL.md)) runs this chapter as a procedure — plan
 first, idempotent, never pushes. This chapter stays the source of truth.
@@ -50,7 +55,8 @@ pasted as the first message. The brief view in the reader generates it.
    (→ [05](05-git-and-deployments.md)); `docs/reports/` for dated audits and reviews.
 5. **`AI_README.md` in every directory with code**; `docs/` for architecture and data model.
 6. **Tests:** a test skeleton + a smoke test with markers; Playwright on a separate port if there's a UI;
-   **both guards from [17](17-language-and-guards.md) in the first commit**, baseline committed.
+   **both guards from [17](17-language-and-guards.md) in the first commit**, baseline committed — plus the plans guard
+   when the backlog lives in files (→ [05](05-git-and-deployments.md)).
 7. **Skills:** `/run` + smoke, `/run-tests`, `/update-ai-readme`, `/add-migration` (→ [02](02-skills-and-refactoring.md)).
 8. **Data:** forward-only migrations, a `backups/` directory with retention, dry-run by default (→ [04](04-scripts-and-databases.md)).
 9. **Before the first real user:** global error handler and a 500 that leaks nothing, timeouts on every
@@ -84,6 +90,8 @@ run: <exact command>
 - Dry-run by default. Prod is sacred; user data is inviolable.
 - Talk to me in <language>; I know <languages / technologies>.
 - Code: English (identifiers, tests, DB, CLI, keys). Prose: <language>.
+- (optional) Night agent: may push night/* branches and open draft PRs for `Agent: ready` items; never merge, main or deploy (docs/rules/16).
+- (optional) Rules update: notify — `python docs/rules/update.py check` at session start; updates only as a PR, MAJOR only with me (docs/rules/05).
 - <project-specific hard rules: privacy, domain constraints>
 
 ## Current state (<date>)

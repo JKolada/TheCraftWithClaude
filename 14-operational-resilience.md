@@ -27,7 +27,8 @@
    days beside 44% of the data frozen. A report covers only the paths it knows about.
 9. **Scheduler settings are production and live outside the repo** (retry after a missed start, power and
    network conditions, account, working directory) — write them into the runbook and re-check after any OS,
-   hardware or account change.
+   hardware or account change. An unattended agent run is a recurring job too: a cloud or server runner, never a
+   laptop that may sleep, and a **morning report** — no report is an alarm, not a quiet night (→ [16](16-driving-claude.md)).
 10. **Every incident becomes a dated, numbered lesson in the runbook** (→ [05](05-git-and-deployments.md)).
 
 ## Anti-patterns

@@ -2,13 +2,13 @@
 
 > **Zestaw twardych reguł budowania i prowadzenia aplikacji end-to-end z Claude** — żeby projekt
 > vibe-codingowy został zrozumiały, testowalny, bezpieczny w zmianie i godny zaufania, od pierwszego commita
-> po prod z realnymi userami. Nie framework, nie biblioteka: doktryna, którą agent czyta i której przestrzega.
+> po prod z realnymi użytkownikami. Nie framework, nie biblioteka: doktryna, którą agent czyta i której przestrzega.
 
 ## Dla kogo to jest
 
 Dla **pojedynczego developera**, który buduje realną aplikację **z AI jako parą** — nie dla korporacyjnego
 zespołu z osobnym ops i QA. „Solo" to i tak wielu piszących: odpalisz **kilka sesji Claude** na jednym repo,
-więc reguły koordynacji (issues, krótkie gałęzie, dyscyplina push/pull) liczą się od drugiej sesji
+więc reguły koordynacji (backlog, krótkie gałęzie, dyscyplina push/pull) liczą się od drugiej sesji
 (→ [05](05-git-and-deployments.md)).
 
 ## Jak zacząć

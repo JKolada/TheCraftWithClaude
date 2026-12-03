@@ -67,8 +67,10 @@ Tu, w rdzeniu: **nie dodawaj badge'y edycji ani marketingu** (to warstwa Web). K
 
 **Jedyny build to `build.py`** (concat `.md` → `content.js`) — żadnego bundlera, package.json ani
 backendu. Narzędzia: `test.py` (smoke), `add_chapter.py` (wpinanie rozdziału), `guards/` (szablony testów
-dla projektów, rozdz. 17), `skills/` (gotowe skille agenta, np. `typography/` z rozdz. 10), `settings/` (bazowe
-ustawienia Claude Code, rozdz. 16). To repozytorium **dokumentacji**; trzymaj prosto (→ [12](12-flexibility-and-scalability.md)).
+dla projektów, rozdz. 17), `skills/` (gotowe skille agenta, np. `typography/` z rozdz. 10), `settings/` (bazowe ustawienia Claude Code, rozdz. 16),
+`update.py` (aktualizator — jedzie w paczce jako `docs/rules/update.py`), `release.py` (buduje wydanie z tagu → `dist/`, nie jedzie),
+`test_update.py`/`test_release.py` (`python -m unittest test_update test_release -v`), `automation/` (szablon
+GitHub Actions `craft-update.yml` dla gospodarzy, nie jedzie). Kontrakt wydań → [docs/packaging.md](docs/packaging.md). To repozytorium **dokumentacji**; trzymaj prosto (→ [12](12-flexibility-and-scalability.md)).
 
 ## Jak uruchomić / podejrzeć
 
@@ -131,17 +133,20 @@ python test.py                  # smoke: parytet PL/EN, martwe linki, świeżoś
 - **Wersja Rzemiosła mieszka tutaj** (treść = to, co wersjonujemy): `craft.json` (`version` +
   `released`) i `CHANGELOG.md`. Wydanie = podnieś `craft.json`, dopisz wpis w `CHANGELOG.md` z datą
   publikacji, commit + **annotated tag** `vX.Y.Z` (Przykazanie VIII). `version` musi zgadzać się z
-  najwyższym wpisem changeloga. Witryna `ClaudeBuildCodexWeb` (Rzemiosło Web) konsumuje to przy buildzie i stempluje.
+  najwyższym wpisem changeloga. Po pushu tagu (za zgodą): `python release.py --publish` — GitHub Release
+  z zipami (`full` + `en`), `SHA256SUMS` i `latest.json`, z których korzysta `update.py` u gospodarzy. Witryna `ClaudeBuildCodexWeb` (Rzemiosło Web) konsumuje to przy buildzie i stempluje.
 
-## Stan bieżący (2026-12-02, v1.2.0)
+## Stan bieżący (2026-12-03, v1.3.0)
 
 - **20 rozdziałów** (`00`–`19`) + `intro.md` + `README.md`. Rdzeń: 00–08; pogłębienie: 09–19.
-  Treść EN ~62 tys. znaków po przejściu tnącym w 1.1.1 (przegląd z Claude Opus 5.5).
+  Treść EN ~82 tys. znaków (po przejściu tnącym w 1.1.1 z Claude Opus 5.5, regułach backlogu 1.1.4–1.1.7, aktualizacjach 1.2.0 i regułach 1.3.0).
 - **Paczka niesie też narzędzia:** `guards/` (strażnicy z rozdz. 17 + `plans_guard.py` z rozdz. 05), `skills/` (gotowe
-  skille agenta: `typography/` — rozdz. 10; od 1.2.0 `craft-day-0/` — rozdz. 07 jako procedura, `release/` — deploy
-  z rozdz. 05/18/19 z preflightem, `parallel-batch/` — paczki pracy z rozdz. 05) i od 1.2.0 `settings/` (bazowe
-  ustawienia Claude Code z rozdz. 16: deny/ask + hooki `protect-paths`/`block-secrets` w Node ≥ 18). Skille cytują
-  rozdziały ścieżką gospodarza (`docs/rules/NN-*.md`), nie linkiem względnym — kopiuje się je do `.claude/skills/`.
+  skille agenta: `typography/` — rozdz. 10; od 1.3.0 `craft-day-0/` — rozdz. 07 jako procedura, `release/` — deploy
+  z rozdz. 05/18/19 z preflightem, `parallel-batch/` — paczki pracy z rozdz. 05), od 1.3.0 `settings/` (bazowe
+  ustawienia Claude Code z rozdz. 16: deny/ask + hooki `protect-paths`/`block-secrets` w Node ≥ 18) i od 1.2.0
+  `update.py` (aktualizator: `check`/`apply`, weryfikacja `manifest.json`). Skille cytują rozdziały ścieżką gospodarza
+  (`docs/rules/NN-*.md`), nie linkiem względnym — kopiuje się je do `.claude/skills/`. Wydanie = tag +
+  `python release.py --publish` (GitHub Release: zip `full` i `en`, `SHA256SUMS`, `latest.json`).
 - **Dwa języki:** **EN kanonicznie w rootcie (baza)**, PL w `pl/` (te same nazwy plików). `content.js`
   trzyma oba: `{lang:{slug:md}}`.
 - `index.html` — SPA-czytnik: strona główna (dekalog + karty) i widok rozdziału (render `.md`,

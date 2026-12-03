@@ -17,7 +17,7 @@
 5. **Sieć providera psuje działający kod dopiero na prodzie:** np. wychodzący SMTP 465 zablokowany → 587 +
    STARTTLS z twardymi timeoutami połączenia/powitania. „Wysłane" ≠ dostarczone: zweryfikowana domena nadawcy
    (SPF/DKIM) i realna wysyłka testowa. Sprawdzaj u providera, nie lokalnie.
-6. **Każdy płatny zasób stoi za twardą kwotą** — per user i tier, egzekwowaną po stronie serwera, z jasnym
+6. **Każdy płatny zasób stoi za twardą kwotą** — per użytkownik i tier, egzekwowaną po stronie serwera, z jasnym
    komunikatem i datą resetu podaną z góry.
 7. **Wiedz, że prod żyje:** logi strukturalne z poziomami (bez sekretów, bez pełnych PII), `/healthz`,
    zewnętrzny ping uptime, alerty na to, co boli (skoki 5xx, nieudane płatności/maile, job, który nie
@@ -27,7 +27,8 @@
    44% zamrożonych danych. Raport pokrywa tylko ścieżki, o których wie.
 9. **Ustawienia schedulera to produkcja i żyją poza repo** (ponowienie po przegapionym starcie, warunki
    zasilania i sieci, konto, katalog roboczy) — wpisz je do runbooka i sprawdzaj po każdej zmianie systemu,
-   sprzętu albo konta.
+   sprzętu albo konta. Przebieg agenta bez nadzoru to też zadanie cykliczne: runner w chmurze albo na serwerze, nigdy
+   laptop, który może zasnąć, i **poranny raport** — brak raportu to alarm, nie spokojna noc (→ [16](16-driving-claude.md)).
 10. **Każdy incydent staje się datowaną, numerowaną lekcją w runbooku** (→ [05](05-git-and-deployments.md)).
 
 ## Antywzorce

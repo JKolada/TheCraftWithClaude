@@ -1,6 +1,7 @@
 # Sekrety, konfiguracja i runbook wycieku
 
 Status: open
+Priority: P1
 
 **Dlaczego:** dziś jedna linia („sekrety w env, nigdy w repo" — [08](../../08-stack-and-technologies.md),
 [09](../../09-law-and-protecting-the-creator.md)). Brakuje: `.env` + `.env.example`, rozdział dev/preprod/prod

@@ -8,7 +8,7 @@
 
 A **single developer** building a real application **with AI as the pair** — not an enterprise team with
 dedicated ops and QA. "Solo" still means several writers: you'll run **several Claude sessions** on one repo,
-so the coordination rules (issues, short branches, push/pull discipline) matter from the second session on
+so the coordination rules (the backlog, short branches, push/pull discipline) matter from the second session on
 (→ [05](05-git-and-deployments.md)).
 
 ## How to start

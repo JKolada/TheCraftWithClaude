@@ -16,7 +16,7 @@ wpisowi poniżej. Każde wydanie tagujemy w gicie (`vMAJOR.MINOR.PATCH`) — Prz
 > rozumieniem). **MINOR** — nowy rozdział lub istotna nowa reguła. **PATCH** — doprecyzowanie,
 > przykład, literówka, drobna korekta.
 
-## 1.2.0 — 2026-12-02
+## 1.3.0 — 2026-12-03
 
 Reguły bez wyjątków egzekwuje konfiguracja, nie zdanie w `CLAUDE.md` — z gotowymi ustawieniami i trzema skillami-procedurami.
 
@@ -50,6 +50,90 @@ Reguły bez wyjątków egzekwuje konfiguracja, nie zdanie w `CLAUDE.md` — z go
   blokuje edycję `docs/rules/`, żeby kopia się nie rozjechała (wyłączenie → `settings/SETTINGS.md`).
 - Skille cytują rozdziały zwykłym tekstem ze ścieżką gospodarza (`docs/rules/NN-*.md`) — działają po skopiowaniu do
   `.claude/skills/`. Paczka zawiera `settings/` i wszystkie `skills/*` (→ `docs/packaging.md`); mapy `AI_README` (EN+PL).
+- **Po scaleniu z 1.1.6–1.2.1:** [07] wpięcie ma teraz pięć kroków (4 — bazowe ustawienia, 5 — tryb aktualizacji);
+  `/craft-day-0` pyta o tryb aktualizacji i wpisuje go do `CLAUDE.md`; `release.py` pakuje `settings/` do zipów wydania;
+  domyślny hook `protect-paths` i reguła [05] „reguły wendorowane się aktualizuje, nie edytuje” mówią to samo —
+  `update.py` podmienia `docs/rules/` poza edytorem agenta, więc hook mu nie przeszkadza.
+
+## 1.2.1 — 2026-12-02
+
+Poprawki aktualizatora znalezione w teście na żywym wydaniu 1.2.0. Treść reguł bez zmian.
+
+### Naprawione
+- **`update.py`:** klon z `autocrlf=true` zamieniał `skills/typography/typography.mjs` na CRLF i aktualizator
+  brał go za lokalną edycję (kod `2`) — szersza lista rozszerzeń tekstowych (`.mjs`, `.ts`, `.svg`, `.sh`…), wspólna
+  z `release.py`; zgodna z manifestem 1.2.0.
+- **`release.py --publish`** na Windows z plikiem tymczasowym na innym dysku.
+
+## 1.2.0 — 2026-12-02
+
+Automatyczne aktualizacje The Craft w projektach — także u osób, które pobrały paczkę z sieci.
+
+### Dodane
+- **`update.py` w paczce** (`docs/rules/update.py`, sama biblioteka standardowa Pythona 3.9+): `check` (kod `0` aktualne /
+  `10` jest nowsza wersja, `--json`) i `apply` (domyślnie na sucho, `--execute` wdraża). Weryfikuje sha256 paczki i jej
+  `manifest.json`, chroni przed zip-slip, odmawia przy lokalnych zmianach w `docs/rules/` (kod `2`, `--force`), przy
+  instalacji sprzed 1.2.0 wymaga `--adopt`, MAJOR tylko z `--allow-major` (kod `3`), submoduł aktualizuje się gitem (kod `4`);
+  `--branch`/`--commit` tworzy gałąź i jeden commit tylko w `docs/rules/` — nigdy nie wypycha.
+- **Wydania na GitHub Releases:** `the-craft-X.Y.Z.zip` (EN+PL), `the-craft-X.Y.Z-en.zip`, `SHA256SUMS`, `latest.json`
+  (wersja, adresy, sumy, notatki z CHANGELOG). Zip deterministyczny, z `manifest.json` (sha256 plików, tekst
+  normalizowany CRLF→LF). Buduje je `release.py` z taga (`--publish` → `gh release`).
+- **`automation/craft-update.yml`:** szablon GitHub Actions — co tydzień `check`, nowa wersja → gałąź
+  `craft/update-<wersja>` + PR z notatkami; MAJOR → issue dla człowieka, nigdy auto.
+- **Testy:** `test_update.py` (25 przypadków) i `test_release.py` (budowa z taga, zakazane pliki, warianty, manifest,
+  powtarzalność).
+
+### Zmienione
+- **[07]** instalacja: submoduł albo zip z Releases; **tryb aktualizacji** w `CLAUDE.md` (`off` / `notify` / `auto-PR`)
+  + opcjonalna linia w szkielecie.
+- **[05]** reguły wendorowane się aktualizuje, nie edytuje: aktualizacja jako osobna gałąź/PR z changelogiem, MAJOR tylko
+  z człowiekiem, reguły projektu w jego własnym `CLAUDE.md`. + antywzorzec.
+- **[16]** nocna zmiana może sprawdzić aktualizację i otworzyć ją jako draft PR; nigdy MAJOR.
+- **`docs/packaging.md`:** sekcja „Wydania i aktualizacje”; `update.py` i `manifest.json` w paczce.
+- **README:** instalacja z zipa i utrzymanie aktualności.
+
+## 1.1.7 — 2026-12-02
+
+Nocna zmiana dla agenta bez nadzoru oraz przegląd spójności całości w obu językach.
+
+### Dodane
+- **[16] Nocna zmiana:** agent pracuje na backlogu w nocy jako **zadeklarowany wyjątek** — pisemna zgoda w
+  `CLAUDE.md` projektu, tylko pozycje `Agent: ready` wg priorytetu, okno i budżet jako konfiguracja (z realnie
+  pozostałego budżetu), jeden agent = jedna pozycja = jeden worktree, niezależny agent-recenzent, wynik jako
+  **draft PR** (nigdy merge, `main` ani deploy), stop zamiast improwizacji, **poranny raport** jako produkt. + 2 antywzorce.
+- **[05] `Agent: ready`:** kryteria kwalifikacji (S/M, Zakładając/gdy/wtedy, bez blokady i decyzji człowieka, nic
+  z kolumn „zapytaj"/„nigdy"); ustawia wyłącznie właściciel.
+- **[06]** jedyny trwały wyjątek od środkowej kolumny mapy uprawnień: push `night/*` + draft PR, tylko z pisemną zgodą.
+- **[14]** przebieg agenta bez nadzoru to zadanie cykliczne: runner w chmurze/na serwerze, brak raportu = alarm.
+- **[07]** szkielet `CLAUDE.md`: opcjonalna linia zgody dla agenta nocnego; strażnik planów w kroku testów.
+- **`guards/plans_guard.py`:** `Agent: ready` nie może stać przy pozycji `blocked`.
+
+### Zmienione (przegląd spójności EN ↔ PL)
+- **Logika:** [05] `refs <id>` zamiast samego `#N` (spójnie z backlogiem w plikach) i pełny opis strażnika planów;
+  [17] „dwaj strażnicy z tego rozdziału" — trzeci (`plans_guard`) należy do 05; [03] kryteria historyjki to pierwsze
+  testy; [intro] koordynacja = backlog, nie „issues"; brakujący wiersz `docs/` w `pl/AI_README`; liczby odświeżone.
+- **Język (PL):** jednolicie „użytkownik" zamiast „user" (53 miejsca; „User Story" i nazwy techniczne bez zmian,
+  `User-Agent` zostaje); „Zakładając / gdy / wtedy" zamiast „Dano…" (zgodne z polskimi słowami kluczowymi Gherkina);
+  wzorzec nazwy testu po angielsku także w PL; poprawione kalki („boxie", „stageują", „Tykanie", „Skacz", „mało").
+
+## 1.1.6 — 2026-12-02
+
+Priorytet, zależności i hierarchia pracy — wnioski z analizy backlogu WhiskyPolska (42 issues: priorytety
+w trzech miejscach, które się rozjechały; zależności tylko w prozie; epiki udawane prefiksami tytułów;
+zero historyjek, kryteria w 17 z 42).
+
+### Dodane
+- **[05] Pozycją backlogu jest Feature** (wdrażalna zdolność: dni, gałąź, PR); nad nim **Epic** (mierzalny
+  rezultat na tygodnie, `Type: epic` / issue-rodzic / milestone), pod nim **User Stories** jako plastry w środku
+  featura. Mniej, pełniejszych pozycji zamiast pyłu mikro-zadań.
+- **[05] Stała forma historyjki:** `Jako <konkretna rola>, chcę <zdolność>, żeby <wartość>` + kryteria
+  `Dano / gdy / wtedy` — jedno kryterium = jeden test; `Done when:` featura = kryteria zielone.
+- **[05] Priorytet = jedno pole w jednym miejscu** (`Priority: P0–P3` wg kosztu zwłoki, w Issues etykieta),
+  bez osobnych dokumentów priorytetów; **limit 3 pozycji `in progress`**.
+- **[05] Zależności = tylko twarde blokady**, zapisane natywnie (`Status: blocked (<id>)` / „blocked by");
+  graf wyliczany z danych. + 4 antywzorce.
+- **`guards/plans_guard.py`:** wymaga `Priority:`, sprawdza `Type:` (epic | feature | story) i limit WIP.
+  Repo stosuje to u siebie (`test.py`, priorytety w `docs/plans/`).
 
 ## 1.1.5 — 2026-12-02
 

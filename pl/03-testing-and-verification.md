@@ -1,14 +1,15 @@
 # 03 — Testowanie i weryfikacja
 
 > Przykazanie III: *weryfikuj, nie deklaruj.* Testy to siatka odpalana w kółko; weryfikacja to
-> zaobserwowany dowód, że **ta** zmiana robi, co miała. Oba są obowiązkowe.
+> zaobserwowany dowód, że **ta** zmiana robi, co miała. Obie rzeczy są obowiązkowe.
 
 ## Reguły
 
 1. **Każdy commit zmieniający zachowanie niesie test.** Nowy endpoint → test trasy; nowy próg lub fallback →
    test progu; naprawiony bug → test, który najpierw go odtworzył. Zmiana zachowania bez testu to commit
-   **niekompletny**. TDD (czerwony → zielony → refaktor) to tryb domyślny.
-2. **Pokaż dowód, nie proś usera o sprawdzenie:** kod HTTP / redirect, potwierdzający fragment HTML, liczby
+   **niekompletny**. TDD (czerwony → zielony → refaktor) to tryb domyślny; kryteria historyjki (Zakładając / gdy /
+   wtedy) to pierwsze testy do napisania (→ [05](05-git-and-deployments.md)).
+2. **Pokaż dowód, nie proś użytkownika o sprawdzenie:** kod HTTP / redirect, potwierdzający fragment HTML, liczby
    z bazy (`integrity_check: ok`), screenshot przy zmianach wizualnych.
 3. **Smoke test sprawdza właściwą stronę, nie tylko `200`** — marker dowodzący, że wyrenderowała się
    oczekiwana treść. Auth testuj z obu stron: anonim odbity, zalogowany widzi treść.
@@ -29,5 +30,5 @@
 - 🚫 „Powinno działać" jako konkluzja.
 - 🚫 Jeden test odpalony, „suite zielony" ogłoszony.
 - 🚫 Brak smoke po deployu, „bo testy przeszły".
-- 🚫 „Kompiluje się" pomylone z „działa dla usera".
+- 🚫 „Kompiluje się" pomylone z „działa dla użytkownika".
 - 🚫 Osłabienie testu albo guarda, żeby zrobił się zielony.

@@ -1,0 +1,109 @@
+# The Craft — scheduled rules update (GitHub Actions TEMPLATE)
+#
+# This is a template, not a workflow of this repo. To use it in a host project that vendors
+# The Craft in docs/rules/ (zip/copy install, update mode "auto-PR" — docs/rules/07):
+#   1. copy this file to .github/workflows/craft-update.yml in the host repo;
+#   2. Settings → Actions → General → allow GitHub Actions to create pull requests.
+# What it does: weekly (or on demand) runs `python docs/rules/update.py check`;
+#   exit 0  → up to date, nothing happens;
+#   exit 10 → a new version: applies it on branch craft/update-<version>, pushes the branch and opens
+#             a PR with the release notes (skipped if that branch already exists);
+#   MAJOR   → never applied here: opens an issue for a human instead (docs/rules/05).
+# It never pushes to main and never merges. Submodule installs: update.py refuses (exit 4) —
+# use Dependabot's `gitsubmodule` ecosystem instead of this template.
+
+name: craft-update
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"   # Mondays 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: craft-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check for a new version
+        id: check
+        run: |
+          code=0
+          python docs/rules/update.py check --json > craft-check.json || code=$?
+          cat craft-check.json || true
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" != "0" ] && [ "$code" != "10" ]; then
+            echo "update.py check failed with exit $code" >&2
+            exit 1
+          fi
+          if [ "$code" = "10" ]; then
+            python -c "import json; d=json.load(open('craft-check.json')); print('installed=' + d['installed']); print('latest=' + d['latest']); print('major=' + ('true' if d['major'] else 'false'))" >> "$GITHUB_OUTPUT"
+          fi
+          rm -f craft-check.json
+
+      - name: MAJOR — open an issue, do not apply
+        if: steps.check.outputs.code == '10' && steps.check.outputs.major == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INSTALLED: ${{ steps.check.outputs.installed }}
+          LATEST: ${{ steps.check.outputs.latest }}
+        run: |
+          title="The Craft $LATEST is a MAJOR update (installed $INSTALLED)"
+          if gh issue list --state open --search "\"$title\" in:title" --json number --jq 'length' | grep -qv '^0$'; then
+            echo "Issue already open — nothing to do."
+            exit 0
+          fi
+          python docs/rules/update.py apply > craft-notes.txt 2>&1 || true
+          {
+            echo "A MAJOR release of The Craft changes the meaning of rules, so it is not applied automatically."
+            echo
+            echo "Read the notes, then update by hand:"
+            echo '`python docs/rules/update.py apply --execute --allow-major --branch craft/update-'"$LATEST"' --commit`'
+            echo
+            echo '```'
+            cat craft-notes.txt
+            echo '```'
+          } > craft-issue.md
+          gh issue create --title "$title" --body-file craft-issue.md
+
+      - name: Apply on a branch and open a PR
+        if: steps.check.outputs.code == '10' && steps.check.outputs.major != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INSTALLED: ${{ steps.check.outputs.installed }}
+          LATEST: ${{ steps.check.outputs.latest }}
+        run: |
+          branch="craft/update-$LATEST"
+          if git ls-remote --exit-code --heads origin "$branch" > /dev/null; then
+            echo "Branch $branch already exists — PR is pending, skipping."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python docs/rules/update.py apply --execute --branch "$branch" --commit > craft-notes.txt 2>&1
+          git push origin "$branch"
+          {
+            echo "Updates the vendored rules in \`docs/rules/\` from The Craft $INSTALLED to $LATEST."
+            echo "Review the changelog below; project-specific rules live in this repo's CLAUDE.md, not in docs/rules/."
+            echo
+            echo '```'
+            cat craft-notes.txt
+            echo '```'
+          } > craft-pr.md
+          gh pr create --head "$branch" --base "${{ github.event.repository.default_branch }}" \
+            --title "chore(rules): update The Craft $INSTALLED -> $LATEST" --body-file craft-pr.md

@@ -7,7 +7,8 @@
 
 1. **Every commit that changes behavior carries a test.** New endpoint → route test; new threshold or
    fallback → threshold test; fixed bug → a test that reproduced it first. A behavior change without a test
-   is an **incomplete** commit. TDD (red → green → refactor) is the default mode.
+   is an **incomplete** commit. TDD (red → green → refactor) is the default mode; a story's Given/When/Then
+   criteria are the first tests to write (→ [05](05-git-and-deployments.md)).
 2. **Show proof, don't ask the user to check:** HTTP code / redirect, a confirming HTML fragment, numbers
    from the database (`integrity_check: ok`), a screenshot for visual changes.
 3. **Smoke tests check the right page, not just `200`** — a marker proving the expected content rendered.
