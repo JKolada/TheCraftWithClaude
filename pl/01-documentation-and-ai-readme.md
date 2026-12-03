@@ -17,20 +17,26 @@ fakt? Zapytaj, kto go czyta** — i wpisz raz; pozostałe pliki linkują.
 ## Reguły
 
 1. **`CLAUDE.md` wskazuje na mapy `AI_README.md`** — bez tego wskaźnika nowa sesja nie wie, że istnieją.
-2. **`AI_README.md` aktualizujesz przed commitem**, w tym samym commicie co kod. Indeksu pilnuje test
+2. **Linia trafia do `CLAUDE.md` tylko wtedy, gdy agent nie wyczyta jej z repo** (albo nie wpadłby, żeby
+   tam szukać). Reszta rozwadnia linie, które się liczą: bez podkreśleń WIELKIMI LITERAMI, bez esejów
+   o architekturze — te idą do `docs/`.
+3. **Instrukcje dla jednego obszaru mieszkają przy nim** — w pliku reguł z zakresem ścieżek (np.
+   `.claude/rules/` z filtrem ścieżek) albo w zagnieżdżonym `CLAUDE.md` — nie w jednym, wiecznie rosnącym
+   pliku w rootcie. Ładują się, gdy agent tam pracuje.
+4. **`AI_README.md` aktualizujesz przed commitem**, w tym samym commicie co kod. Indeksu pilnuje test
    (każdy moduł wymieniony, sufit rozmiaru) → [17](17-language-and-guards.md).
-3. **Indeks pisz pod `grep`, nie do czytania.** Gęste od słów kluczowych jednolinijkowce: konkretne nazwy,
+5. **Indeks pisz pod `grep`, nie do czytania.** Gęste od słów kluczowych jednolinijkowce: konkretne nazwy,
    synonimy, oba języki w projekcie dwujęzycznym. `grep -i <temat>` ma trafić **jedną linię** wskazującą **jeden plik**.
-4. **Jeden plik = jeden temat.** Temat rozsypany po pięciu plikach to pięć trafień i spalony kontekst.
-5. **Stan, nie intencja.** Opisuj, co kod robi teraz; kasuj wpisy usuniętego kodu — martwy wpis jest gorszy
+6. **Jeden plik = jeden temat.** Temat rozsypany po pięciu plikach to pięć trafień i spalony kontekst.
+7. **Stan, nie intencja.** Opisuj, co kod robi teraz; kasuj wpisy usuniętego kodu — martwy wpis jest gorszy
    niż żaden. Liczby (rekordy, testy) się starzeją → aktualizuj je.
-6. **`docs/` opisuje wyłącznie bieżącą wersję.** Historia żyje w gicie i `CHANGELOG`; aktualizujesz dokument,
+8. **`docs/` opisuje wyłącznie bieżącą wersję.** Historia żyje w gicie i `CHANGELOG`; aktualizujesz dokument,
    nie trzymasz starej wersji obok.
-7. **`docs/plans/` to backlog — jeden plik na otwartą pozycję i nic więcej** (nazewnictwo, status, nośniki → [05](05-git-and-deployments.md)).
+9. **`docs/plans/` to backlog — jeden plik na otwartą pozycję i nic więcej** (nazewnictwo, status, nośniki → [05](05-git-and-deployments.md)).
    Raporty i audyty → `docs/reports/<RRRR-MM-DD>-<temat>.md`; decyzja → ADR / dokument, którym rządzi. Gdy pozycja
    wejdzie, wpisz decyzję do jej dokumentu / `CLAUDE.md` i **usuń plik** — git trzyma zapis.
-8. **Nowy katalog powstaje razem ze swoim `AI_README.md`** — nigdy „później".
-9. **Artefakty generowane (HTML, snapshoty) to pochodne:** commituj, nigdy nie edytuj ręcznie, regeneruj na
+10. **Nowy katalog powstaje razem ze swoim `AI_README.md`** — nigdy „później".
+11. **Artefakty generowane (HTML, snapshoty) to pochodne:** commituj, nigdy nie edytuj ręcznie, regeneruj na
    polecenie (skill), nie przy każdym commicie.
 
 Aktualizuj docsy przy: nowym module/funkcji/skrypcie/fladze, zmianie schematu, zmianie zachowania (próg,
@@ -41,3 +47,4 @@ fallback), zmianie liczb. Nie przy: czystym bugfixie bez zmiany API, literówkac
 - 🚫 `AI_README` opisujący życzenia zamiast stanu.
 - 🚫 Ten sam stan skopiowany do pięciu plików — jedno źródło prawdy, reszta linkuje.
 - 🚫 Ogólnikowe opisy („helpery", „różne reguły") — grep pudłuje, agent czyta wszystko.
+- 🚫 `CLAUDE.md` w rootcie rosnący z każdą lekcją — setki linii wielkimi literami, których nikt, łącznie z agentem, nie przestrzega.

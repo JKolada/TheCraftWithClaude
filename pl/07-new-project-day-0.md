@@ -16,10 +16,15 @@
 
    Wskaźnik, nie wklejka — reguły żyją w jednym miejscu. Bez etykiet `SYSTEM` (→ [00](00-commandments.md)).
 3. **Wybierz język reguł** — angielski w rootcie, polski w `pl/`.
-4. **Wybierz tryb aktualizacji i zapisz go w `CLAUDE.md`:** `off` · `notify` — na starcie sesji albo co tydzień
+4. **Scal bazowe ustawienia Claude Code** — `settings/settings.json` (reguły deny/ask + hooki) z `.claude/settings.json`
+   projektu, zachowując jego wpisy i nigdy nie osłabiając `deny` → [`settings/SETTINGS.md`](../settings/SETTINGS.md).
+5. **Wybierz tryb aktualizacji i zapisz go w `CLAUDE.md`:** `off` · `notify` — na starcie sesji albo co tydzień
    uruchom `python docs/rules/update.py check` (kod wyjścia `10` = nowa wersja; powiedz człowiekowi) · `auto-PR` —
    zadanie z harmonogramu otwiera aktualizację jako PR (szablon GitHub Actions `automation/craft-update.yml`
    w repo kanonu). Nieprzypięte reguły starzeją się po cichu; każda aktualizacja wchodzi jako PR (→ [05](05-git-and-deployments.md)).
+
+`/craft-day-0` ([`skills/craft-day-0/`](../skills/craft-day-0/SKILL.md)) wykonuje ten rozdział jako procedurę —
+najpierw plan, idempotentnie, nigdy nie pushuje. Źródłem prawdy zostaje ten rozdział.
 
 ## 0. Brief produktowy — zapytaj, zanim cokolwiek powstanie
 

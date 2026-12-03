@@ -31,7 +31,7 @@ ZIP_DATE = (1980, 1, 1, 0, 0, 0)
 # What goes into the package (docs/packaging.md "Pack"); everything else in the tree is left out.
 PACK_TOP_FILES = {"AI_README.md", "intro.md", "craft.json", "index.html", "content.js", "build.py",
                   "update.py", "public/logo.png"}
-PACK_DIRS = ("guards/", "skills/", "pl/")
+PACK_DIRS = ("guards/", "skills/", "settings/", "pl/")
 CHAPTER_RE = re.compile(r"^\d\d-[^/]+\.md$")
 SKIP_PARTS = {"__pycache__", ".DS_Store", "Thumbs.db"}
 

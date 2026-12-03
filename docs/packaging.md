@@ -11,7 +11,9 @@ Paczka = przeglądalny pakiet doktryny: agent go grepuje (`AI_README`), człowie
 
 - **Treść:** `AI_README.md`, wszystkie numerowane rozdziały `NN-*.md`, `intro.md`, **`guards/`** (szablony
   testów z rozdziału 17 — celowo bez nazw `test_*.py`, żeby pytest gospodarza ich nie zbierał), **`skills/`**
-  (gotowe skille agenta, np. `typography/` z rozdziału 10 — kopiowane do `.claude/skills/` projektu).
+  (gotowe skille agenta — **wszystkie podfoldery**: `typography/`, `craft-day-0/`, `release/`, `parallel-batch/`;
+  kopiowane do `.claude/skills/<nazwa>/` projektu), **`settings/`** (bazowe ustawienia Claude Code z rozdziału 16:
+  `settings.json`, `hooks/*.mjs`, `SETTINGS.md` — scalane z `.claude/settings.json`, hooki do `.claude/hooks/`).
 - **Języki:** `pl/` (i kolejne `<lang>/`) dla pełnego przełącznika w czytniku; paczka jednojęzyczna je pomija.
 - **Stempel:** `craft.json` (`version`, `released`, `languages`, `edition`).
 - **Czytnik:** `index.html` + `content.js` (działa po `file://`), `build.py` (odświeżenie snapshotu),
@@ -28,7 +30,7 @@ Paczka = przeglądalny pakiet doktryny: agent go grepuje (`AI_README`), człowie
 
 ```
 docs/rules/
-  AI_README.md  intro.md  craft.json  guards/  skills/
+  AI_README.md  intro.md  craft.json  guards/  skills/  settings/
   00-commandments.md … NN-*.md                        # treść EN
   pl/  AI_README.md  intro.md  00-….md                 # treść PL
   index.html  content.js  build.py  public/logo.png   # czytnik
@@ -43,7 +45,8 @@ docs/rules/
   wydawana jest tylko techniczna.
 - **Wpięcie u gospodarza** (→ [07](../07-new-project-day-0.md)): submoduł albo kopia + zwykły wskaźnik
   (bez etykiet `SYSTEM`) na górze `CLAUDE.md` i `AGENTS.md` projektu. Rozesłanie nowej wersji = **pełna
-  podmiana** `docs/rules/` (w środku nie ma treści własnej gospodarza).
+  podmiana** `docs/rules/` (w środku nie ma treści własnej gospodarza) — dlatego domyślny hook `protect-paths`
+  blokuje jej edycję u gospodarza; regułę zmienia się w kanonie (to repo), potem odświeża kopię.
 
 ## Wydania i aktualizacje
 
