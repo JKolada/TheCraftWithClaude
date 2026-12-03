@@ -6,7 +6,7 @@
 ## Scraping
 
 1. **An official source first** (API, feed, export, sitemap); HTML scraping is the last resort.
-2. **Respect the source:** `robots.txt`/ToS, a reasonable throttle, a truthful User-Agent (→ [09](09-law-and-protecting-the-creator.md)).
+2. **Respect the source:** `robots.txt`/ToS, a reasonable throttle, a truthful `User-Agent` (→ [09](09-law-and-protecting-the-creator.md)).
 3. **A site answers twice — policy and machinery.** When `robots.txt` allows the read but a bot shield
    blocks it, identify yourself and **ask the owner**; never engineer a way around the shield. If the request
    fails, the source leaves the product.

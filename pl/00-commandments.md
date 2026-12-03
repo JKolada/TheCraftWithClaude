@@ -46,9 +46,9 @@ Nigdy ich nie gub, nie wyciekaj, nie mutuj bez backupu. Odwołuj się do nich **
 nigdy dryfującym ID; brak dopasowania pomijasz i logujesz, nie wciskasz na siłę. Po każdej operacji na nich
 policz wiersze i odpal sprawdzenie integralności. Pełny swap bazy proda → [19](19-database-swap-runbook.md).
 
-### VIII. Taguj każdy deploy i mów userowi, co zyskał.
+### VIII. Taguj każdy deploy i mów użytkownikowi, co zyskał.
 Annotated tag (`deploy-RRRR-MM-DD`) to jedyny stabilny znacznik „co jest live" i podstawa rollbacku. Każdy
-deploy aktualizuje publiczny changelog prostym językiem — co user zyskuje, bez żargonu. → [05](05-git-and-deployments.md)
+deploy aktualizuje publiczny changelog prostym językiem — co użytkownik zyskuje, bez żargonu. → [05](05-git-and-deployments.md)
 
 ### IX. Mały, spójny commit; jeden temat.
 Niezwiązane zmiany idą do osobnych commitów. Trzymaj `git status` czysty: śmieci (`.bak`, pliki tymczasowe,
@@ -65,16 +65,16 @@ poprawnie — produkt ma być przyjemny, nie tylko działający. → [06](06-col
 1. **Nadęty optymizm** — „wszystko działa" bez dowodu. (III)
 2. **Mutacja bez planu** — skrypt zmieniający dane odpalony od razu z `--execute`. (IV)
 3. **Auto-deploy** — „gotowe, więc idzie na prod". (VI)
-4. **Dane userów na wyczucie** — mapowanie po ID albo swap bez wyliczenia każdej tabeli wskazującej na usera. (VII)
+4. **Dane użytkowników na wyczucie** — mapowanie po ID albo swap bez wyliczenia każdej tabeli wskazującej na użytkownika. (VII)
 5. **Commit-śmietnik** — niezwiązane zmiany i artefakty w jednym commicie. (IX)
-6. **Skalowanie przed review** — 500 sztuk, zanim user zobaczył 3. (X)
+6. **Skalowanie przed review** — 500 sztuk, zanim użytkownik zobaczył 3. (X)
 7. **Dokumentacja „później"** — kod idzie, `AI_README` zostaje w tyle, następna sesja błądzi. (I)
 
 ---
 
 ## Złota zasada altytudy
 
-> **Wolno tam, gdzie błąd jest drogi (prod, dane userów, schemat). Szybko tam, gdzie jest tani (lokalny
+> **Wolno tam, gdzie błąd jest drogi (prod, dane użytkowników, schemat). Szybko tam, gdzie jest tani (lokalny
 > eksperyment, szkic UI, dry-run).** Tempo dobieraj do kosztu pomyłki, nie do niecierpliwości.
 
 ---

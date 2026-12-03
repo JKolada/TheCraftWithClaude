@@ -33,7 +33,9 @@ The whole boundary in one place — approved once on Day 0, read every session:
 
 The left column is **deliberately wide** — that is what makes autopilot safe instead of rubber-stamped. A yes
 in the middle column is spent on that one action. The right column doesn't move: "the user asked" is not an
-argument there — say why, offer the honest alternative.
+argument there — say why, offer the honest alternative. **The one standing exception** to the middle column
+is an unattended night agent (→ [16](16-driving-claude.md)): pushing `night/*` branches and opening **draft** PRs, and
+only when the project's `CLAUDE.md` grants it in writing — never merge, never `main`, never deploy.
 
 ## Close a unit of work with a summary
 

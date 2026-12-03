@@ -35,11 +35,13 @@ Install: copy this folder to `.claude/skills/craft-day-0/` (one project) or `~/.
 3. Identify the stack, the exact run and test commands, where data lives, which directories hold code.
 4. Locate the pack: `docs/rules/00-commandments.md` and `docs/rules/07-new-project-day-0.md`.
    - Found → read the version from `docs/rules/craft.json`, continue.
-   - Missing → offer the two options from chapter 07 "Wire The Craft in", step 1 (submodule — updatable, the
-     command is there; or a plain copy from a path the user gives). Do it only after a yes. The rest of the
+   - Missing → offer the two options from chapter 07 "Wire The Craft in", step 1 (submodule — updated through git,
+     the command is there; or the release zip unpacked into `docs/rules/` — updated by `docs/rules/update.py`). Do it only after a yes. The rest of the
      procedure needs the pack — stop here if the user declines.
 5. Ask which language the user reads the rules in (step 3 of "Wire"): English = `docs/rules/`, Polish =
    `docs/rules/pl/`. Read chapters from that directory for the rest of the run.
+6. Ask for the update mode (step 5 of "Wire"): `off`, `notify` (default to propose) or `auto-PR`. Plain words for a
+   non-technical user: "never / tell me when a new version is out / open it for me as a change to review".
 
 ## 2. Product brief — chapter 07, section 0
 
@@ -62,6 +64,7 @@ Record each as `create` / `update` / `skip`:
 | Guards | `tests/test_ai_readme.py`, `tests/test_code_language.py`, `tests/code_language_baseline.json`, `tests/test_plans.py`. |
 | Settings | `.claude/settings.json` contains every `deny`/`ask` rule and hook from `docs/rules/settings/settings.json`; hook scripts present in `.claude/hooks/`. |
 | Skills | Which `docs/rules/skills/*/` folders are already in `.claude/skills/`. |
+| Update mode | A rules-update line in `CLAUDE.md` (chapter 07 skeleton, optional line). `auto-PR` also means `.github/workflows/craft-update.yml` (template `automation/craft-update.yml` in the canon repo — not in the pack; fetch it only with a yes). |
 
 ## 4. The plan — wait for a yes
 
@@ -82,6 +85,7 @@ Print one compact table: item · action (create / update / skip) · file · one-
    - the chapter 17 language-policy two-liner, with the prose language from the brief;
    - the permission map: "Permission map: `docs/rules/06-collaboration-and-memory.md`" + project-specific asks;
    - "Directory maps: every directory with code has an `AI_README.md` — read it before touching that directory.";
+   - the update mode from step 1.6 (`off` → no line; `notify` / `auto-PR` → the skeleton's optional "Rules update" line);
    - `## Current state (<today>)` with real numbers (files, tests, what is live — "nothing yet" is a number).
 
 ## 6. Repo hygiene — checklist items 4, 5, 8

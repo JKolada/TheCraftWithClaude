@@ -1,6 +1,7 @@
 # Monetyzacja i integracja płatności
 
 Status: blocked (brak wdrożonych płatności w żadnym projekcie — reguły piszemy z przeżytego)
+Priority: P3
 
 Done when: lekcje z pierwszego realnego wdrożenia płatności zebrane w runbooku i przekute w rozdział doktryny (EN + PL).
 

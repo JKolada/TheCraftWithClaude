@@ -129,6 +129,8 @@ def main():
         t = p.read_text(encoding="utf-8")
         if not re.search(r"^Status:\s*(open|in progress \(\S.*\)|blocked \(\S.*\))\s*$", t, re.M):
             err(f"docs/plans: {p.name} — brak poprawnego 'Status: open | in progress (…) | blocked (…)'")
+        if not re.search(r"^Priority:\s*P[0-3]\s*$", t, re.M):
+            err(f"docs/plans: {p.name} — brak 'Priority: P0 | P1 | P2 | P3'")
         if not re.search(r"^Done when:", t, re.M):
             err(f"docs/plans: {p.name} — brak 'Done when:'")
 

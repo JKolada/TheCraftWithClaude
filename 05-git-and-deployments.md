@@ -18,7 +18,10 @@
    `git diff HEAD` is CRLF noise, not work — don't commit it.
 3. **Orphans:** uncommitted work you didn't write (another session's) is **never swept into your commit or
    deploy** without confirmation — ask whether it's finished work or an experiment.
-4. **Commit messages in English**, what + why, `refs #N` / `fixes #N`.
+4. **Commit messages in English**, what + why, `refs <id>` of the backlog item (`#N` with Issues; the PR's `fixes #N` closes it).
+5. **Vendored rules (`docs/rules/`) are updated, never edited.** An update arrives as its own branch/PR with the
+   changelog in the description — never straight to `main`; a MAJOR only with a human. Project-specific rules live
+   in the host's own `CLAUDE.md`/`docs/` — that is what makes full replacement of `docs/rules/` safe.
 
 ## Undo: you probably didn't lose it
 
@@ -58,7 +61,7 @@ only if it lives where every session can read it (→ [06](06-collaboration-and-
 4. **No shared list file** (`BACKLOG.md`, `TODO.md`): every session edits it, every branch conflicts on it.
    An index that *maps* items (order, dependencies) is fine; it is not where items live.
 5. **One screen per item:** the outcome as the title, `Status: open | in progress (<branch>) | blocked (<by what>)`,
-   why, `Done when:` (acceptance criteria). The field labels stay English — a guard reads them (→ [17](17-language-and-guards.md)).
+   `Priority:`, why, `Done when:` (acceptance criteria). The field labels stay English — a guard reads them (→ [17](17-language-and-guards.md)).
 6. **The backlog changes in the same commit as the code:** the first commit on the branch sets
    `in progress (<branch>)` — the claim other sessions see; the commit that finishes the item **deletes its
    file**. Git keeps the history; a separate "update backlog" commit means the state drifted.
@@ -68,7 +71,27 @@ only if it lives where every session can read it (→ [06](06-collaboration-and-
    `docs/reports/<YYYY-MM-DD>-<topic>.md`, never edited afterwards; designs and architecture → `docs/` or an
    ADR; generated artifacts (dry-run plans, JSON) live next to the scripts that use them.
 10. **A guard enforces the shape:** [`guards/plans_guard.py`](guards/plans_guard.py) — layout, declared area,
-    `Status:` and `Done when:`, no shared list, grandfathered legacy ids listed explicitly.
+    `Status:`, `Priority:` and `Done when:`, `Type:` and `Agent:` when present, the WIP limit, no shared list,
+    grandfathered legacy ids listed explicitly.
+
+**Priority, dependencies and the work hierarchy:**
+1. **The backlog item is a Feature** — a shippable capability (days, one branch, one PR). Above it an **Epic**:
+   a measurable business outcome spanning weeks (`Type: epic` item listing its features, or a parent issue /
+   milestone). Below it **User Stories**: slices written inside the feature; a story becomes its own item only
+   when slices run in parallel. Fewer, fuller items beat a dust of micro-tasks.
+2. **A user story has a fixed form:** `As a <concrete role — not "user">, I want <capability>, so that <value>.`
+   followed by acceptance criteria `Given <state>, when <action>, then <observable result>` — **one criterion =
+   one test** (→ [03](03-testing-and-verification.md)). The feature's `Done when:` = all its criteria green.
+3. **Priority is one field in one place:** `Priority: P0 | P1 | P2 | P3` (the label, in Issues), set by the cost
+   of delay — **P0** prod or money is wrong now · **P1** the biggest expected impact · **P2** needed to decide
+   what to build next · **P3** debt that protects correctness. **No separate priority document** — a second
+   copy drifts. **At most 3 items `in progress`** at a time.
+4. **Only hard blockers are dependencies:** `Status: blocked (<id>)` in a file, the native "blocked by" link in
+   Issues. "Related to" is not a dependency; a dependency graph is derived from the data, never drawn by hand.
+5. **`Agent: ready` marks work an unattended agent may take** (→ [16](16-driving-claude.md), *Night shift*): size S/M,
+   Given/When/Then criteria, not blocked, no human decision pending, and nothing from the "ask" or "never"
+   columns of the permission map (prod, user data, migrations, secrets, payments, legal, outside contact).
+   **Only the owner sets it** — never the agent, never the author of an outside report.
 
 **Short branches** living hours–days; small diffs (a PR in a team); merge, delete, sync with the integration branch often:
 1. **Diff before merging into the deploy branch** — a merge ships *every* commit on the source, including
@@ -133,5 +156,10 @@ The procedure — preflight, the STOP before "deploy", tag, changelog → [`skil
 - 🚫 Audits, reports and designs parked in the backlog — they have no `Done when:`; they belong in `docs/reports/` / `docs/`.
 - 🚫 Finished items kept "for the record", or the backlog updated in a separate commit — git is the record.
 - 🚫 The same task in an issue and in a file — two trackers, two truths, one of them stale.
+- 🚫 A backlog of micro-tasks with no feature or epic above them — nobody sees the outcome.
+- 🚫 "As a user, I want…" with no acceptance criteria — a wish, not a story.
+- 🚫 Priorities kept in a document beside the tracker — a second copy that drifts.
+- 🚫 Dependencies in prose ("after #119") — invisible to every filter and graph.
 - 🚫 No deploy tag — "what's live?" becomes guesswork.
+- 🚫 A project rule patched into `docs/rules/` — the next update refuses or wipes it; it belongs in the project's `CLAUDE.md`.
 - 🚫 A deploy-script invariant with no test (`$(date)` expanded once → every backup overwrites the same file).
