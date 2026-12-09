@@ -5,10 +5,10 @@ Copy to the project's `tests/test_plans.py` and configure:
 - AREAS   the declared vocabulary of the product's domains (code parts and non-code: web, privacy, seo…)
 - Fields  Status, Priority (P0–P3), Done when; Type optional (epic | feature | story; default feature);
           the claim is `in progress (<branch>)`, or `in progress (<branch> @ <worktree>)` when the work runs
-          in a worktree — its name, not a machine path
+          in a worktree — its name, not a machine path;
+          Agent: ready optional — set by the owner only, never on a blocked item (chapter 16, night shift)
 - BATCH_PREFIXES  branch prefixes of coordinated batches (night shift, a multi-agent sprint): all claims
           under one prefix count as ONE unit against the WIP limit (chapter 05, priority rule 3)
-          Agent: ready optional — set by the owner only, never on a blocked item (chapter 16, night shift)
 - LEGACY  ids that code or commits already cite: grandfathered, checked only for Status/Done when if listed
           in LEGACY_ITEMS; never renamed (move the file, keep the name)
 Skip this guard entirely when the backlog lives in GitHub Issues (chapter 05, rule 1).
@@ -25,12 +25,12 @@ LAYOUT = "prefix"                                           # or "subdir"
 AREAS = ("web", "api", "data", "infra")                     # declare yours; unknown area = failing test
 LEGACY = set()                                              # e.g. {"0064-broker-model.md"} — cited, kept
 INDEX_FILES = {"AI_README.md", "README.md"}                 # maps of the backlog, not items
-WIP_LIMIT = 3                                               # items in progress outside a coordinated batch
+WIP_LIMIT = 3                                               # WIP units: an item, or a whole coordinated batch
 BATCH_PREFIXES = ("night/",)                                # e.g. ("night/", "sprint/") — one batch = one unit
 
 SLUG = r"(?=[a-z0-9-]*[a-z])[a-z0-9]+(?:-[a-z0-9]+)*"   # kebab-case with a word in it — not a bare counter
 STATUS = re.compile(r"^Status:\s*(open|in progress \(\S.*\)|blocked \(\S.*\))\s*$", re.M)
-CLAIM = re.compile(r"^Status:\s*in progress \((?P<branch>[^\s@)]+)(?:\s*@\s*(?P<worktree>[^)]*))?", re.M)
+CLAIM = re.compile(r"^Status:\s*in progress \((?P<branch>[^\s)]+)(?:\s+@\s+(?P<worktree>[^)]*))?", re.M)
 DONE_WHEN = re.compile(r"^Done when:", re.M)
 PRIORITY = re.compile(r"^Priority:\s*P[0-3]\s*$", re.M)
 TYPE = re.compile(r"^Type:\s*(?P<type>\S+)", re.M)                # optional; default: feature
@@ -61,7 +61,8 @@ def test_item_is_addressed_by_a_declared_area(path):
 def test_item_has_status_and_done_when(path):
     text = path.read_text(encoding="utf-8")
     assert STATUS.search(text), f"{path.name}: needs 'Status: open | in progress (<branch>[ @ <worktree>]) | blocked (<by what>)'"
-    assert DONE_WHEN.search(text), f"{path.name}: needs 'Done when:' with acceptance criteria"
+    assert not re.search(r"^Status:\s*in progress", text, re.M) or CLAIM.search(text), f"{path.name}: the claim starts with the branch"
+    assert DONE_WHEN.search(text),f"{path.name}: needs 'Done when:' with acceptance criteria"
     assert PRIORITY.search(text), f"{path.name}: needs 'Priority: P0 | P1 | P2 | P3' (cost of delay)"
     kind = TYPE.search(text)
     assert not kind or kind["type"] in {"epic", "feature", "story"}, f"{path.name}: Type must be epic | feature | story"
@@ -90,7 +91,7 @@ def test_wip_limit_counts_batches():
 
 def test_claim_names_a_worktree_not_a_path():
     bad = [p.name for p in items()
-           if (m := CLAIM.search(p.read_text(encoding="utf-8"))) and re.search(r"[/\:]", m["worktree"] or "")]
+           if (m := CLAIM.search(p.read_text(encoding="utf-8"))) and re.search(r"[/\\:]", m["worktree"] or "")]
     assert not bad, f"the claim names the worktree, not a machine path: {bad}"
 
 

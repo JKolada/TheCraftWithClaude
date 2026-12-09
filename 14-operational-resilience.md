@@ -36,7 +36,7 @@
 1. **One register of every recurring job, across every scheduler** (server cron, OS scheduler, agent app): runner
    and what it depends on ("app open, machine awake"), schedule, precondition, output, watchdog, on/off. A job
    switched off is recorded as off — a document that describes a disabled job as running is false calm.
-2. **A schedule is defined in one place.** Installers read that definition, never restate it; compare the live
+2. **A schedule is defined in one place, in the repo.** Installers read that definition, never restate it; compare the live
    scheduler with the repo at every deploy.
 3. **A missing report is noticed by something that is not the job:** an independent check alerts when today's
    output is absent by a set hour. "No report is an alarm" holds only if something listens.

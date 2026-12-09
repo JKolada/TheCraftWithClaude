@@ -136,10 +136,11 @@ python test.py                  # smoke: parytet PL/EN, martwe linki, świeżoś
   najwyższym wpisem changeloga. Po pushu tagu (za zgodą): `python release.py --publish` — GitHub Release
   z zipami (`full` + `en`), `SHA256SUMS` i `latest.json`, z których korzysta `update.py` u gospodarzy. Witryna `ClaudeBuildCodexWeb` (Rzemiosło Web) konsumuje to przy buildzie i stempluje.
 
-## Stan bieżący (2026-12-03, v1.3.0)
+## Stan bieżący (2026-12-09, v1.3.5)
 
 - **20 rozdziałów** (`00`–`19`) + `intro.md` + `README.md`. Rdzeń: 00–08; pogłębienie: 09–19.
-  Treść EN ~82 tys. znaków (po przejściu tnącym w 1.1.1 z Claude Opus 5.5, regułach backlogu 1.1.4–1.1.7, aktualizacjach 1.2.0 i regułach 1.3.0).
+  Treść EN ~83 tys. znaków (po przejściu tnącym w 1.1.1 z Claude Opus 5.5, regułach backlogu 1.1.4–1.1.7, aktualizacjach 1.2.0, regułach 1.3.0
+  i regułach pracy równoległej 1.3.5: worktree, bramka baseline'u, zadania cykliczne, stany backlogu).
 - **Paczka niesie też narzędzia:** `guards/` (strażnicy z rozdz. 17 + `plans_guard.py` z rozdz. 05), `skills/` (gotowe
   skille agenta: `typography/` — rozdz. 10; od 1.3.0 `craft-day-0/` — rozdz. 07 jako procedura, `release/` — deploy
   z rozdz. 05/18/19 z preflightem, `parallel-batch/` — paczki pracy z rozdz. 05), od 1.3.0 `settings/` (bazowe

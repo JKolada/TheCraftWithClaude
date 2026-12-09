@@ -18,7 +18,8 @@
    `git diff HEAD` to szum CRLF, nie praca — nie commituj go.
 3. **Sieroty:** niezacommitowana praca, której nie pisałeś (innej sesji), **nigdy nie trafia do Twojego
    commita ani deployu** bez potwierdzenia — zapytaj, czy to skończona praca, czy eksperyment.
-4. **Opisy commitów po angielsku**, co + dlaczego, `refs <id>` pozycji backlogu (`#N` przy Issues; `fixes #N` tylko w PR do gałęzi deployu).
+4. **Opisy commitów po angielsku**, co + dlaczego, `refs <id>` pozycji backlogu (`#N` przy Issues; `fixes #N` tylko w PR do gałęzi deployu — nigdy tam, gdzie
+   pozycje zamyka procedura deployu, reguła backlogu 11).
 5. **Reguły wendorowane (`docs/rules/`) się aktualizuje, nigdy nie edytuje.** Aktualizacja przychodzi jako osobna
    gałąź/PR z changelogiem w opisie — nigdy prosto na `main`; MAJOR tylko z człowiekiem. Reguły własne projektu żyją
    w jego `CLAUDE.md`/`docs/` — dzięki temu pełna podmiana `docs/rules/` jest bezpieczna.
@@ -50,7 +51,7 @@ wtedy, gdy leży tam, gdzie każda sesja go przeczyta (→ [06](06-collaboration
 
 1. **Domyślnie pliki w `docs/plans/`; GitHub Issues, gdy pozycji są dziesiątki albo liczą się zależności**
    („blocked by", etykiety, filtry). Jeden nośnik na repo — drugi trzyma tylko to, czego tamten nie umie: indeks,
-   projekt. Ta sama pozycja nigdy nie żyje w obu (plik może linkować swoje issue; wtedy `fixes #N` w PR).
+   projekt. Ta sama pozycja nigdy nie żyje w obu (plik może linkować swoje issue; wtedy `refs #N`).
 2. **Jeden plik na otwartą pozycję, z adresem obszaru:** `docs/plans/<obszar>-<rezultat>.md` albo
    `docs/plans/<obszar>/<rezultat>.md` — jeden układ na repo; podkatalogi lepiej się skalują. `<obszar>` pochodzi
    z **zadeklarowanego słownika dziedzin produktu** — części kodu i te spoza kodu (`web`, `api`, `privacy`,
@@ -60,7 +61,7 @@ wtedy, gdy leży tam, gdzie każda sesja go przeczyta (→ [06](06-collaboration
    Identyfikatora już cytowanego z kodu lub commitów **nigdy się nie przemianowuje** — przenosisz plik, nazwa zostaje.
 4. **Żadnego wspólnego pliku-listy** (`BACKLOG.md`, `TODO.md`): edytuje go każda sesja, każda gałąź ma na nim
    konflikt. Indeks, który *mapuje* pozycje (kolejność, zależności), jest OK; pozycje w nim nie mieszkają.
-5. **Jeden ekran na pozycję:** rezultat jako tytuł, `Status: open | in progress (<gałąź>) | blocked (<przez co>)`,
+5. **Jeden ekran na pozycję:** rezultat jako tytuł, `Status: open | in progress (<gałąź>[ @ <worktree>]) | blocked (<przez co>)`,
    `Priority:`, dlaczego, `Done when:` (kryteria zaliczenia). Etykiety pól zostają po angielsku — czyta je strażnik (→ [17](17-language-and-guards.md)).
 6. **Backlog zmienia się w tym samym commicie co kod:** pierwszy commit na gałęzi ustawia
    `in progress (<gałąź>)` — plus `@ <worktree>` (nazwa, nie ścieżka z maszyny), gdy praca toczy się w worktree.
@@ -76,10 +77,10 @@ wtedy, gdy leży tam, gdzie każda sesja go przeczyta (→ [06](06-collaboration
     `Status:`, `Priority:` i `Done when:`, `Type:` i `Agent:`, gdy są, limit pracy w toku, brak wspólnej listy,
     dawne identyfikatory wymienione jawnie jako zastane.
 11. **Gdy między pracą a prodem jest gałąź integracyjna, pozycja ma jeden stan naraz i zamyka się, gdy jest na
-    produkcji:** gotowa → w toku → na gałęzi integracyjnej → na produkcji. Wejście w stan zdejmuje poprzedni —
+    produkcji:** otwarta → w toku → na gałęzi integracyjnej → na produkcji (w Issues — etykiety stanu). Wejście w stan zdejmuje poprzedni —
     przejście robi skrypt, nie pamięć agenta. Commity na gałęzi integracyjnej używają `refs`, nigdy słowa
     zamykającego; procedura deployu zamyka to, co wdrożyła. (W plikach commit kończący nadal usuwa pozycję —
-    o tym, co jest live, mówi tag deployu.)
+    o tym, co jest na produkcji, mówi tag deployu.)
 12. **Follow-up z przeglądu staje się pozycją backlogu albo jest z nazwy odrzucony w raporcie — zanim paczka się
     zamknie.** Follow-up zostawiony w prozie przepada.
 
@@ -168,7 +169,7 @@ Procedura — preflight, STOP przed „wdrażaj", tag, changelog → [`skills/re
 - 🚫 Pozycja „w toku", której nikt nie umie zlokalizować — bez gałęzi, bez worktree.
 - 🚫 `fixes #N` na gałęzi, która nie jest produkcją — tracker zamyka pracę, której nikt nie wdrożył.
 - 🚫 Jedna pozycja naraz „w toku" i „na produkcji"; kolejka „gotowych", w której wiszą pozycje już wdrożone.
-- 🚫 Skrypt naprawiający dane zmergowany i nigdy nie uruchomiony — „zrobione" mierzone merge'em, nie danymi.
+- 🚫 Skrypt naprawiający dane zmergowany i nigdy nieuruchomiony — „zrobione" mierzone merge'em, nie danymi.
 - 🚫 Jeden wspólny `BACKLOG.md` albo identyfikatory z lokalnego licznika — równoległe sesje zderzają się na tym samym pliku lub numerze.
 - 🚫 Przemianowanie identyfikatora, który cytują kod i commity — pęka każde odwołanie; przenieś plik, zostaw nazwę.
 - 🚫 Audyty, raporty i projekty zaparkowane w backlogu — nie mają `Done when:`; ich miejsce to `docs/reports/` / `docs/`.

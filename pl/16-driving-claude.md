@@ -53,7 +53,7 @@ wyjątek, nie cichy nawyk** (→ [00](00-commandments.md), odstępstwo od reguł
 
 1. **Najpierw pisemna zgoda:** `CLAUDE.md` projektu pozwala agentowi nocnemu pushować gałęzie `night/*` i otwierać
    drafty PR (→ [06](06-collaboration-and-memory.md)). Bez tej linii agent nocny tylko przegląda i raportuje.
-   **Solo zgoda może objąć merge do gałęzi integracyjnej** — tylko przy wszystkich trzech: niezależny
+   **Przy pracy solo zgoda może objąć merge do gałęzi integracyjnej** — tylko przy wszystkich trzech: niezależny
    agent-recenzent, bramka „zero nowych czerwonych" (→ [03](03-testing-and-verification.md)) i środowisko próbne
    między tą gałęzią a produkcją (→ [18](18-release-rehearsal.md)). W zespole żaden agent nie merguje.
 2. **Tylko pozycje `Agent: ready`** (→ [05](05-git-and-deployments.md)), wg priorytetu, z pominięciem zablokowanych;
@@ -65,7 +65,7 @@ wyjątek, nie cichy nawyk** (→ [00](00-commandments.md), odstępstwo od reguł
 5. **Niezależny agent-recenzent sprawdza każdy wynik**, zanim powstanie PR albo merge: zero nowych czerwonych
    względem baseline'u nocy (→ [03](03-testing-and-verification.md)), nowe testy napisane z kryteriów. Plik pozycji
    znika dopiero z merge'em — człowieka albo agenta, gdy pozwala na to reguła 1.
-6. **Stop zamiast improwizacji:** czerwone testy po kilku próbach, niejasne kryterium albo cokolwiek z kolumny
+6. **Stop zamiast improwizacji:** nowe czerwone po kilku próbach, niejasne kryterium albo cokolwiek z kolumny
    „zapytaj" → powrót do `open` z notatką, czego zabrakło. Nigdy nie osłabiaj testu, żeby było zielono.
 7. **Aktualizacja reguł: sprawdź, nie merguj:** agent nocny może uruchomić `python docs/rules/update.py check`
    i, jeśli `CLAUDE.md` na to pozwala, otworzyć aktualizację jako draft PR (→ [05](05-git-and-deployments.md)); nigdy MAJOR.
@@ -74,9 +74,9 @@ wyjątek, nie cichy nawyk** (→ [00](00-commandments.md), odstępstwo od reguł
 9. **Przebieg sam sprawdza warunki wstępne, zanim czegokolwiek dotknie:** okno czasowe (zaległy, spóźniony start
    to nie noc), baseline, rezerwacje innych sesji. Niespełniony warunek kończy przebieg raportem, który go nazywa.
 10. **Ta sama odmowa w dwóch przebiegach z rzędu to alarm z właścicielem,** nie drugi cichy raport — warunek
-    wstępny, za który nikt nie odpowiada, trzyma zmianę w bezczynności bez końca.
+    wstępny, za który nikt nie odpowiada, trzyma nocną zmianę w bezczynności bez końca.
 11. **Pierwszy przebieg nowego zadania bez nadzoru to nadzorowana próba w dzień, w małej skali** (→ Przykazanie X):
-    kilka pozycji, oznaczone w raporcie jako próba.
+    kilka pozycji, a przebieg oznaczony w raporcie jako próba.
 
 ## Antywzorce
 - 🚫 Szeroka albo nieodwracalna zmiana bez plan mode — recenzujesz diff zamiast decyzji.
@@ -89,7 +89,7 @@ wyjątek, nie cichy nawyk** (→ [00](00-commandments.md), odstępstwo od reguł
 - 🚫 „Gałąź integracyjna jest zepsuta" — powiedziane z worktree bez bazy i bez zbudowanych assetów.
 - 🚫 Baza podlinkowana do worktree; `rm -rf` na worktree, w którym jest link do głównego checkoutu.
 - 🚫 `git stash`, gdy działają inne sesje — stos jest wspólny.
-- 🚫 Każdy równoległy agent puszcza pełny suite.
+- 🚫 Każdy równoległy agent puszczający pełny suite.
 - 🚫 Agent nocny, który sam wybiera pracę, robi merge bez zgody i jej trzech zabezpieczeń albo chodzi na laptopie, który zasypia.
 - 🚫 Zaległy przebieg, który rusza w środku przedpołudnia i pracuje, jakby była noc.
 - 🚫 Trzy identyczne raporty „nic nie zrobiono, baseline czerwony" z rzędu.

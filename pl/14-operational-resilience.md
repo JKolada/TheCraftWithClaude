@@ -37,12 +37,12 @@
    aplikacja agenta): runner i to, od czego zależy („aplikacja otwarta, komputer nie śpi"), harmonogram, warunek
    wstępny, wynik, strażnik, włączone/wyłączone. Zadanie wyłączone jest zapisane jako wyłączone — dokument
    opisujący wyłączone zadanie jako działające to fałszywy spokój.
-2. **Harmonogram jest zdefiniowany w jednym miejscu.** Instalatory czytają tę definicję, nigdy jej nie powtarzają;
+2. **Harmonogram jest zdefiniowany w jednym miejscu, w repo.** Instalatory czytają tę definicję, nigdy jej nie powtarzają;
    przy każdym deployu porównaj żywy scheduler z repo.
-3. **Brak raportu zauważa coś, co nie jest tym zadaniem:** niezależny check alarmuje, gdy dzisiejszego wyniku nie
+3. **Brak raportu zauważa coś, co nie jest tym zadaniem:** niezależne sprawdzenie alarmuje, gdy dzisiejszego wyniku nie
    ma do ustalonej godziny. „Brak raportu to alarm" działa tylko wtedy, gdy ktoś słucha.
 4. **W schedulerze siedzi jednolinijkowy wskaźnik; przepis żyje w repo,** wersjonowany i recenzowany jak kod.
-5. **Planuj według wspólnych zasobów:** zadania konkurujące o tego samego piszącego do bazy, o CPU albo o budżet
+5. **Planuj według wspólnych zasobów:** zadania konkurujące o zapis do tej samej bazy, o CPU albo o budżet
    użycia dostają okna, które się nie nakładają — i które znoszą rozrzut oraz spóźniony start.
 
 ## Antywzorce

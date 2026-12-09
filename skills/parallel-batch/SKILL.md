@@ -20,9 +20,10 @@ split into disjoint files run one after another — or in parallel under a share
 **Roles** (chapter 16, model by stakes): planner and reviewer — the strongest model; workers — a cheaper one, one per
 unit; coordinator — the invoking session: worktrees, claims, integration, full suites, report.
 
-**Invoking this skill authorises** claiming backlog items, spawning agents and merging locally into `<batch>` and
-`<int>`. **It does not authorise** anything on a live or rehearsal environment, payments, outgoing mail, legal text,
-closing items, or a push.
+**Invoking this skill authorises** claiming backlog items, spawning agents and — solo — merging locally into
+`<batch>` and `<int>` (team: §6). **It does not authorise** anything on a live or rehearsal environment, payments,
+outgoing mail, legal text, closing issues in the tracker (deleting a finished item's file in its finishing commit is
+part of the work), or a push.
 
 Install: copy this folder to `.claude/skills/parallel-batch/`, then type `/parallel-batch`.
 
@@ -63,7 +64,8 @@ other's edits into commits).
   by name. Every later verdict is "no new failures against that list" (chapter 03, rule 10).
 - **Claim the items:** each unit's first commit sets `Status: in progress (<unit> @ <worktree name>)` in its backlog
   item (chapter 05, backlog rule 6). If the project's plans guard counts batches (`BATCH_PREFIXES`), give the unit
-  branches one shared prefix (`cart/api`, `cart/ui`).
+  branches one shared prefix and list it there (`cart/api`, `cart/ui` + `"cart/"`) — not the batch branch's own name:
+  git cannot hold `batch/x` and `batch/x/api`. The worktree name in the claim is the folder name, without a slash.
 
 ## 3. Brief and run the workers
 
@@ -108,18 +110,21 @@ Three verdicts per unit:
   on `<batch>` — test first, a separate commit — and lists under "what the reviewer fixed"; that column is the measure
   of the review. A fix larger than that is unreviewed code: send it back, or have a second fresh reviewer read it.
 - **HOLD** → the code is sound, a human decision is missing (privacy, law, UX, cost): keep the branch, don't merge,
-  write the options into the item.
-- **FAIL** → wrong shape, new failures against the baseline, scope creep, edits to shared files: don't merge; send
-  findings back to the worker (same brief + a findings list) and review again.
-- **Conflict** → resolve it on `<batch>` keeping both intents; a conflict outside the shared files means the plan's
-  split was wrong — note it for the next batch.
+  write the options into the item and set it to `blocked (decision: <what>)`.
+- **FAIL** → wrong shape, new failures against the baseline, scope creep, edits to shared files: don't merge (already
+  merged to run the tests → `git reset --hard ORIG_HEAD`); send findings back to the worker (same brief + a findings
+  list) and review again.
+
+A **conflict** is resolved on `<batch>` keeping both intents; a conflict outside the shared files means the plan's
+split was wrong — note it for the next batch.
 
 ## 5. Integrate and close the batch
 
 1. Update the shared files once, on `<batch>`: changelog, version, indexes, cross-references, regenerated files. Commit.
 2. Run the full checks (tests, build, smoke) on the integrated tree — once, under a machine load cap. **A unit's PASS
    is not the batch's PASS:** reds that appear only together are fixed on `<batch>` in a separate commit that
-   references both units; a budget or ratchet is raised deliberately, with the reason. Client-side behaviour changed
+   references both units; a budget or ratchet is never raised to get green — a real
+   exception is dated and tied to a backlog item (chapter 17). Client-side behaviour changed
    → the browser suite is part of the gate (chapter 03, rule 11).
 3. If `<int>` moved meanwhile (`git log --oneline <batch>..<int>`), merge `<int>` into `<batch>` and re-run the checks.
 4. Merge the batch, read first:

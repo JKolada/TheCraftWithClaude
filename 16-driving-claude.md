@@ -64,7 +64,7 @@ exception, not a silent habit** (→ [00](00-commandments.md), departing from a 
 5. **An independent reviewer agent checks each result** before a PR or a merge exists: no new failures
    against the night's baseline (→ [03](03-testing-and-verification.md)), new tests written from the criteria. The
    item's file is deleted only by the merge — a human's, or the agent's where rule 1 allows it.
-6. **Stop instead of improvising:** red tests after a few attempts, an unclear criterion or anything from the "ask"
+6. **Stop instead of improvising:** new failures after a few attempts, an unclear criterion or anything from the "ask"
    column → back to `open` with a note on what was missing. Never weaken a test to get green.
 7. **Rules updates: check, don't merge:** the night agent may run `python docs/rules/update.py check` and, if
    `CLAUDE.md` consents, open the update as a draft PR (→ [05](05-git-and-deployments.md)); never a MAJOR.

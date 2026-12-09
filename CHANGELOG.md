@@ -16,6 +16,45 @@ wpisowi poniżej. Każde wydanie tagujemy w gicie (`vMAJOR.MINOR.PATCH`) — Prz
 > rozumieniem). **MINOR** — nowy rozdział lub istotna nowa reguła. **PATCH** — doprecyzowanie,
 > przykład, literówka, drobna korekta.
 
+## 1.3.5 — 2026-12-09
+
+Praca równoległa, która się nie wywraca: worktree jako środowisko, bramka „zero nowych czerwonych", zadania cykliczne
+i stany backlogu — reguły z dwóch tygodni sprintów wieloagentowych i nocnych zmian w projekcie referencyjnym.
+
+### Dodane
+- **[03] reguła 10: bramką merge'a jest „zero nowych czerwonych względem baseline'u"** zmierzonego w tym samym
+  środowisku w tym samym przebiegu; każdy znany czerwony ma nazwę i pozycję w backlogu, lista może się tylko skracać.
+  **Reguła 11:** zmianę po stronie klienta weryfikuje prawdziwa przeglądarka; to, czego nie pokrywa żadna warstwa,
+  raportuje się jako niezweryfikowane. + 3 antywzorce.
+- **[16] sekcja „Worktrees — what the isolation does not cover"** (5 reguł): skrypt przygotowujący w repo; bazę
+  kopiuj, nie linkuj; porty, `stash`, konta testowe, CPU i RAM zostają wspólne; wykonawcy puszczają testy celowane,
+  pełny suite raz przy integracji z limitem obciążenia; jedno miejsce, jeden schemat nazw, sprzątanie częścią „zrobione".
+- **[16] Night shift, reguły 9–11:** przebieg sam sprawdza warunki wstępne (okno, baseline, rezerwacje); ta sama
+  odmowa dwa razy z rzędu to alarm z właścicielem; pierwszy przebieg nowego zadania to nadzorowana próba w dzień.
+- **[14] sekcja „Scheduled jobs"** (5 reguł): jeden rejestr zadań ze wszystkich schedulerów, harmonogram zdefiniowany
+  w jednym miejscu, brak raportu zauważa coś spoza zadania, przepis w repo, okna według wspólnych zasobów. + 3 antywzorce.
+- **[05] backlog, reguły 11–12:** z gałęzią integracyjną pozycja ma jeden stan naraz i zamyka się na produkcji
+  (`refs` na gałęzi integracyjnej, zamyka procedura deployu); follow-up z przeglądu staje się pozycją albo jest
+  z nazwy odrzucony. **Wdrożenia, reguła 8:** skrypt zmieniający dane produkcyjne nie jest skończony w chwili merge'a —
+  pozycja „zastosuj na prodzie" z warunkiem opisanym jako stan danych. + 4 antywzorce.
+
+### Zmienione
+- **[16] Night shift, reguła 1:** solo zgoda w `CLAUDE.md` może objąć merge do gałęzi integracyjnej — tylko z niezależnym
+  recenzentem, bramką baseline'u i środowiskiem próbnym przed prod; w zespole żaden agent nie merguje. Reguła 5:
+  „wszystkie testy zielone" → „zero nowych czerwonych względem baseline'u nocy". Antywzorzec o mergującym agencie
+  nocnym zawężony do merge'a bez zgody i zabezpieczeń. To samo mówią teraz [06] (wyjątek od środkowej kolumny mapy
+  uprawnień) i szablon linii o agencie nocnym w [07].
+- **[05]** rezerwacja pozycji podaje gałąź i — gdy praca toczy się w worktree — jego nazwę:
+  `in progress (<branch> @ <worktree>)`; porzucona pozycja wraca do `open`. Limit „najwyżej 3 w toku" liczy
+  skoordynowaną paczkę jako jedną. `fixes #N` tylko w PR do gałęzi deployu.
+- **[03] reguła 8:** pełny przebieg ma budżet czasu; wolny albo niestabilny suite to usterka z pozycją w backlogu.
+- **`guards/plans_guard.py`:** limit pracy w toku liczony paczkami (`WIP_LIMIT`, `BATCH_PREFIXES`); nowy test —
+  rezerwacja podaje nazwę worktree, nie ścieżkę. Dotychczasowy format `in progress (<branch>)` nadal przechodzi.
+- **`skills/parallel-batch/`:** role według modelu, zakres autoryzacji, najpierw baseline, wspólny brief dla pracy
+  w jednym pliku, werdykty PASS / HOLD / FAIL, pełne testy raz na zintegrowanym drzewie, szablon raportu z listą
+  „needs human eyes" i follow-upami.
+- **`skills/release/`:** preflight wypisuje operacje danych czekające na prod; po wdrożeniu krok zamykania wdrożonych pozycji.
+
 ## 1.3.0 — 2026-12-03
 
 Reguły bez wyjątków egzekwuje konfiguracja, nie zdanie w `CLAUDE.md` — z gotowymi ustawieniami i trzema skillami-procedurami.

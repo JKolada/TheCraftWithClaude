@@ -18,7 +18,8 @@
    `git diff HEAD` is CRLF noise, not work — don't commit it.
 3. **Orphans:** uncommitted work you didn't write (another session's) is **never swept into your commit or
    deploy** without confirmation — ask whether it's finished work or an experiment.
-4. **Commit messages in English**, what + why, `refs <id>` of the backlog item (`#N` with Issues; `fixes #N` belongs only in the PR into the deploy branch).
+4. **Commit messages in English**, what + why, `refs <id>` of the backlog item (`#N` with Issues; `fixes #N` only in the PR into the deploy branch — never where the deploy
+   procedure closes items, backlog rule 11).
 5. **Vendored rules (`docs/rules/`) are updated, never edited.** An update arrives as its own branch/PR with the
    changelog in the description — never straight to `main`; a MAJOR only with a human. Project-specific rules live
    in the host's own `CLAUDE.md`/`docs/` — that is what makes full replacement of `docs/rules/` safe.
@@ -50,7 +51,7 @@ only if it lives where every session can read it (→ [06](06-collaboration-and-
 
 1. **Files in `docs/plans/` by default; GitHub Issues when items run into dozens or dependencies matter**
    ("blocked by", labels, filters). One tracker per repo — the other holds only what it can't: an index, a
-   design. The same item never lives in both (a file may link its issue; then `fixes #N` in the PR).
+   design. The same item never lives in both (a file may link its issue; then `refs #N`).
 2. **One file per open item, addressed by area:** `docs/plans/<area>-<outcome>.md` or
    `docs/plans/<area>/<outcome>.md` — one layout per repo; subdirectories scale better. `<area>` comes from a
    **declared vocabulary of the product's domains** — code parts and non-code ones alike (`web`, `api`,
@@ -60,7 +61,7 @@ only if it lives where every session can read it (→ [06](06-collaboration-and-
    An id already cited from code or commits is **never renamed** — move the file, keep the name.
 4. **No shared list file** (`BACKLOG.md`, `TODO.md`): every session edits it, every branch conflicts on it.
    An index that *maps* items (order, dependencies) is fine; it is not where items live.
-5. **One screen per item:** the outcome as the title, `Status: open | in progress (<branch>) | blocked (<by what>)`,
+5. **One screen per item:** the outcome as the title, `Status: open | in progress (<branch>[ @ <worktree>]) | blocked (<by what>)`,
    `Priority:`, why, `Done when:` (acceptance criteria). The field labels stay English — a guard reads them (→ [17](17-language-and-guards.md)).
 6. **The backlog changes in the same commit as the code:** the first commit on the branch sets
    `in progress (<branch>)` — plus `@ <worktree>` (its name, not a machine path) when the work runs in one. That
@@ -76,7 +77,7 @@ only if it lives where every session can read it (→ [06](06-collaboration-and-
     `Status:`, `Priority:` and `Done when:`, `Type:` and `Agent:` when present, the WIP limit, no shared list,
     grandfathered legacy ids listed explicitly.
 11. **With an integration branch between the work and prod, an item holds one state at a time and closes when it
-    is live:** ready → in progress → on the integration branch → live. Entering a state removes the previous one —
+    is live:** open → in progress → on the integration branch → live (state labels in Issues). Entering a state removes the previous one —
     a script makes the move, not the agent's memory. Commits on the integration branch use `refs`, never a closing
     keyword; the deploy procedure closes what it shipped. (In files the finishing commit still deletes the item —
     the deploy tag says what is live.)

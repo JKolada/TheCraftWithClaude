@@ -26,13 +26,13 @@
    z pozycją w backlogu — bramka, która trwa za długo, jest pomijana. **CI bramkuje** merge i deploy.
 9. **Projekty webowe niosą domyślnie:** meta SEO per strona, canonical + hreflang, JSON-LD, kontrast kolorów
    i nawigację klawiaturą, **parytet językowy jako test, który pada**, brak martwych linków wewnętrznych.
-10. **Bramką merge'a jest „zero nowych czerwonych względem baseline'u”**, zmierzonego w tym samym środowisku
+10. **Bramką merge'a jest „zero nowych czerwonych względem baseline'u"**, zmierzonego w tym samym środowisku
     w tym samym przebiegu — na zielonej gałęzi baseline jest pusty. Każdy znany czerwony test jest wymieniony
     z nazwy i ma otwartą pozycję w backlogu; lista może się tylko skracać (zapadka → [17](17-language-and-guards.md)).
-    Baseline, który zostaje czerwony, to wada gałęzi integracyjnej, nie tło.
+    Baseline, który zostaje czerwony, to usterka gałęzi integracyjnej, nie tło.
 11. **Zmianę po stronie klienta weryfikujesz w prawdziwej przeglądarce; to, czego nie pokrywa żadna warstwa,
     raportujesz jako niezweryfikowane — z nazwy, nigdy jako zrobione.** Symulowany DOM przepuszcza regresje
-    animacji, czasu i układu.
+    animacji, timingu i układu.
 
 ## Antywzorce
 - 🚫 „Powinno działać" jako konkluzja.

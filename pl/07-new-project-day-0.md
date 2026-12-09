@@ -90,7 +90,7 @@ uruchom: <dokładna komenda>
 - Domyślnie dry-run. Prod jest święty; dane użytkowników nienaruszalne.
 - Mów do mnie po <język>; znam <języki / technologie>.
 - Kod: angielski (identyfikatory, testy, baza, CLI, klucze). Proza: <język>.
-- (opcjonalnie) Agent nocny: może pushować gałęzie night/* i otwierać drafty PR dla pozycji `Agent: ready`; nigdy merge, main ani deploy (docs/rules/16).
+- (opcjonalnie) Agent nocny: może pushować gałęzie night/* i otwierać drafty PR dla pozycji `Agent: ready`; nigdy main ani deploy; merge do gałęzi integracyjnej tylko za zapisaną tu zgodą, solo, przy trzech zabezpieczeniach (docs/rules/16).
 - (opcjonalnie) Aktualizacja reguł: notify — `python docs/rules/update.py check` na starcie sesji; aktualizacje tylko jako PR, MAJOR tylko ze mną (docs/rules/05).
 - <twarde reguły projektu: prywatność, ograniczenia domeny>
 
