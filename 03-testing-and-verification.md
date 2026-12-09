@@ -22,9 +22,16 @@
    freshness check once passed nine green tests and missed its own outage: `>` where `>=` was needed). Then
    freeze the boundary in a fixture, with a test **on** the boundary.
 8. **Test the contract, not the implementation; keep the suite fast and deterministic** (isolate I/O, seed
-   randomness, serialize tests that share a port/DB). **CI gates** merge and deploy.
+   randomness, serialize tests that share a port/DB). **The full run has a time budget:** a slow or flaky
+   suite is a defect with a backlog item — a gate that takes too long gets skipped. **CI gates** merge and deploy.
 9. **Web projects carry by default:** per-page SEO meta, canonical + hreflang, JSON-LD, colour contrast and
    keyboard navigation, **language parity as a failing test**, no dead internal links.
+10. **The merge gate is "no new failures against a baseline"**, measured in the same environment in the same
+    run — on a green branch the baseline is empty. Every known red is listed by name and has an open backlog
+    item; the list may only shrink (the ratchet → [17](17-language-and-guards.md)). A baseline that stays red
+    is a defect of the integration branch, not background.
+11. **A client-side change is verified in a real browser; what no layer covers is reported as unverified — by
+    name, never as done.** A simulated DOM lets animation, timing and layout regressions pass unseen.
 
 ## Anti-patterns
 - 🚫 "Should work" as a conclusion.
@@ -32,3 +39,6 @@
 - 🚫 No smoke after deploy "because the tests passed".
 - 🚫 "It compiles" confused with "it works for the user".
 - 🚫 Weakening a test or guard to make it green.
+- 🚫 "All green" as the only gate on a branch that is never all green — it blocks everything or gets ignored.
+- 🚫 A baseline list that grows with every run.
+- 🚫 A screenshot attached as proof that nobody, human or agent, opened.

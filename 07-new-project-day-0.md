@@ -90,7 +90,7 @@ run: <exact command>
 - Dry-run by default. Prod is sacred; user data is inviolable.
 - Talk to me in <language>; I know <languages / technologies>.
 - Code: English (identifiers, tests, DB, CLI, keys). Prose: <language>.
-- (optional) Night agent: may push night/* branches and open draft PRs for `Agent: ready` items; never merge, main or deploy (docs/rules/16).
+- (optional) Night agent: may push night/* branches and open draft PRs for `Agent: ready` items; never main or deploy; merge into the integration branch only if granted here, solo, with the three safeguards (docs/rules/16).
 - (optional) Rules update: notify — `python docs/rules/update.py check` at session start; updates only as a PR, MAJOR only with me (docs/rules/05).
 - <project-specific hard rules: privacy, domain constraints>
 

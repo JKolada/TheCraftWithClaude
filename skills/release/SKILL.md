@@ -44,6 +44,7 @@ It prints a ✔/✖ checklist and exits 1 on any blocker. What it checks, and wh
 | Last deploy tag and what goes live since it | `git describe --tags --abbrev=0 --match 'deploy-*'`; `git log <tag>..<source>` | ch. 05 Deployments 4 |
 | Public changelog changed since the tag, in plain language, **dated the deploy day** | `git diff <tag> <source> -- CHANGELOG.md` + read it | Commandment VIII |
 | **Tests and build green on the exact commit that ships** — you run them | the project's test + build commands; report counts | ch. 03 |
+| **Data operations waiting for prod** — backlog items "apply on prod": script, command, rehearsal result | the project's tracker; you list them | ch. 05 Deployments 8 |
 
 A blocker is fixed, not argued with. Pushing to fix "unpushed" is itself outward: it waits for the STOP unless the user
 already asked for it. Orphans are never swept into the deploy — ask whose they are.
@@ -88,14 +89,15 @@ What goes live : N commits since deploy-YYYY-MM-DD → in plain words: <changelo
 Type           : code-only | maintenance window (~N s) — because <migration / dependency / swap>
 Preflight      : 0 blockers; warnings: <list or none>   Tests/build: <counts, green>
 Rehearsal      : <preprod run today, timed N s> | not needed (code-only)
+Data ops       : <pending "apply on prod" items — each needs its own yes> | none
 Risks          : <what could break, who notices>
 Rollback       : code → checkout deploy-<previous> + reload; data → restore backups/pre-deploy-<ts>.db
-Will run       : 1. push <branch> + tags  2. <deploy command>  3. smoke  4. tag deploy-YYYY-MM-DD
+Will run       : 1. push <branch> + tags  2. <deploy command>  3. smoke  4. tag deploy-YYYY-MM-DD  5. close shipped items
 ```
 
 - Only an explicit **"deploy"** (or an unambiguous equivalent naming this deploy) is the yes. "Looks good" is not; ask.
 - The yes covers **this** deploy and the steps listed under *Will run* — nothing added later, nothing next time
-  (ch. 06 permission map).
+  (ch. 06 permission map). A pending data operation is a separate question: the deploy's yes does not run it.
 
 ## 5. Execute — per the project's runbook
 
@@ -125,9 +127,13 @@ bigger → **roll back** (tag + backup), close the window, report. Never improvi
    Pushing the tag is outward: covered only if *Will run* listed it; otherwise ask.
 2. **Public changelog** is live, plain language, what the user gained, dated the deploy day
    (Commandment VIII, ch. 05 Deployments 5).
-3. **Incident → lesson:** anything that went wrong (even if fixed in the window) becomes a dated, numbered lesson in
+3. **Close what shipped** (ch. 05, backlog 11): every item that is live and verified moves to its final state —
+   with Issues, close it and remove the earlier state labels with the project's script, not from memory. An "apply
+   on prod" item closes only when its data-state query returns 0. Closing is outward: covered only if *Will run*
+   listed it.
+4. **Incident → lesson:** anything that went wrong (even if fixed in the window) becomes a dated, numbered lesson in
    the runbook (ch. 14, rule 10). Clean temp files on the server.
-4. **Close with a summary** in the ch. 06 format: **what changed** · **proof**
+5. **Close with a summary** in the ch. 06 format: **what changed** · **proof**
    (smoke codes and markers, counts, `integrity_check`) · **the commit and tag** · **next actions in order**.
 
 ## Anti-patterns
@@ -140,3 +146,4 @@ bigger → **roll back** (tag + backup), close the window, report. Never improvi
 - 🚫 Reload without a boot-check; smoke that checks only `200`.
 - 🚫 Reusing yesterday's "deploy" for today's deploy.
 - 🚫 No tag, no changelog, no runbook lesson — "what's live?" becomes guesswork.
+- 🚫 Shipped items left open, or a merged data-fix script nobody asked about — the open count stops meaning work left.

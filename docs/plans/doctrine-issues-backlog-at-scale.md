@@ -1,4 +1,4 @@
-# Backlog w Issues przy dużej skali: strażnik, kolejka decyzji, budżety (1.5.0)
+# Backlog w Issues przy dużej skali: strażnik, kolejka decyzji, budżety (po 1.3.5)
 
 Status: blocked (projekt referencyjny nie zastosował jeszcze tych reguł — czekamy na wynik sprzątania jego Issues)
 Priority: P2
@@ -20,4 +20,4 @@ Propozycje są lekarstwami **jeszcze niesprawdzonymi** u gospodarza — reguły 
 - **B8** — refinement jako zadanie cykliczne z wąską licencją (priorytety, gotowość, kryteria; nigdy kod ani zamknięcia).
 
 Done when: gospodarz posprzątał Issues i wiadomo, które z B4–B8 zadziałały; te trafiają do [05](../../05-git-and-deployments.md)
-(EN + `pl/`), strażnik Issues jedzie w `guards/` z testami, wpis w `CHANGELOG.md` pod 1.5.0.
+(EN + `pl/`), strażnik Issues jedzie w `guards/` z testami, wpis w `CHANGELOG.md` w kolejnym wydaniu.
