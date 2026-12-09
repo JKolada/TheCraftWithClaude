@@ -35,7 +35,8 @@ Lewa kolumna jest **celowo szeroka** — to ona czyni autopilota bezpiecznym, a 
 w środkowej kolumnie zużywa się na tę jedną akcję. Prawa kolumna się nie rusza: „użytkownik poprosił" nie jest tam
 argumentem — powiedz dlaczego, zaproponuj uczciwą alternatywę. **Jedynym trwałym wyjątkiem** od środkowej kolumny
 jest agent nocny bez nadzoru (→ [16](16-driving-claude.md)): push gałęzi `night/*` i otwieranie **draftów** PR, i tylko
-wtedy, gdy `CLAUDE.md` projektu daje na to pisemną zgodę — nigdy merge, nigdy `main`, nigdy deploy.
+wtedy, gdy `CLAUDE.md` projektu daje na to pisemną zgodę — nigdy `main`, nigdy deploy; merge do gałęzi integracyjnej tylko solo, przy trzech
+zabezpieczeniach z rozdziału 16.
 
 ## Domknij jednostkę pracy podsumowaniem
 
