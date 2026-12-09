@@ -1,6 +1,7 @@
 # Reviewer checklist (parallel-batch)
 
-Run it per unit, before merging into the batch. Any "no" → fix it yourself (small) or send it back (anything else).
+Run it per unit, before merging into the batch. Any "no" → fix it yourself (a contained defect: test first, separate commit, listed in the report) or send it back
+(anything else). Verdict per unit: PASS · HOLD (sound code, a human decision missing — don't merge) · FAIL.
 
 ## Scope
 - [ ] `git diff --stat <batch>...<unit>` lists only the files the brief allowed.
@@ -18,10 +19,13 @@ Run it per unit, before merging into the batch. Any "no" → fix it yourself (sm
 ## Proof
 - [ ] The tests named in the brief pass on the merged result (run them yourself after the merge).
 - [ ] Behaviour changes carry a test; nothing was weakened to make a check green.
+- [ ] No new failures against the batch baseline; a red is checked against the environment before it is called a regression.
+- [ ] A client-side change was verified in a real browser, not only in a simulated DOM.
 - [ ] The worker's report matches the diff (no claimed-but-missing work, no unreported changes).
 
 ## After all units
 - [ ] Shared files integrated once, on the batch branch.
-- [ ] Full checks green on the batch; `git log <int>..<batch>` shows exactly the batch.
+- [ ] Full checks run once on the integrated tree: no new failures against the baseline; `git log <int>..<batch>` shows exactly the batch.
+- [ ] Follow-ups are backlog items or dropped by name; HOLD units and kept worktrees are named in the report.
 - [ ] Merged `--no-ff` (solo) or PRs opened and stopped (team); worktrees and merged branches removed.
 - [ ] Nothing pushed or deployed without the explicit yes.

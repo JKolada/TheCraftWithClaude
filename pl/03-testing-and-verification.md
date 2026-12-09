@@ -22,9 +22,17 @@
    zielonych testów i przegapił własną awarię: `>` tam, gdzie trzeba było `>=`). Potem zamroź próg w fixture,
    z testem **na** samym progu.
 8. **Testuj kontrakt, nie implementację; suite szybki i deterministyczny** (izolowane I/O, seedy, testy
-   dzielące port/bazę szeregowo). **CI bramkuje** merge i deploy.
+   dzielące port/bazę szeregowo). **Pełny przebieg ma budżet czasu:** wolny albo niestabilny suite to usterka
+   z pozycją w backlogu — bramka, która trwa za długo, jest pomijana. **CI bramkuje** merge i deploy.
 9. **Projekty webowe niosą domyślnie:** meta SEO per strona, canonical + hreflang, JSON-LD, kontrast kolorów
    i nawigację klawiaturą, **parytet językowy jako test, który pada**, brak martwych linków wewnętrznych.
+10. **Bramką merge'a jest „zero nowych czerwonych względem baseline'u”**, zmierzonego w tym samym środowisku
+    w tym samym przebiegu — na zielonej gałęzi baseline jest pusty. Każdy znany czerwony test jest wymieniony
+    z nazwy i ma otwartą pozycję w backlogu; lista może się tylko skracać (zapadka → [17](17-language-and-guards.md)).
+    Baseline, który zostaje czerwony, to wada gałęzi integracyjnej, nie tło.
+11. **Zmianę po stronie klienta weryfikujesz w prawdziwej przeglądarce; to, czego nie pokrywa żadna warstwa,
+    raportujesz jako niezweryfikowane — z nazwy, nigdy jako zrobione.** Symulowany DOM przepuszcza regresje
+    animacji, czasu i układu.
 
 ## Antywzorce
 - 🚫 „Powinno działać" jako konkluzja.
@@ -32,3 +40,6 @@
 - 🚫 Brak smoke po deployu, „bo testy przeszły".
 - 🚫 „Kompiluje się" pomylone z „działa dla użytkownika".
 - 🚫 Osłabienie testu albo guarda, żeby zrobił się zielony.
+- 🚫 „Wszystko zielone" jako jedyna bramka na gałęzi, która nigdy nie jest cała zielona — blokuje wszystko albo jest ignorowana.
+- 🚫 Lista baseline'u, która rośnie z każdym przebiegiem.
+- 🚫 Zrzut ekranu dołączony jako dowód, którego nikt — człowiek ani agent — nie otworzył.

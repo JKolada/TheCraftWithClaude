@@ -18,7 +18,7 @@
    `git diff HEAD` is CRLF noise, not work — don't commit it.
 3. **Orphans:** uncommitted work you didn't write (another session's) is **never swept into your commit or
    deploy** without confirmation — ask whether it's finished work or an experiment.
-4. **Commit messages in English**, what + why, `refs <id>` of the backlog item (`#N` with Issues; the PR's `fixes #N` closes it).
+4. **Commit messages in English**, what + why, `refs <id>` of the backlog item (`#N` with Issues; `fixes #N` belongs only in the PR into the deploy branch).
 5. **Vendored rules (`docs/rules/`) are updated, never edited.** An update arrives as its own branch/PR with the
    changelog in the description — never straight to `main`; a MAJOR only with a human. Project-specific rules live
    in the host's own `CLAUDE.md`/`docs/` — that is what makes full replacement of `docs/rules/` safe.
@@ -63,8 +63,10 @@ only if it lives where every session can read it (→ [06](06-collaboration-and-
 5. **One screen per item:** the outcome as the title, `Status: open | in progress (<branch>) | blocked (<by what>)`,
    `Priority:`, why, `Done when:` (acceptance criteria). The field labels stay English — a guard reads them (→ [17](17-language-and-guards.md)).
 6. **The backlog changes in the same commit as the code:** the first commit on the branch sets
-   `in progress (<branch>)` — the claim other sessions see; the commit that finishes the item **deletes its
-   file**. Git keeps the history; a separate "update backlog" commit means the state drifted.
+   `in progress (<branch>)` — plus `@ <worktree>` (its name, not a machine path) when the work runs in one. That
+   is the claim: another session finds the work without asking. The commit that finishes the item **deletes its
+   file**; an abandoned item goes back to `open` in the same step. Git keeps the history; a separate "update
+   backlog" commit means the state drifted.
 7. **The item ties the work together:** branch `feat/<area>-<outcome>` / `fix/…`, commits `refs <id>`.
 8. **A stale item is a decision, not a zombie:** untouched for weeks → do it, re-scope it or delete it.
 9. **`docs/plans/` holds backlog items only.** Reports and audits are dated snapshots →
@@ -73,6 +75,13 @@ only if it lives where every session can read it (→ [06](06-collaboration-and-
 10. **A guard enforces the shape:** [`guards/plans_guard.py`](guards/plans_guard.py) — layout, declared area,
     `Status:`, `Priority:` and `Done when:`, `Type:` and `Agent:` when present, the WIP limit, no shared list,
     grandfathered legacy ids listed explicitly.
+11. **With an integration branch between the work and prod, an item holds one state at a time and closes when it
+    is live:** ready → in progress → on the integration branch → live. Entering a state removes the previous one —
+    a script makes the move, not the agent's memory. Commits on the integration branch use `refs`, never a closing
+    keyword; the deploy procedure closes what it shipped. (In files the finishing commit still deletes the item —
+    the deploy tag says what is live.)
+12. **A review follow-up becomes a backlog item or is dropped by name in the report — before the batch closes.**
+    A follow-up left in prose is lost.
 
 **Priority, dependencies and the work hierarchy:**
 1. **The backlog item is a Feature** — a shippable capability (days, one branch, one PR). Above it an **Epic**:
@@ -85,7 +94,8 @@ only if it lives where every session can read it (→ [06](06-collaboration-and-
 3. **Priority is one field in one place:** `Priority: P0 | P1 | P2 | P3` (the label, in Issues), set by the cost
    of delay — **P0** prod or money is wrong now · **P1** the biggest expected impact · **P2** needed to decide
    what to build next · **P3** debt that protects correctness. **No separate priority document** — a second
-   copy drifts. **At most 3 items `in progress`** at a time.
+   copy drifts. **At most 3 items `in progress`** at a time — a coordinated batch (one coordinator, an independent
+   reviewer) counts as one, sized by what the machine and the review can carry.
 4. **Only hard blockers are dependencies:** `Status: blocked (<id>)` in a file, the native "blocked by" link in
    Issues. "Related to" is not a dependency; a dependency graph is derived from the data, never drawn by hand.
 5. **`Agent: ready` marks work an unattended agent may take** (→ [16](16-driving-claude.md), *Night shift*): size S/M,
@@ -141,6 +151,9 @@ The procedure — preflight, the STOP before "deploy", tag, changelog → [`skil
 6. **Every prod incident becomes a dated, numbered lesson in the runbook** (`docs/`), read before the next
    deploy (→ [14](14-operational-resilience.md)).
 7. **First real users = a nightly database backup, deploy tags and a branded maintenance page — all on day one of traffic.**
+8. **A script that changes production data is not done when it is merged.** It ships with a backlog item "apply on
+   prod" whose `Done when:` is a data state (a query that returns 0); the deploy procedure lists the pending ones
+   and asks. Consent to deploy is not consent to the operation — but the procedure asks the question, not memory.
 
 ## Anti-patterns
 - 🚫 Auto-deploy, "it's ready so it goes".
@@ -151,6 +164,10 @@ The procedure — preflight, the STOP before "deploy", tag, changelog → [`skil
 - 🚫 Workers editing the shared files (changelog, version, index) — every branch then conflicts with every other.
 - 🚫 The author merging its own work unreviewed — solo, the reviewer is a fresh session; in a team, no self-merge.
 - 🚫 Working without a backlog item — the "why" is gone a month later.
+- 🚫 An item "in progress" that nobody can locate — no branch, no worktree.
+- 🚫 `fixes #N` on a branch that is not production — the tracker closes work nobody has shipped.
+- 🚫 One item both "in progress" and "live"; a "ready" queue that still holds shipped items.
+- 🚫 A data-fix script merged and never run — "done" measured by the merge, not by the data.
 - 🚫 One shared `BACKLOG.md`, or ids from a local counter — parallel sessions collide on the same file or number.
 - 🚫 Renaming an id that code and commits cite — every reference breaks; move the file, keep the name.
 - 🚫 Audits, reports and designs parked in the backlog — they have no `Done when:`; they belong in `docs/reports/` / `docs/`.

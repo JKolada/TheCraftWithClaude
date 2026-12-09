@@ -15,7 +15,14 @@ review. **Merging locally is free; push and deploy still wait for the explicit y
 
 A sequential batch is the same flow with one unit: work on `<batch>` itself, skip the worktrees, keep the
 fresh-context review and the `--no-ff` merge. Only a single trivial fix goes straight to `<int>`. Units that can't be
-split into disjoint files run one after another, not in parallel.
+split into disjoint files run one after another — or in parallel under a shared-file brief (§1).
+
+**Roles** (chapter 16, model by stakes): planner and reviewer — the strongest model; workers — a cheaper one, one per
+unit; coordinator — the invoking session: worktrees, claims, integration, full suites, report.
+
+**Invoking this skill authorises** claiming backlog items, spawning agents and merging locally into `<batch>` and
+`<int>`. **It does not authorise** anything on a live or rehearsal environment, payments, outgoing mail, legal text,
+closing items, or a push.
 
 Install: copy this folder to `.claude/skills/parallel-batch/`, then type `/parallel-batch`.
 
@@ -26,6 +33,8 @@ Names used below: `<int>` = integration branch (`develop`, or `main` when there 
 
 1. **Split into units with disjoint files.** Write, per unit: goal, the files it may create/edit, acceptance criteria.
    Two units need the same file → merge them into one unit, run them one after another, or hand that file to integration.
+   When the work cannot be split by file at all, write a **shared-file brief**: ownership per function or block,
+   shared scaffolding given byte-for-byte, a fixed merge order. Without one — sequential.
 2. **Reserve the shared files for integration:** changelog, version, indexes/maps (`AI_README`, tables of contents,
    route lists), generated files (snapshots, lockfiles, builds), cross-references between units. No worker edits them.
 3. **Write the contract between units:** every path, name, slug, function or anchor one unit references in another's
@@ -39,7 +48,7 @@ From the main checkout, with a clean `git status`:
 ```bash
 git switch <int>
 git switch -c <batch>                       # the batch: a copy of the integration branch
-mkdir -p ../<repo>-wt                       # worktrees live OUTSIDE the main checkout
+mkdir -p ../<repo>-wt                       # worktrees live OUTSIDE the main checkout — or in the one place the project declares
 git worktree add ../<repo>-wt/<unit-a> -b <unit-a> <batch>
 git worktree add ../<repo>-wt/<unit-b> -b <unit-b> <batch>
 git worktree list                           # one line per unit + the main checkout
@@ -47,6 +56,14 @@ git worktree list                           # one line per unit + the main check
 
 One worker = one branch = one worktree. Never two sessions in one checkout (they share an index and sweep each
 other's edits into commits).
+
+- **Prepare each worktree with the project's setup script** (chapter 16, *Worktrees* — `docs/rules/16-driving-claude.md`):
+  without the database (copied, never linked), dependencies and built assets, tests fail whatever the code does.
+- **Baseline first:** in a base worktree cut from `<int>`, run the full suites in the background and save the reds
+  by name. Every later verdict is "no new failures against that list" (chapter 03, rule 10).
+- **Claim the items:** each unit's first commit sets `Status: in progress (<unit> @ <worktree name>)` in its backlog
+  item (chapter 05, backlog rule 6). If the project's plans guard counts batches (`BATCH_PREFIXES`), give the unit
+  branches one shared prefix (`cart/api`, `cart/ui`).
 
 ## 3. Brief and run the workers
 
@@ -61,7 +78,9 @@ Read first: CLAUDE.md, AI_README.md, <the chapters/files that govern this unit>
 Files you may edit/create: <list>
 Files you must NOT edit (reserved for integration): <shared list>
 Contract: <names/paths other units rely on, and those you may rely on>
-Verify: <exact commands; they must pass> (revert any regenerated shared file before committing)
+Claim: your first commit sets `Status: in progress (<unit> @ <worktree name>)` in <backlog item>.
+Verify: <exact TARGETED commands; they must pass — not the full suite, it runs once at integration>
+        (revert any regenerated shared file before committing)
 Commit: on <unit> only, small commits, message format <...>, trailer <...>
 Report: branch, commit hashes, files changed, verification output, deviations from this brief, open questions.
 ```
@@ -83,16 +102,25 @@ git merge --no-ff <unit> -m "merge: <unit> into <batch>"
 <run the tests>
 ```
 
-- **Small issue** (typo, missed translation line, a lint error) → fix it on `<batch>` in a separate commit, say so.
-- **Wrong shape, failing tests, scope creep, edits to shared files** → don't merge; send findings back to the worker
-  (same brief + a findings list) and review again.
+Three verdicts per unit:
+
+- **PASS** → merge. A **contained defect** (typo, missed translation line, lint error, a small bug) the reviewer fixes
+  on `<batch>` — test first, a separate commit — and lists under "what the reviewer fixed"; that column is the measure
+  of the review. A fix larger than that is unreviewed code: send it back, or have a second fresh reviewer read it.
+- **HOLD** → the code is sound, a human decision is missing (privacy, law, UX, cost): keep the branch, don't merge,
+  write the options into the item.
+- **FAIL** → wrong shape, new failures against the baseline, scope creep, edits to shared files: don't merge; send
+  findings back to the worker (same brief + a findings list) and review again.
 - **Conflict** → resolve it on `<batch>` keeping both intents; a conflict outside the shared files means the plan's
   split was wrong — note it for the next batch.
 
 ## 5. Integrate and close the batch
 
 1. Update the shared files once, on `<batch>`: changelog, version, indexes, cross-references, regenerated files. Commit.
-2. Run the full checks (tests, build, smoke). Red → fix on `<batch>` before anything else.
+2. Run the full checks (tests, build, smoke) on the integrated tree — once, under a machine load cap. **A unit's PASS
+   is not the batch's PASS:** reds that appear only together are fixed on `<batch>` in a separate commit that
+   references both units; a budget or ratchet is raised deliberately, with the reason. Client-side behaviour changed
+   → the browser suite is part of the gate (chapter 03, rule 11).
 3. If `<int>` moved meanwhile (`git log --oneline <batch>..<int>`), merge `<int>` into `<batch>` and re-run the checks.
 4. Merge the batch, read first:
    ```bash
@@ -101,7 +129,8 @@ git merge --no-ff <unit> -m "merge: <unit> into <batch>"
    git merge --no-ff <batch> -m "merge: <batch> — <summary>"
    ```
 5. Clean up: `git worktree remove ../<repo>-wt/<unit>` for each unit, `git branch -d <unit> … <batch>`,
-   `git worktree prune`. `-d` (not `-D`) refuses an unmerged branch — that refusal is a check.
+   `git worktree prune`. `-d` (not `-D`) refuses an unmerged branch — that refusal is a check. A worktree kept for a
+   HOLD is named in the report.
 
 ## 6. Team mode: PRs instead of merges
 
@@ -116,8 +145,14 @@ batch goes up as one PR — then that PR is the human review.
 
 ## 7. Close with a summary (chapter 06, `docs/rules/06-collaboration-and-memory.md`)
 
-**What changed** (per unit) · **proof** (test counts, build output) · **commits** (merge hashes on `<batch>` and `<int>`)
-· **next actions in order** — push and deploy listed as still waiting for the explicit yes.
+**Baseline** (known reds, by name) · **per-unit table** (what changed, verdict, what the reviewer fixed) ·
+**integration fixes** · **proof** (test counts, build output) · **commits** (merge hashes on `<batch>` and `<int>`) ·
+**decisions for the user** (each HOLD with its options) · **needs human eyes** · **follow-ups** · **next actions in
+order** — push and deploy listed as still waiting for the explicit yes.
+
+- **Needs human eyes is a suggestion, not a gate:** each entry either gets an automated check (a browser test, an
+  agent walking the flow, a screenshot somebody opens) or is accepted as unverified, by name.
+- **Every follow-up becomes a backlog item or is dropped by name** before the batch closes (chapter 05, backlog rule 12).
 
 ## Claude Code notes (optional)
 

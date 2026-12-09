@@ -28,8 +28,22 @@
 9. **Ustawienia schedulera to produkcja i żyją poza repo** (ponowienie po przegapionym starcie, warunki
    zasilania i sieci, konto, katalog roboczy) — wpisz je do runbooka i sprawdzaj po każdej zmianie systemu,
    sprzętu albo konta. Przebieg agenta bez nadzoru to też zadanie cykliczne: runner w chmurze albo na serwerze, nigdy
-   laptop, który może zasnąć, i **poranny raport** — brak raportu to alarm, nie spokojna noc (→ [16](16-driving-claude.md)).
+   laptop, który może zasnąć, i **poranny raport** — brak raportu to alarm, nie spokojna noc (→ [16](16-driving-claude.md); *Zadania cykliczne* niżej).
 10. **Każdy incydent staje się datowaną, numerowaną lekcją w runbooku** (→ [05](05-git-and-deployments.md)).
+
+## Zadania cykliczne
+
+1. **Jeden rejestr wszystkich zadań cyklicznych, ze wszystkich schedulerów** (cron serwera, scheduler systemu,
+   aplikacja agenta): runner i to, od czego zależy („aplikacja otwarta, komputer nie śpi"), harmonogram, warunek
+   wstępny, wynik, strażnik, włączone/wyłączone. Zadanie wyłączone jest zapisane jako wyłączone — dokument
+   opisujący wyłączone zadanie jako działające to fałszywy spokój.
+2. **Harmonogram jest zdefiniowany w jednym miejscu.** Instalatory czytają tę definicję, nigdy jej nie powtarzają;
+   przy każdym deployu porównaj żywy scheduler z repo.
+3. **Brak raportu zauważa coś, co nie jest tym zadaniem:** niezależny check alarmuje, gdy dzisiejszego wyniku nie
+   ma do ustalonej godziny. „Brak raportu to alarm" działa tylko wtedy, gdy ktoś słucha.
+4. **W schedulerze siedzi jednolinijkowy wskaźnik; przepis żyje w repo,** wersjonowany i recenzowany jak kod.
+5. **Planuj według wspólnych zasobów:** zadania konkurujące o tego samego piszącego do bazy, o CPU albo o budżet
+   użycia dostają okna, które się nie nakładają — i które znoszą rozrzut oraz spóźniony start.
 
 ## Antywzorce
 - 🚫 Brak globalnego łapacza — jeden zły request restartuje usługę wszystkim.
@@ -38,4 +52,7 @@
 - 🚫 Płatne API bez kwoty.
 - 🚫 Sesje w pamięci procesu — każdy deploy wylogowuje wszystkich.
 - 🚫 Zadanie cykliczne pilnowane własnym kodem wyjścia.
+- 🚫 Trzy instalatory, trzy godziny startu tego samego zadania.
+- 🚫 Prompt zadania, który istnieje tylko w ustawieniach schedulera.
+- 🚫 Zadanie wyłączone „na chwilę" i dalej opisane jako działające.
 - 🚫 Sekrety albo PII w logach.
